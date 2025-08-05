@@ -6,10 +6,18 @@ public class PlayerStats : ScriptableObject
 
     [Header("RigidBody Attributes")]
     public float gravityScale;
-    public float mass;
 
-    [Header("Movement Stass")]
-    [Range(0.1f, 10f)] public float acceleration;
+
+    [Header("Movement Stats")]
+    [Range(0.1f, 10f)] public float groundAcceleration;
+    [Range(0.1f, 50f)] public float groundDeceleration;
+
+    [Range(0.1f, 10f)] public float airAcceleration;
+    [Range(0.1f, 50f)] public float airDeceleration;
     [Range(1f, 20f)] public float maxSpeed;
+
+    public LayerMask GroundLayer;
+    public float GroundDetectionRayLength = 0.02f;
+    public float HeadDetectionRayLength = 0.02f;
 
 }
