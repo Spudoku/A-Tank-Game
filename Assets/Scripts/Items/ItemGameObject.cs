@@ -12,6 +12,7 @@ public class ItemGameObject : MonoBehaviour
     private Rigidbody2D rb;
 
     bool isCollected = false;
+    private SpriteRenderer secondarySpriteRenderer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -19,11 +20,7 @@ public class ItemGameObject : MonoBehaviour
         {
             count = 1;
         }
-    }
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        // trigger pick up logic if applicable
+        secondarySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     void OnTriggerEnter2D(Collider2D collision)

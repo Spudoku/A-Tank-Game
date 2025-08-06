@@ -1,4 +1,5 @@
-using Unity.VisualScripting;
+using System.Collections;
+
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -16,9 +17,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Inventory inventory;
 
     [Header("Debug Tools")]
-    [SerializeField] float rectifyCooldown = 1f;
 
-    private float rectifyTimer;
+    [SerializeField] private float rectifyTimer;
 
     private RaycastHit2D groundHit;
 
@@ -37,7 +37,7 @@ public class PlayerController : MonoBehaviour
         // TODO: replace debug input
         if (Input.GetKeyDown(KeyCode.Space) && rectifyTimer < 0)
         {
-            Rectify();
+            StartCoroutine(Rectify());
         }
     }
 
@@ -45,18 +45,23 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         IsGrounded();
-        // Debug.Log($"[PlayerController.FixedUpdate] transform.right: {transform.right}");
-        if (isGrounded)
+        if (rectifyTimer < stats.rectifyCooldown)
         {
-            Move(stats.groundAcceleration, stats.groundDeceleration, InputManager.Movement);
-        }
-        else
-        {
+            // Debug.Log($"[PlayerController.FixedUpdate] transform.right: {transform.right}");
+            if (isGrounded)
+            {
+                Move(stats.groundAcceleration, stats.groundDeceleration, InputManager.Movement);
+            }
+            else
+            {
 
-            Move(stats.airAcceleration, stats.airDeceleration, InputManager.Movement);
+                Move(stats.airAcceleration, stats.airDeceleration, InputManager.Movement);
 
-            AirRotation(InputManager.Movement.x, stats.airRotation);
+                AirRotation(InputManager.Movement.x, stats.airRotation);
+            }
         }
+
+
 
 
     }
@@ -94,11 +99,25 @@ public class PlayerController : MonoBehaviour
         isGrounded = tracksColl.IsTouchingLayers(stats.GroundLayer);
     }
 
-    public void Rectify()
+    public IEnumerator Rectify()
     {
-        rectifyTimer = rectifyCooldown;
-        transform.SetPositionAndRotation(new(transform.position.x, transform.position.y + 0.5f), new Quaternion());
-        rb.linearVelocity = new();
+        rectifyTimer = stats.rectifyCooldown + stats.rectifyTime;
+        float elapsedTime = 0f;
+
+        Quaternion startRotation = transform.rotation;
+        Quaternion targetRotation = Quaternion.identity;
+        Vector2 startPos = transform.position;
+        Vector2 endPos = new(transform.position.x, transform.position.y + 0.5f);
+
+        while (elapsedTime < stats.rectifyTime)
+        {
+            transform.SetPositionAndRotation(Vector2.Lerp(startPos, endPos, elapsedTime / stats.rectifyTime), Quaternion.Lerp(startRotation, targetRotation, elapsedTime / stats.rectifyTime));
+            rb.linearVelocity = new();
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+
     }
 
     #endregion

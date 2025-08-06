@@ -7,7 +7,7 @@ public class Inventory : MonoBehaviour
 {
     public int inventorySize = 10;
 
-    [SerializeField] private Dictionary<Item, int> inventory;
+    [SerializeField] private Dictionary<Item, int> inventory = new Dictionary<Item, int>();
     [SerializeField] private List<Item> test;
 
     [Header("Active Item")]
@@ -57,6 +57,7 @@ public class Inventory : MonoBehaviour
         if (!inventory.ContainsKey(item))
         {
             test.Add(item);
+            inventory.Add(item, 0);
         }
 
         inventory[item] += count;
@@ -78,6 +79,7 @@ public class Inventory : MonoBehaviour
         if (count == inventory[item])
         {
             test.Remove(item);
+            inventory.Remove(item);
         }
 
 

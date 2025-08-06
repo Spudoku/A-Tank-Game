@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 047cd817fe46ed141ac003c11e874937, type: 3}
   m_Name: Basic-Bullet
   m_EditorClassIdentifier: 
+  itemName: Bullet
   useSpeed: 1
   sprite: {fileID: -6886593990455225690, guid: 7574df77bd2659a4499aebb75be19408, type: 3}
   isConsumable: 0
