@@ -1,0 +1,26 @@
+using UnityEngine;
+// Interface for all items
+
+
+[CreateAssetMenu(fileName = "Item", menuName = "Scriptable Objects/Item")]
+public class Item : ScriptableObject
+{
+    [Header("Statistics")]
+    public float useSpeed = 1f;      // the interval this item can be used in sequence
+
+    [Header("Cosmetics")]
+    public Sprite sprite;
+
+    public bool isConsumable;   // if true, use immediately after being picked up
+
+    public virtual void Use()
+    {
+
+        Action();
+    }
+
+    protected virtual void Action()
+    {
+
+    }
+}

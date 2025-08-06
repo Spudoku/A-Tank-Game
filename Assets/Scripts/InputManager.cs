@@ -5,6 +5,7 @@ public class InputManager : MonoBehaviour
 {
     private PlayerInput playerInput;
     private InputAction moveInput;
+    private InputAction rectifyInput;
 
 
     public static Vector2 Movement;

@@ -63,8 +63,9 @@ public class PlayerController : MonoBehaviour
 
         Vector2 boxCastSize = new Vector2(tracksColl.bounds.size.x, stats.GroundDetectionRayLength);
 
-        groundHit = Physics2D.BoxCast(boxCastOrigin, boxCastSize, 0f, Vector2.down, stats.GroundDetectionRayLength, stats.GroundLayer);
-        Debug.DrawLine(transform.position, transform.position + new Vector3(0, -stats.GroundDetectionRayLength, 0), Color.red, 2f);
+        groundHit = Physics2D.BoxCast(boxCastOrigin, boxCastSize, 0f, -transform.up, stats.GroundDetectionRayLength, stats.GroundLayer);
+        Debug.DrawLine(transform.position, transform.position - transform.up, Color.red, 2f);
+        Debug.DrawLine(boxCastOrigin, (Vector3)boxCastOrigin - transform.up * stats.GroundDetectionRayLength, Color.green, 2f);
 
         isGrounded = groundHit.collider != null;
     }
