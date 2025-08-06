@@ -20,6 +20,17 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float rectifyTimer;
 
+
+    [SerializeField] Vector2 velocity;
+    [SerializeField] float speed;
+
+    [SerializeField] Vector2 targetVelocity;
+    [SerializeField] float targetSpeed;
+
+
+    [SerializeField] Vector2 forward;
+    [SerializeField] float forwardMag;
+
     private RaycastHit2D groundHit;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -60,8 +71,10 @@ public class PlayerController : MonoBehaviour
                 AirRotation(InputManager.Movement.x, stats.airRotation);
             }
         }
-
-
+        velocity = rb.linearVelocity;
+        speed = velocity.magnitude;
+        forward = transform.right;
+        forwardMag = forward.magnitude;
 
 
     }
@@ -71,9 +84,11 @@ public class PlayerController : MonoBehaviour
     {
         if (moveInput != Vector2.zero)
         {
-            Vector2 targetVel = new Vector2(moveInput.x, 0) * acceleration;
+            Vector2 targetVel = new Vector2(moveInput.x, 0) * stats.maxSpeed * transform.right.normalized;
             moveVel = Vector2.Lerp(moveVel, targetVel, acceleration * Time.fixedDeltaTime);
             rb.linearVelocity = new Vector2(moveVel.x, rb.linearVelocity.y);
+            targetVelocity = targetVel;
+            targetSpeed = targetVelocity.magnitude;
         }
         else
         {

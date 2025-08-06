@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: PlayerStats
   m_EditorClassIdentifier: 
   gravityScale: 1
-  groundAcceleration: 5
-  groundDeceleration: 20
+  rectifyCooldown: 1
+  rectifyTime: 2
+  groundAcceleration: 2
+  groundDeceleration: 10
   airAcceleration: 0.1
-  airDeceleration: 10
-  maxSpeed: 10
+  airDeceleration: 5
+  maxSpeed: 5
   airRotation: 90
   GroundLayer:
     serializedVersion: 2
