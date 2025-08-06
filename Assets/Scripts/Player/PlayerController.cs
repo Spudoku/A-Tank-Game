@@ -12,6 +12,11 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private bool isGrounded;
 
+    [Header("Debug Tools")]
+    [SerializeField] float rectifyCooldown = 1f;
+
+    private float rectifyTimer;
+
     private RaycastHit2D groundHit;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,11 +27,22 @@ public class PlayerController : MonoBehaviour
 
     }
 
+    void Update()
+    {
+        rectifyTimer -= Time.deltaTime;
+        // Debug input
+        // TODO: replace debug input
+        if (Input.GetKeyDown(KeyCode.Space) && rectifyTimer < 0)
+        {
+            Rectify();
+        }
+    }
+
     // Update is called once per frame
     void FixedUpdate()
     {
         IsGrounded();
-        Debug.Log($"[PlayerController.FixedUpdate] transform.right: {transform.right}");
+        // Debug.Log($"[PlayerController.FixedUpdate] transform.right: {transform.right}");
         if (isGrounded)
         {
             Move(stats.groundAcceleration, stats.groundDeceleration, InputManager.Movement);
@@ -35,6 +51,8 @@ public class PlayerController : MonoBehaviour
         {
 
             Move(stats.airAcceleration, stats.airDeceleration, InputManager.Movement);
+
+            AirRotation(InputManager.Movement.x, stats.airRotation);
         }
 
 
@@ -57,8 +75,25 @@ public class PlayerController : MonoBehaviour
 
     }
 
+
+    private void AirRotation(float direction, float rotationSpeed)
+    {
+        if (direction == 0f)
+        {
+            return;
+        }
+        transform.Rotate(-Mathf.Sign(direction) * rotationSpeed * Time.fixedDeltaTime * Vector3.forward);
+    }
+
     private void IsGrounded()
     {
         isGrounded = tracksColl.IsTouchingLayers(stats.GroundLayer);
+    }
+
+    public void Rectify()
+    {
+        rectifyTimer = rectifyCooldown;
+        transform.SetPositionAndRotation(new(transform.position.x, transform.position.y + 0.5f), new Quaternion());
+        rb.linearVelocity = new();
     }
 }

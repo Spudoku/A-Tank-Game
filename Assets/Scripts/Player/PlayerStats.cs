@@ -16,6 +16,8 @@ public class PlayerStats : ScriptableObject
     [Range(0.1f, 50f)] public float airDeceleration;
     [Range(1f, 20f)] public float maxSpeed;
 
+    [Range(0f, 90f)] public float airRotation;
+
     public LayerMask GroundLayer;
     public float GroundDetectionRayLength = 0.02f;
     public float HeadDetectionRayLength = 0.02f;
