@@ -6,6 +6,7 @@ using UnityEngine;
 public class Item : ScriptableObject
 {
     [Header("Statistics")]
+    public string itemName;
     public float useSpeed = 1f;      // the interval this item can be used in sequence
 
     [Header("Cosmetics")]

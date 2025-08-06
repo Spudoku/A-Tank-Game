@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -9,6 +10,8 @@ public class ItemGameObject : MonoBehaviour
     public int count;
 
     private Rigidbody2D rb;
+
+    bool isCollected = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -23,8 +26,26 @@ public class ItemGameObject : MonoBehaviour
         // trigger pick up logic if applicable
     }
 
-    void Pickup()
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        Inventory inventory = collision.gameObject.GetComponentInParent<Inventory>();
+        if (!isCollected && inventory != null)
+        {
+            isCollected = true;
+            Pickup(inventory);
+            StartCoroutine(DespawnSequence());
+        }
+    }
+
+    void Pickup(Inventory inventory)
     {
         // detect an inventory and add <count> of this item to that number
+        inventory.AddItem(Item, count);
+    }
+
+    private IEnumerator DespawnSequence()
+    {
+        yield return null;
+        Destroy(gameObject);
     }
 }

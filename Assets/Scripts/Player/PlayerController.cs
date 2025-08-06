@@ -12,6 +12,9 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private bool isGrounded;
 
+    [Header("Inventory")]
+    [SerializeField] private Inventory inventory;
+
     [Header("Debug Tools")]
     [SerializeField] float rectifyCooldown = 1f;
 
@@ -24,7 +27,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = stats.gravityScale;
-
+        inventory = GetComponent<Inventory>();
     }
 
     void Update()
@@ -58,6 +61,7 @@ public class PlayerController : MonoBehaviour
 
     }
 
+    #region Movement
     private void Move(float acceleration, float deceleration, Vector2 moveInput)
     {
         if (moveInput != Vector2.zero)
@@ -96,4 +100,10 @@ public class PlayerController : MonoBehaviour
         transform.SetPositionAndRotation(new(transform.position.x, transform.position.y + 0.5f), new Quaternion());
         rb.linearVelocity = new();
     }
+
+    #endregion
+
+    #region Inventory
+
+    #endregion
 }
