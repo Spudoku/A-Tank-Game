@@ -12,7 +12,10 @@ public class ItemGameObject : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-
+        if (count <= 0)
+        {
+            count = 1;
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
