@@ -27,7 +27,7 @@ public class ItemGameObject : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         Inventory inventory = collision.gameObject.GetComponentInParent<Inventory>();
-        if (!isCollected && inventory != null)
+        if (!isCollected && inventory != null && inventory.HasCapacityForItem(Item))
         {
             isCollected = true;
             Pickup(inventory);

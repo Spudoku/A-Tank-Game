@@ -52,6 +52,11 @@ public class PlayerController : MonoBehaviour
         {
             StartCoroutine(Rectify());
         }
+
+        if (InputManager.useWasPressed || InputManager.useWasHeld)
+        {
+            inventory.UseActiveItem();
+        }
     }
 
     // Update is called once per frame

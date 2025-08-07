@@ -5,10 +5,10 @@ using UnityEngine;
 public class Inventory : MonoBehaviour
 {
     public bool isTarget = false;
-    public static int inventorySize = 10;
+    public int inventorySize = 10;
 
     [SerializeField] private Dictionary<Item, int> inventory = new Dictionary<Item, int>();
-    public List<Item> inventoryList = new List<Item>(inventorySize);
+    public List<Item> inventoryList = new List<Item>();
 
     [Header("Active Item")]
     [SerializeField] private Item activeItem = null;
@@ -62,10 +62,16 @@ public class Inventory : MonoBehaviour
         cooldown = 0;
     }
 
+    public void SelectItemAtIndex(int index)
+    {
+        activeItem = inventoryList[index];
+        SwitchToItem(activeItem);
+    }
+
     // activate the item's Action and remove one instance of the item
     public void UseActiveItem()
     {
-        if (activeItem == null)
+        if (activeItem == null || cooldown > 0)
         {
             return;
         }
@@ -76,7 +82,7 @@ public class Inventory : MonoBehaviour
 
     public void AddItem(Item item, int count)
     {
-        if (inventory.Count >= inventorySize)
+        if (!HasCapacityForItem(item))
         {
             Debug.Log($"[Inventory.AddItem] inventory is full!");
             return;
@@ -94,6 +100,11 @@ public class Inventory : MonoBehaviour
             }
 
             inventory.Add(item, 0);
+        }
+
+        if (inventoryList[selectedIndex] != null)
+        {
+            SelectItemAtIndex(selectedIndex);
         }
 
         inventory[item] += count;
@@ -118,6 +129,9 @@ public class Inventory : MonoBehaviour
             inventoryList[IndexOf(item)] = null;
             // inventoryList.Remove(item);
             inventory.Remove(item);
+            UpdateHudAtIndex(inventoryList.IndexOf(item));
+            Debug.Log($"[Inventory.AddItem] removed item {item.itemName}x{count} from inventory; was last of its kind");
+            return;
         }
 
 
@@ -126,6 +140,8 @@ public class Inventory : MonoBehaviour
         Debug.Log($"[Inventory.AddItem] removed item {item.itemName}x{count} from inventory");
         UpdateHudAtIndex(inventoryList.IndexOf(item));
     }
+
+
 
     public int IndexOf(Item item)
     {
@@ -168,5 +184,13 @@ public class Inventory : MonoBehaviour
         hUDmanager.SelectItemAtIndex(selectedIndex);
     }
 
-
+    public bool HasCapacityForItem(Item item)
+    {
+        if (inventory.Count >= inventorySize && !inventory.ContainsKey(item))
+        {
+            Debug.Log($"[Inventory.AddItem] inventory is full!");
+            return false;
+        }
+        return true;
+    }
 }
