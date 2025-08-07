@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Vector2 forward;
     [SerializeField] float forwardMag;
 
+
+
     private RaycastHit2D groundHit;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -82,12 +84,24 @@ public class PlayerController : MonoBehaviour
     #region Movement
     private void Move(float acceleration, float deceleration, Vector2 moveInput)
     {
+        Vector2 slopeDirection = Vector2.Perpendicular(-transform.up).normalized;
+
+        Debug.Log($"[PlayerController.Move] slopeDirection: {slopeDirection}");
         if (moveInput != Vector2.zero)
         {
-            Vector2 targetVel = new Vector2(moveInput.x, 0) * stats.maxSpeed * transform.right.normalized;
-            moveVel = Vector2.Lerp(moveVel, targetVel, acceleration * Time.fixedDeltaTime);
-            rb.linearVelocity = new Vector2(moveVel.x, rb.linearVelocity.y);
-            targetVelocity = targetVel;
+            // Debug.Log(groundHit.collider.gameObject);
+
+            Debug.DrawLine(transform.position, (Vector2)transform.position + slopeDirection, Color.red, 200f);
+
+
+            float targetXVel = moveInput.x * stats.maxSpeed;
+            Vector2 targetSlopeVelocity = slopeDirection * targetXVel;
+
+
+            moveVel = Vector2.Lerp(moveVel, targetSlopeVelocity, acceleration * Time.fixedDeltaTime);
+            // rb.linearVelocity = new Vector2(moveVel.x, moveVel.y);
+            rb.linearVelocity = new(moveVel.x, rb.linearVelocity.y);
+            targetVelocity = targetSlopeVelocity;
             targetSpeed = targetVelocity.magnitude;
         }
         else
