@@ -90,7 +90,7 @@
                     "name": "Scroll",
                     "type": "Value",
                     "id": "0d758cc0-cf69-4504-94ff-ee7ed6abc9d6",
-                    "expectedControlType": "Vector2",
+                    "expectedControlType": "Axis",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -485,7 +485,7 @@
                 {
                     "name": "",
                     "id": "41778942-3d2e-4319-84f1-6c549f06b36b",
-                    "path": "<VirtualMouse>/scroll",
+                    "path": "<Mouse>/scroll/y",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

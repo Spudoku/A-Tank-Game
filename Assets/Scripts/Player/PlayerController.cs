@@ -86,7 +86,7 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 slopeDirection = Vector2.Perpendicular(-transform.up).normalized;
 
-        Debug.Log($"[PlayerController.Move] slopeDirection: {slopeDirection}");
+        // Debug.Log($"[PlayerController.Move] slopeDirection: {slopeDirection}");
         if (moveInput != Vector2.zero)
         {
             // Debug.Log(groundHit.collider.gameObject);

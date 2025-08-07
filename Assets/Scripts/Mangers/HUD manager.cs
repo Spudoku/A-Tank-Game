@@ -49,6 +49,7 @@ public class HUDmanager : MonoBehaviour
 
     private InventorySlot GetSlotAtIndex(int index)
     {
+        Debug.Log($"[hudManager.GetSlotAtIndex] trying to access slot at index {index}");
         return inventorySlots[index].GetComponent<InventorySlot>();
     }
 
