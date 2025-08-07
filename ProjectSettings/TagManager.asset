@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - item-box-spriteholder
+  - inventorySlot
   layers:
   - Default
   - TransparentFX
