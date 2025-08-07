@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    public int inventorySize = 10;
+    public static int inventorySize = 10;
 
     [SerializeField] private Dictionary<Item, int> inventory = new Dictionary<Item, int>();
-    public List<Item> inventoryList;
+    public List<Item> inventoryList = new List<Item>(inventorySize);
 
     [Header("Active Item")]
     [SerializeField] private Item activeItem = null;
@@ -63,6 +63,7 @@ public class Inventory : MonoBehaviour
 
         inventory[item] += count;
         Debug.Log($"[Inventory.AddItem] added item {item.itemName}x{count} to inventory");
+        UpdateHudAtIndex(inventoryList.IndexOf(item));
     }
 
     public void RemoveItem(Item item, int count)
@@ -85,13 +86,29 @@ public class Inventory : MonoBehaviour
 
 
 
-        inventory[item] += count;
+        inventory[item] -= count;
         Debug.Log($"[Inventory.AddItem] removed item {item.itemName}x{count} from inventory");
+        UpdateHudAtIndex(inventoryList.IndexOf(item));
+    }
+
+    public int IndexOf(Item item)
+    {
+        return inventoryList.IndexOf(item);
+    }
+
+    public int Size()
+    {
+        return inventorySize;
     }
 
     public Dictionary<Item, int> GetInventory()
     {
         return inventory;
+    }
+
+    void UpdateHudAtIndex(int index)
+    {
+        hUDmanager.UpdateHudAtIndex(index, inventoryList[index], inventory[inventoryList[index]]);
     }
 
 

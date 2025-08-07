@@ -7,6 +7,8 @@ public class InputManager : MonoBehaviour
     private InputAction moveInput;
     private InputAction rectifyInput;
 
+    private InputAction scrollInput;
+
 
     public static Vector2 Movement;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
