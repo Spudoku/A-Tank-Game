@@ -7,11 +7,13 @@ public class Inventory : MonoBehaviour
     public int inventorySize = 10;
 
     [SerializeField] private Dictionary<Item, int> inventory = new Dictionary<Item, int>();
-    [SerializeField] private List<Item> test;
+    public List<Item> inventoryList;
 
     [Header("Active Item")]
     [SerializeField] private Item activeItem = null;
     [SerializeField] private float cooldown;
+
+    public HUDmanager hUDmanager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -55,7 +57,7 @@ public class Inventory : MonoBehaviour
 
         if (!inventory.ContainsKey(item))
         {
-            test.Add(item);
+            inventoryList.Add(item);
             inventory.Add(item, 0);
         }
 
@@ -77,7 +79,7 @@ public class Inventory : MonoBehaviour
         }
         if (count == inventory[item])
         {
-            test.Remove(item);
+            inventoryList.Remove(item);
             inventory.Remove(item);
         }
 
@@ -85,6 +87,11 @@ public class Inventory : MonoBehaviour
 
         inventory[item] += count;
         Debug.Log($"[Inventory.AddItem] removed item {item.itemName}x{count} from inventory");
+    }
+
+    public Dictionary<Item, int> GetInventory()
+    {
+        return inventory;
     }
 
 
