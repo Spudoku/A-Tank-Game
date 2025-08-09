@@ -10,6 +10,9 @@ public class Turret : MonoBehaviour
     [SerializeField] Vector2 curLeft;
     [SerializeField] Vector2 curRight;
 
+    [SerializeField] float minRotation = -90f;
+    [SerializeField] float maxRotation = 90f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,17 +28,20 @@ public class Turret : MonoBehaviour
     void LookAtMouse()
     {
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector3 dir = mousePos - transform.position;
 
-        // float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-        // float curAngle = transform.rotation.eulerAngles.z;
+        Vector3 localMousePos = transform.parent.InverseTransformPoint(mousePos);
+        Vector3 dir = localMousePos - transform.localPosition;
 
-        // float clampedAngle = Mathf.Clamp(Mathf.DeltaAngle(0, targetAngle), minRotation, maxRotation);
+        float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-        // transform.rotation = Quaternion.Euler(0, 0, clampedAngle);
-        curLeft = -parent.transform.right;
-        curRight = parent.transform.right;
+        // Clamp the angle within the defined limits
+        Debug.Log($"{Mathf.DeltaAngle(0, targetAngle)}");
+
+        float clampedAngle = Mathf.Clamp(Mathf.Abs(Mathf.DeltaAngle(0, targetAngle)), minRotation, maxRotation);
+
+        // Apply the clamped angle to the object's local rotation
+        transform.localRotation = Quaternion.Euler(0, 0, clampedAngle);
 
 
     }
