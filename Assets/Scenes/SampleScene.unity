@@ -202,7 +202,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 13961447}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -243,8 +243,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10f9112b023765a46b0058b28dd271fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minRotation: 0
-  maxRotation: 180
+  parent: {fileID: 1808281069}
+  curLeft: {x: 0, y: 0}
+  curRight: {x: 0, y: 0}
 --- !u!1 &35239039
 GameObject:
   m_ObjectHideFlags: 0
