@@ -6,9 +6,7 @@ public class Inventory : MonoBehaviour
 {
     public bool isTarget = false;
     public int inventorySize = 10;
-
-    [SerializeField] private Dictionary<Item, int> inventory = new Dictionary<Item, int>();
-    public List<Item> inventoryList = new List<Item>();
+    private ItemStack[] inventoryList;
 
     [Header("Active Item")]
     [SerializeField] private Item activeItem = null;
@@ -26,10 +24,9 @@ public class Inventory : MonoBehaviour
     void Start()
     {
         hUDmanager.SelectItemAtIndex(0);
-        for (int i = 0; i < inventorySize; i++)
-        {
-            inventoryList.Add(null);
-        }
+
+        // Inventory Initialization
+        inventoryList = new ItemStack[inventorySize];
     }
 
     void Update()
@@ -51,21 +48,11 @@ public class Inventory : MonoBehaviour
         selectedIndexDebug = selectedIndex;
     }
 
-    public void SwitchToItem(Item item)
-    {
-        if (!inventory.ContainsKey(item))
-        {
-            Debug.Log($"[Inventory.SwitchToItem] cannot switch to {item.itemName} because it is not in the inventory");
-        }
-        activeItem = item;
-
-        cooldown = 0;
-    }
 
     public void SelectItemAtIndex(int index)
     {
-        activeItem = inventoryList[index];
-        SwitchToItem(activeItem);
+        activeItem = inventoryList[index].Item;
+
     }
 
     // activate the item's Action and remove one instance of the item
@@ -82,70 +69,55 @@ public class Inventory : MonoBehaviour
 
     public void AddItem(Item item, int count)
     {
-        if (!HasCapacityForItem(item))
-        {
-            Debug.Log($"[Inventory.AddItem] inventory is full!");
-            return;
-        }
+        int index = IndexOf(item);
 
-        if (!inventory.ContainsKey(item))
+        // inventory currently does not contain item
+        if (index < 0)
         {
-            if (inventoryList.Contains(null))
+            // check capacity
+            index = IndexOf(null);
+            if (index < 0)
             {
-                inventoryList[IndexOf(null)] = item;
+                Debug.Log($"[Inventory.AddItem] inventory is full!");
+                return;
             }
-            else
-            {
-                inventoryList.Add(item);
-            }
-
-            inventory.Add(item, 0);
+            inventoryList[index] = new ItemStack(item, count);
         }
-
-        if (inventoryList[selectedIndex] != null)
+        else
         {
-            SelectItemAtIndex(selectedIndex);
+            inventoryList[index].Add(count);
+            Debug.Log($"[Inventory.AddItem] added {item.itemName} x {count} to inventory");
         }
 
-        inventory[item] += count;
-        Debug.Log($"[Inventory.AddItem] added item {item.itemName}x{count} to inventory");
-        UpdateHudAtIndex(inventoryList.IndexOf(item));
     }
 
     public void RemoveItem(Item item, int count)
     {
-        if (!inventory.ContainsKey(item))
-        {
-            Debug.Log($"[Inventory.AddItem] cannot remove {item.itemName}; none found in inventory");
-        }
+        int index = IndexOf(item);
 
-        if (count > inventory[item])
+        if (index < 0)
         {
-            Debug.Log($"[Inventory.AddItem] cannot remove {count} of {item.itemName} from inventory!");
+            Debug.Log($"[Inventory.RemoveItem] cannot remove {item.itemName}; none found in inventory");
             return;
         }
-        if (count == inventory[item])
+
+        ItemStack stack = inventoryList[index];
+        if (stack.Count < count)
         {
-            inventoryList[IndexOf(item)] = null;
-            // inventoryList.Remove(item);
-            inventory.Remove(item);
-            UpdateHudAtIndex(inventoryList.IndexOf(item));
-            Debug.Log($"[Inventory.AddItem] removed item {item.itemName}x{count} from inventory; was last of its kind");
+            Debug.Log($"[Inventory.RemoveItem] cannot remove {count} of {item.itemName} from inventory!");
             return;
         }
 
 
+        stack.Remove(count);
+        if (stack.Count == count)
+        {
+            inventoryList[index] = null;
+            Debug.Log($"[Inventory.RemoveItem] cleared ");
+        }
 
-        inventory[item] -= count;
-        Debug.Log($"[Inventory.AddItem] removed item {item.itemName}x{count} from inventory");
-        UpdateHudAtIndex(inventoryList.IndexOf(item));
-    }
+        Debug.Log($"[Inventory.RemoveItem] removed item {item.itemName}x{count} from inventory");
 
-
-
-    public int IndexOf(Item item)
-    {
-        return inventoryList.IndexOf(item);
     }
 
     public int Size()
@@ -153,15 +125,23 @@ public class Inventory : MonoBehaviour
         return inventorySize;
     }
 
-    public Dictionary<Item, int> GetInventory()
+    public int IndexOf(Item item)
     {
-        return inventory;
+        for (int i = 0; i < inventorySize; i++)
+        {
+            if (inventoryList[i] == null)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 
-    void UpdateHudAtIndex(int index)
+    public ItemStack ItemAtIndex(int index)
     {
-        hUDmanager.UpdateHudAtIndex(index, inventoryList[index], inventory[inventoryList[index]]);
+        return inventoryList[index];
     }
+
 
     private void ChangeSelectedIndex(float amount)
     {
@@ -170,27 +150,17 @@ public class Inventory : MonoBehaviour
             return;
         }
         selectedIndex += (int)amount;
-        if (selectedIndex >= inventoryList.Count)
+        if (selectedIndex >= inventorySize)
         {
             selectedIndex = 0;
         }
         else if (selectedIndex < 0)
         {
-            selectedIndex = inventoryList.Count - 1;
+            selectedIndex = inventorySize - 1;
         }
         Debug.Log($"[Inventory.ChangeSelectedIndex] trying to access index {selectedIndex}");
-        activeItem = inventoryList[selectedIndex];
+        activeItem = inventoryList[selectedIndex].Item;
 
         hUDmanager.SelectItemAtIndex(selectedIndex);
-    }
-
-    public bool HasCapacityForItem(Item item)
-    {
-        if (inventory.Count >= inventorySize && !inventory.ContainsKey(item))
-        {
-            Debug.Log($"[Inventory.AddItem] inventory is full!");
-            return false;
-        }
-        return true;
     }
 }

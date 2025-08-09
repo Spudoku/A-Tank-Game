@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine;
+using System;
 
 public class HUDmanager : MonoBehaviour
 {
@@ -30,28 +31,32 @@ public class HUDmanager : MonoBehaviour
     #region Inventory
     private void InitInventory()
     {
-
+        UpdateInventoryHUD();
     }
 
-    public void UpdateHudAtIndex(int index, Item item, int count)
+    public void UpdateInventoryHUD()
     {
-        InventorySlot slot = GetSlotAtIndex(index);
-        if (index < 0)
+        for (int i = 0; i < targetInventory.Size(); i++)
         {
-            // clear item at that slot
+            UpdateInventoryHUDAtIndex(i);
+        }
+    }
+
+    public void UpdateInventoryHUDAtIndex(int index)
+    {
+        ItemStack stack = targetInventory.ItemAtIndex(index);
+        InventorySlot slot = inventorySlots[index].GetComponent<InventorySlot>();
+        if (stack == null)
+        {
+
             slot.ClearItem();
         }
         else
         {
-            slot.SetItem(item, count);
+            slot.SetItem(stack);
         }
     }
 
-    private InventorySlot GetSlotAtIndex(int index)
-    {
-        Debug.Log($"[hudManager.GetSlotAtIndex] trying to access slot at index {index}");
-        return inventorySlots[index].GetComponent<InventorySlot>();
-    }
 
     public void SelectItemAtIndex(int index)
     {

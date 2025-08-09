@@ -1,6 +1,7 @@
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 
 // visual container for inventory
@@ -13,37 +14,35 @@ public class InventorySlot : MonoBehaviour
     [Header("Other")]
     [SerializeField] private Sprite placeHolder;
 
-
-    int count;
+    ItemStack itemStack;
 
     void Awake()
     {
         ClearItem();
     }
 
-    public void SetItem(Item item, int num)
+    public void SetItem(ItemStack stack)
     {
-        count = num;
-        spriteImage.sprite = item.sprite;
+        itemStack = stack;
+        spriteImage.sprite = itemStack.Item.sprite;
         UpdateCount();
     }
 
     public void ClearItem()
     {
         spriteImage.sprite = placeHolder;
-        count = 0;
         UpdateCount();
     }
 
     public void UpdateCount()
     {
-        if (count == 0)
+        if (itemStack.Count == 0)
         {
             countText.text = "";
         }
         else
         {
-            countText.text = $"{count}";
+            countText.text = $"{itemStack.Count}";
         }
     }
 }
