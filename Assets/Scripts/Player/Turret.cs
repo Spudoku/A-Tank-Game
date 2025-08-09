@@ -36,23 +36,11 @@ public class Turret : MonoBehaviour
         float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
         // Clamp the angle within the defined limits
+        float currentLocalAngle = transform.localEulerAngles.z;
 
+        float deltaAngle = Mathf.DeltaAngle(currentLocalAngle, targetAngle);
 
-        float deltaAngle = Mathf.DeltaAngle(minRotation, targetAngle);
-        Debug.Log($"{deltaAngle}");
-        if (deltaAngle < minRotation)
-        {
-            if (Mathf.Abs(deltaAngle) >= maxRotation / 2)
-            {
-                deltaAngle = maxRotation;
-            }
-            else if (Mathf.Abs(deltaAngle) < maxRotation / 2)
-            {
-                deltaAngle = minRotation;
-            }
-        }
-
-        float clampedAngle = Mathf.Clamp(deltaAngle, minRotation, maxRotation);
+        float clampedAngle = Mathf.Clamp(currentLocalAngle + deltaAngle, minRotation, maxRotation);
 
         // Apply the clamped angle to the object's local rotation
         transform.localRotation = Quaternion.Euler(0, 0, clampedAngle);
