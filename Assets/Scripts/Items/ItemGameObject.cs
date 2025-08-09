@@ -9,6 +9,8 @@ public class ItemGameObject : MonoBehaviour
     public Item Item;
     public int count;
 
+    private ItemStack stack;
+
     private Rigidbody2D rb;
 
     bool isCollected = false;
@@ -20,6 +22,8 @@ public class ItemGameObject : MonoBehaviour
         {
             count = 1;
         }
+
+        stack = new ItemStack(Item, count);
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = Item.sprite;
     }
@@ -27,10 +31,7 @@ public class ItemGameObject : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         Inventory inventory = collision.gameObject.GetComponentInParent<Inventory>();
-        if (inventory != null)
-        {
-            Debug.Log($"[ItemGameObject.OnTriggerEnter2D] inventory can hold this item? {inventory.HasCapacityForItem(Item)}");
-        }
+
 
         if (!isCollected && inventory != null && inventory.HasCapacityForItem(Item))
         {
@@ -43,7 +44,7 @@ public class ItemGameObject : MonoBehaviour
     void Pickup(Inventory inventory)
     {
         // detect an inventory and add <count> of this item to that number
-        inventory.AddItem(Item, count);
+        inventory.AddItem(stack);
     }
 
     private IEnumerator DespawnSequence()

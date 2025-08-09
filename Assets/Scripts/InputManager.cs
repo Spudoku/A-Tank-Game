@@ -31,6 +31,7 @@ public class InputManager : MonoBehaviour
         Movement = moveInput.ReadValue<Vector2>();
         MouseScrollInput = scrollInput.ReadValue<float>();
         // Debug.Log($"[InputManager.Update] mouse scroll input: {MouseScrollInput}");
+
         useWasPressed = useInput.WasPressedThisFrame();
         useWasHeld = useInput.IsPressed();
     }

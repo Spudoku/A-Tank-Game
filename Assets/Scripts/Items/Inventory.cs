@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour
@@ -43,6 +44,11 @@ public class Inventory : MonoBehaviour
         if (isTarget)
         {
             ChangeSelectedIndex(InputManager.MouseScrollInput);
+            if (InputManager.useWasPressed)
+            {
+                Debug.Log($"[Inventory.Update] trying to use an item!");
+                UseActiveItem();
+            }
         }
         if (activeItem == null)
         {
@@ -73,12 +79,34 @@ public class Inventory : MonoBehaviour
         activeItem.Use();
         cooldown = activeItem.useSpeed;
         RemoveItem(activeItem, 1);
+
+        if (IndexOf(activeItem) < 0)
+        {
+            activeItem = null;
+        }
     }
 
-    public void AddItem(Item item, int count)
+    // probably won't be used but oh well
+    public void UseItemAtIndex(int index)
+    {
+        if (index < 0 || index >= inventoryList.Count())
+        {
+            return;
+        }
+        ItemStack stack = inventoryList[index];
+        stack.Item.Use();
+    }
+
+    public void AddItem(ItemStack stack)
+    {
+        AddItem(stack.Item, stack.Count);
+    }
+
+    // Should probably just use ItemStacks but it works :)
+    private void AddItem(Item item, int count)
     {
         int index = IndexOf(item);
-        Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
+        // Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
         // inventory currently does not contain item
         if (index < 0)
         {
@@ -90,6 +118,8 @@ public class Inventory : MonoBehaviour
                 return;
             }
             inventoryList[index] = new ItemStack(item, count);
+            Debug.Log($"[Inventory.AddItem] added {item.itemName} x {count} to inventory");
+            SelectItemAtIndex(index);
         }
         else
         {
@@ -119,11 +149,17 @@ public class Inventory : MonoBehaviour
         }
 
 
-        stack.Remove(count);
+
         if (stack.Count == count)
         {
-            inventoryList[index] = null;
+            inventoryList[index] = new ItemStack();
             Debug.Log($"[Inventory.RemoveItem] cleared ");
+            hUDmanager.UpdateInventoryHUDAtIndex(index);
+            return;
+        }
+        else
+        {
+            stack.Remove(count);
         }
 
         Debug.Log($"[Inventory.RemoveItem] removed item {item.itemName}x{count} from inventory");
@@ -170,7 +206,7 @@ public class Inventory : MonoBehaviour
         {
             selectedIndex = inventorySize - 1;
         }
-        Debug.Log($"[Inventory.ChangeSelectedIndex] trying to access index {selectedIndex}");
+        // Debug.Log($"[Inventory.ChangeSelectedIndex] trying to access index {selectedIndex}");
         activeItem = inventoryList[selectedIndex].Item;
 
         hUDmanager.SelectItemAtIndex(selectedIndex);

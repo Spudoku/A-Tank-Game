@@ -135,6 +135,9 @@ public class PlayerController : MonoBehaviour
 
     public IEnumerator Rectify()
     {
+        rb.linearVelocity = new();
+        rb.angularVelocity = new();
+
         rectifyTimer = stats.rectifyCooldown + stats.rectifyTime;
         float elapsedTime = 0f;
 

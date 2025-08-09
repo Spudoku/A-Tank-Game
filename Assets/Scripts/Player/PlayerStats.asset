@@ -19,7 +19,7 @@ MonoBehaviour:
   groundDeceleration: 10
   airAcceleration: 0.1
   airDeceleration: 5
-  maxSpeed: 5
+  maxSpeed: 10
   airRotation: 90
   GroundLayer:
     serializedVersion: 2

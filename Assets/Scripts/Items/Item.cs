@@ -22,6 +22,6 @@ public class Item : ScriptableObject
 
     protected virtual void Action()
     {
-
+        Debug.Log($"[{itemName}] performed the action!");
     }
 }
