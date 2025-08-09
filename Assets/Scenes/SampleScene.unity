@@ -181,6 +181,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: e8421a95e0d120345baa8788cb140072, type: 3}
       insertIndex: -1
       addedObject: {fileID: 13961448}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: e8421a95e0d120345baa8788cb140072, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 13961450}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: e8421a95e0d120345baa8788cb140072, type: 3}
 --- !u!4 &13961446 stripped
 Transform:
@@ -228,6 +231,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.25
+--- !u!114 &13961450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13961447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10f9112b023765a46b0058b28dd271fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minRotation: 0
+  maxRotation: 180
 --- !u!1 &35239039
 GameObject:
   m_ObjectHideFlags: 0
