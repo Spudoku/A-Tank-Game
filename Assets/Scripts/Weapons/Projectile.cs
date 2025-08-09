@@ -7,6 +7,7 @@ public class Projectile : MonoBehaviour
 
     [Header("Cosmetics")]
     AudioClip hitSFX;
+    public GameObject owner;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,5 +19,14 @@ public class Projectile : MonoBehaviour
     void Update()
     {
 
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (owner != null && collision.gameObject == owner)
+        {
+            return;
+        }
+        Destroy(gameObject);
     }
 }

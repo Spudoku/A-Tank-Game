@@ -184,8 +184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 954f65ab8d779bd42ab40742cf97a869, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Item: {fileID: 11400000, guid: cfa4bda119c3d0d45b6e1a1d2056d6e2, type: 2}
-  count: 1
+  Item: {fileID: 11400000, guid: ddd4ec86e0b7e794f846f9f9be6b12a1, type: 2}
+  count: 100
 --- !u!50 &7366444021404329601
 Rigidbody2D:
   serializedVersion: 5

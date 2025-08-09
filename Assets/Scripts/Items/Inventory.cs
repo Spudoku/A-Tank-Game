@@ -16,6 +16,9 @@ public class Inventory : MonoBehaviour
 
     public bool initialized = false;
 
+    [Header("Weapons")]
+    public Transform launchPoint;
+
     [Header("Debug")]
     [SerializeField] string activeItemName;
     [SerializeField] int selectedIndexDebug;
@@ -75,6 +78,12 @@ public class Inventory : MonoBehaviour
         if (activeItem == null || cooldown > 0)
         {
             return;
+        }
+
+        if (activeItem is Weapon activeWeapon)
+        {
+            activeWeapon.launchPoint = launchPoint;
+            activeWeapon.owner = gameObject;
         }
         activeItem.Use();
         cooldown = activeItem.useSpeed;
