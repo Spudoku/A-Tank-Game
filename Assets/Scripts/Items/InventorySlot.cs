@@ -24,7 +24,15 @@ public class InventorySlot : MonoBehaviour
     public void SetItem(ItemStack stack)
     {
         itemStack = stack;
-        spriteImage.sprite = itemStack.Item.sprite;
+        if (itemStack.Item == null)
+        {
+            spriteImage.sprite = placeHolder;
+        }
+        else
+        {
+            spriteImage.sprite = itemStack.Item.sprite;
+        }
+
         UpdateCount();
     }
 
@@ -36,7 +44,8 @@ public class InventorySlot : MonoBehaviour
 
     public void UpdateCount()
     {
-        if (itemStack.Count == 0)
+
+        if (itemStack == null || itemStack.Count == 0)
         {
             countText.text = "";
         }

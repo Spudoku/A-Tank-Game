@@ -21,12 +21,20 @@ public class Inventory : MonoBehaviour
 
     public HUDmanager hUDmanager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+
+    void Awake()
     {
+
+        inventoryList = new ItemStack[inventorySize];
+        for (int i = 0; i < inventorySize; i++)
+        {
+            inventoryList[i] = new ItemStack();
+        }
+        hUDmanager.InitInventoryHUD();
+        hUDmanager.UpdateInventoryHUD();
         hUDmanager.SelectItemAtIndex(0);
 
-        // Inventory Initialization
-        inventoryList = new ItemStack[inventorySize];
     }
 
     void Update()
@@ -70,7 +78,7 @@ public class Inventory : MonoBehaviour
     public void AddItem(Item item, int count)
     {
         int index = IndexOf(item);
-
+        Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
         // inventory currently does not contain item
         if (index < 0)
         {
@@ -88,6 +96,7 @@ public class Inventory : MonoBehaviour
             inventoryList[index].Add(count);
             Debug.Log($"[Inventory.AddItem] added {item.itemName} x {count} to inventory");
         }
+        hUDmanager.UpdateInventoryHUDAtIndex(index);
 
     }
 
@@ -105,6 +114,7 @@ public class Inventory : MonoBehaviour
         if (stack.Count < count)
         {
             Debug.Log($"[Inventory.RemoveItem] cannot remove {count} of {item.itemName} from inventory!");
+
             return;
         }
 
@@ -117,7 +127,7 @@ public class Inventory : MonoBehaviour
         }
 
         Debug.Log($"[Inventory.RemoveItem] removed item {item.itemName}x{count} from inventory");
-
+        hUDmanager.UpdateInventoryHUDAtIndex(index);
     }
 
     public int Size()
@@ -127,9 +137,11 @@ public class Inventory : MonoBehaviour
 
     public int IndexOf(Item item)
     {
+        // Debug.Log($"[Inventory.IndexOf] looking for {item.itemName}");
         for (int i = 0; i < inventorySize; i++)
         {
-            if (inventoryList[i] == null)
+
+            if ((inventoryList[i].Item == null && item == null) || inventoryList[i].Item == item)
             {
                 return i;
             }
@@ -162,5 +174,10 @@ public class Inventory : MonoBehaviour
         activeItem = inventoryList[selectedIndex].Item;
 
         hUDmanager.SelectItemAtIndex(selectedIndex);
+    }
+
+    public bool HasCapacityForItem(Item item)
+    {
+        return IndexOf(item) >= 0 || IndexOf(null) >= 0;
     }
 }

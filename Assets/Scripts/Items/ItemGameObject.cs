@@ -27,6 +27,11 @@ public class ItemGameObject : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         Inventory inventory = collision.gameObject.GetComponentInParent<Inventory>();
+        if (inventory != null)
+        {
+            Debug.Log($"[ItemGameObject.OnTriggerEnter2D] inventory can hold this item? {inventory.HasCapacityForItem(Item)}");
+        }
+
         if (!isCollected && inventory != null && inventory.HasCapacityForItem(Item))
         {
             isCollected = true;

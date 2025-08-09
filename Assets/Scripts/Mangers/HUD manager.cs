@@ -17,21 +17,33 @@ public class HUDmanager : MonoBehaviour
 
     void Awake()
     {
-        // Inventory Stuff
-        InitInventory();
-        targetInventory.hUDmanager = this;
+
+
+
+
+    }
+
+    #region Inventory
+    public void InitInventoryHUD()
+    {
+
+        if (targetInventory != null)
+        {
+            targetInventory.hUDmanager = this;
+
+        }
+        else
+        {
+            return;
+        }
         // add slots
         for (int i = 0; i < targetInventory.Size(); i++)
         {
             GameObject newSlot = Instantiate(slotPrefab, InventoryHUD.transform);
             inventorySlots.Add(newSlot);
         }
-    }
 
-    #region Inventory
-    private void InitInventory()
-    {
-        UpdateInventoryHUD();
+
     }
 
     public void UpdateInventoryHUD()
@@ -44,6 +56,8 @@ public class HUDmanager : MonoBehaviour
 
     public void UpdateInventoryHUDAtIndex(int index)
     {
+        // Debug.Log($"[UpdateInventoryHUDAtIndex] targetInventoryExists? {targetInventory != null}");
+        // Debug.Log($"[UpdateInventoryHUDAtIndex] stack is supposed to be {targetInventory.ItemAtIndex(index).Item.itemName}");
         ItemStack stack = targetInventory.ItemAtIndex(index);
         InventorySlot slot = inventorySlots[index].GetComponent<InventorySlot>();
         if (stack == null)

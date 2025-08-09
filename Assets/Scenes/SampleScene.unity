@@ -2105,13 +2105,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isTarget: 1
-  inventoryList: []
+  inventorySize: 10
   activeItem: {fileID: 0}
   cooldown: 0
   initialized: 0
   activeItemName: 
   selectedIndexDebug: 0
-  hUDmanager: {fileID: 0}
+  hUDmanager: {fileID: 246383370}
 --- !u!1001 &1917067266
 PrefabInstance:
   m_ObjectHideFlags: 0
