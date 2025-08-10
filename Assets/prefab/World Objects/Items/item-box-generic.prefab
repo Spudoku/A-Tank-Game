@@ -104,16 +104,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.18
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -166,6 +170,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 156936413393571068}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5870297592621679940}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
 --- !u!1 &1192371092610607635 stripped
 GameObject:
@@ -305,6 +312,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.2, y: 1.2}
   m_EdgeRadius: 0
+--- !u!114 &5870297592621679940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192371092610607635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxHealth: 50
+  CurHealth: 0
 --- !u!4 &2117217113880412790 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}

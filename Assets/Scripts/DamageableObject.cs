@@ -1,13 +1,19 @@
 using System.Collections;
-using NUnit.Framework;
 using UnityEngine;
 
 public class DamageableObject : MonoBehaviour
 {
-    public float MaxHealth { get; private set; }
-    public float CurHealth { get; private set; }
+    public float MaxHealth = 1;
+    public float CurHealth;
 
-
+    void Awake()
+    {
+        if (MaxHealth < 1)
+        {
+            MaxHealth = 1;
+        }
+        CurHealth = MaxHealth;
+    }
     public void Damage(float amount)
     {
         ChangeHp(-Mathf.Abs(amount));
@@ -21,7 +27,7 @@ public class DamageableObject : MonoBehaviour
     protected void ChangeHp(float amount)
     {
         CurHealth += amount;
-
+        Debug.Log($"[DamageableObject.ChangeHP] {gameObject} now has {CurHealth} HP!");
         if (CurHealth > MaxHealth)
         {
             CurHealth = MaxHealth;
