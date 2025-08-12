@@ -84,8 +84,13 @@ public class Inventory : MonoBehaviour
         {
             activeWeapon.launchPoint = launchPoint;
             activeWeapon.owner = gameObject;
+            activeItem.Use();
         }
-        activeItem.Use();
+        else
+        {
+            activeItem.Use();
+        }
+
         cooldown = activeItem.useSpeed;
         RemoveItem(activeItem, 1);
 

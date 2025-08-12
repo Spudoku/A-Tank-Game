@@ -1,4 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
@@ -20,8 +23,11 @@ public class Projectile : MonoBehaviour
     AudioClip hitSFX;
 
     [Header("Other")]
-
+    public WeaponInstruction[] onHitInstructions;
     public GameObject owner;
+
+
+    bool hasHit = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -37,6 +43,11 @@ public class Projectile : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if (hasHit)
+        {
+            return;
+        }
+        hasHit = true;
         if (hitParticles != null)
         {
             hitParticles.Play();
@@ -77,7 +88,21 @@ public class Projectile : MonoBehaviour
             }
         }
 
+        // execute any instructions
+        foreach (WeaponInstruction instruction in onHitInstructions)
+        {
+            instruction.SetOwner(owner);
+            instruction.AssignPositionAndRotation(transform.position, transform.rotation);
+            instruction.Execute();
+        }
 
+        StartCoroutine(DelayedDespawn());
+    }
+
+    private IEnumerator DelayedDespawn()
+    {
+        yield return null;
+        yield return null;
         Destroy(gameObject);
     }
 

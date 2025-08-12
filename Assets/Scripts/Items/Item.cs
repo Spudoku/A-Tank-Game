@@ -17,11 +17,12 @@ public class Item : ScriptableObject
     public virtual void Use()
     {
 
-        Action();
+
     }
 
-    protected virtual void Action()
+    public virtual void Use(Vector2 location, Quaternion rotation)
     {
-        Debug.Log($"[{itemName}] performed the action!");
+
     }
+
 }
