@@ -133,7 +133,12 @@ public class Inventory : MonoBehaviour
             }
             inventoryList[index] = new ItemStack(item, count);
             Debug.Log($"[Inventory.AddItem] added {item.itemName} x {count} to inventory");
-            SelectItemAtIndex(index);
+
+            if (activeItem == null)
+            {
+                SelectItemAtIndex(index);
+            }
+
         }
         else
         {

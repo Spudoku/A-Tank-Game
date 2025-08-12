@@ -43,9 +43,9 @@ public class Weapon : Item
 
     protected void Launch(Vector2 location, Quaternion rotation)
     {
-        GameObject proj = Instantiate(projectile);
-        proj.transform.SetPositionAndRotation(location, rotation);
+        GameObject proj = Instantiate(projectile, location, rotation);
         Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
-        projRB.AddForce(launchPoint.transform.right.normalized * defaultForce, ForceMode2D.Impulse);
+        projRB.linearVelocity = (launchPoint.transform.right.normalized * defaultForce) / projRB.mass;
+        // projRB.AddForce(launchPoint.transform.right.normalized * defaultForce, ForceMode2D.Impulse);
     }
 }
