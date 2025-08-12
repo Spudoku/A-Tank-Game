@@ -176,7 +176,7 @@ public class Inventory : MonoBehaviour
             stack.Remove(count);
         }
 
-        Debug.Log($"[Inventory.RemoveItem] removed item {item.itemName}x{count} from inventory");
+        // Debug.Log($"[Inventory.RemoveItem] removed item {item.itemName}x{count} from inventory");
         hUDmanager.UpdateInventoryHUDAtIndex(index);
     }
 

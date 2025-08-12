@@ -1,4 +1,4 @@
-using Unity.Mathematics;
+
 using UnityEngine;
 [System.Serializable]
 public class WeaponInstruction
@@ -28,14 +28,15 @@ public class WeaponInstruction
 
     public bool Execute()
     {
+        Debug.Log($"[WeaponInstruction.Execute] instruction of type {type}. Position: {position}, rotation: {rotation}");
         if (type == InstructionType.spawnObject)
         {
-            if (objectPrefab != null)
+            if (objectPrefab == null)
             {
                 return false;
             }
             // spawn object
-
+            _ = GameObject.Instantiate(objectPrefab, position, rotation);
         }
         else if (type == InstructionType.useItem)
         {
@@ -69,5 +70,10 @@ public class WeaponInstruction
     public void SetOwner(GameObject newOwner)
     {
         owner = newOwner;
+    }
+
+    public InstructionType GetInstructionType()
+    {
+        return type;
     }
 }

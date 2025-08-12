@@ -91,6 +91,7 @@ public class Projectile : MonoBehaviour
         // execute any instructions
         foreach (WeaponInstruction instruction in onHitInstructions)
         {
+            Debug.Log($"[Projectile.OnCollisionEnter2D] Attempting to execute instruction {instruction.GetInstructionType()}");
             instruction.SetOwner(owner);
             instruction.AssignPositionAndRotation(transform.position, transform.rotation);
             instruction.Execute();

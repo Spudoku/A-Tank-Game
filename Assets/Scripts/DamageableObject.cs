@@ -27,7 +27,7 @@ public class DamageableObject : MonoBehaviour
     protected void ChangeHp(float amount)
     {
         CurHealth += amount;
-        Debug.Log($"[DamageableObject.ChangeHP] {gameObject} now has {CurHealth} HP!");
+        // Debug.Log($"[DamageableObject.ChangeHP] {gameObject} now has {CurHealth} HP!");
         if (CurHealth > MaxHealth)
         {
             CurHealth = MaxHealth;
