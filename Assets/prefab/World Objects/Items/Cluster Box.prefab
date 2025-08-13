@@ -97,19 +97,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_Name
-      value: item-box-generic
+      value: Cluster Boxc
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
+      propertyPath: m_Size.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
+      propertyPath: m_Size.y
+      value: 0.6875
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 4453136107628104968, guid: 0fa076c0c36dce94cb9d975a4e19b171, type: 3}
     - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_WasSpriteAssigned
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -191,8 +199,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 954f65ab8d779bd42ab40742cf97a869, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Item: {fileID: 11400000, guid: f0c24d0c06af9b0439888eb02c9f93e8, type: 2}
-  count: 1
+  Item: {fileID: 11400000, guid: c64d7955f6ab69942bc5bc09237c371f, type: 2}
+  count: 20
 --- !u!50 &7366444021404329601
 Rigidbody2D:
   serializedVersion: 5
@@ -254,12 +262,12 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.5}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.25, y: 0.6875}
+    newSize: {x: 0.25, y: 0.6875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -300,12 +308,12 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.5}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.25, y: 0.6875}
+    newSize: {x: 0.25, y: 0.6875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0

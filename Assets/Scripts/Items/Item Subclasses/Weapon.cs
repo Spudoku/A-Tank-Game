@@ -5,6 +5,7 @@ public class Weapon : Item
 {
     [SerializeField] protected GameObject projectile;
     [SerializeField] protected float defaultForce;
+    [SerializeField] protected float angleVariance;
     public Transform launchPoint;
     public GameObject owner;
 
@@ -41,11 +42,11 @@ public class Weapon : Item
     }
 
 
-    protected void Launch(Vector2 location, Quaternion rotation)
+    protected virtual void Launch(Vector2 location, Quaternion rotation)
     {
-        GameObject proj = Instantiate(projectile, location, rotation);
+        Quaternion variedRotation = rotation * Quaternion.AngleAxis(Random.Range(-angleVariance, angleVariance), Vector3.forward);
+        GameObject proj = Instantiate(projectile, location, variedRotation);
         Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
-        projRB.linearVelocity = (launchPoint.transform.right.normalized * defaultForce) / projRB.mass;
-        // projRB.AddForce(launchPoint.transform.right.normalized * defaultForce, ForceMode2D.Impulse);
+        projRB.linearVelocity = (proj.transform.right.normalized * defaultForce) / projRB.mass;
     }
 }

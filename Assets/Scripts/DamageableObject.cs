@@ -38,7 +38,7 @@ public class DamageableObject : MonoBehaviour
         }
     }
 
-    protected IEnumerator Die()
+    protected virtual IEnumerator Die()
     {
         yield return null;
 
