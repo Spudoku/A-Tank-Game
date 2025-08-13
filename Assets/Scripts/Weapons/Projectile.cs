@@ -1,23 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
     [Header("Weapon Statistics")]
     public float Damage;
+    [SerializeField] float blastRadius;
     public bool heals = false;
 
-    [SerializeField] protected float blastRadius = 0;
+
+    [SerializeField] private static GameObject explosionPrefab;
 
 
     [Header("Cosmetics")]
-
+    [SerializeField] private static GameObject explosionParticlePlayer;
 
     [SerializeField] private ParticleSystem trail;
-    [SerializeField] private ParticleSystem hitParticles;
+
+
 
     [Header("Sounds")]
     AudioClip hitSFX;
@@ -35,6 +36,8 @@ public class Projectile : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+
     }
 
     // Update is called once per frame
@@ -58,16 +61,14 @@ public class Projectile : MonoBehaviour
             return;
         }
         hasHit = true;
-        if (hitParticles != null)
-        {
-            hitParticles.Play();
-        }
+
 
 
         List<DamageableObject> targets = new List<DamageableObject>();
         // determine which objects should take damage
         if (blastRadius > 0)
         {
+
             Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
             foreach (Collider2D collider in colliders)
             {
@@ -112,9 +113,16 @@ public class Projectile : MonoBehaviour
 
     private IEnumerator DelayedDespawn()
     {
+        if (explosionPrefab != null && blastRadius > 0)
+        {
+            GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        }
+
+
         yield return null;
         yield return null;
         Destroy(gameObject);
     }
+
 
 }
