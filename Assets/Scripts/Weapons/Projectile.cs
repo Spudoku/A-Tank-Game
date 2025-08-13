@@ -10,7 +10,7 @@ public class Projectile : MonoBehaviour
     public bool heals = false;
 
 
-    [SerializeField] private static GameObject explosionPrefab;
+    [SerializeField] private GameObject explosionPrefab;
 
 
     [Header("Cosmetics")]
@@ -32,6 +32,8 @@ public class Projectile : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    List<DamageableObject> targets = new List<DamageableObject>();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -48,7 +50,7 @@ public class Projectile : MonoBehaviour
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.TryGetComponent<Projectile>(out var proj))
         {
@@ -64,19 +66,12 @@ public class Projectile : MonoBehaviour
 
 
 
-        List<DamageableObject> targets = new List<DamageableObject>();
-        // determine which objects should take damage
-        if (blastRadius > 0)
-        {
 
-            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
-            foreach (Collider2D collider in colliders)
-            {
-                if (owner != null && collider.gameObject != owner && collider.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
-                {
-                    targets.Add(damageableObject);
-                }
-            }
+        // determine which objects should take damage
+        if (blastRadius > 0 && explosionPrefab != null)
+        {
+            InitiateExplosion();
+
         }
         else
         {
@@ -108,21 +103,14 @@ public class Projectile : MonoBehaviour
             instruction.Execute();
         }
 
-        StartCoroutine(DelayedDespawn());
-    }
-
-    private IEnumerator DelayedDespawn()
-    {
-        if (explosionPrefab != null && blastRadius > 0)
-        {
-            GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-        }
-
-
-        yield return null;
-        yield return null;
         Destroy(gameObject);
     }
+
+    private void InitiateExplosion()
+    {
+
+    }
+
 
 
 }
