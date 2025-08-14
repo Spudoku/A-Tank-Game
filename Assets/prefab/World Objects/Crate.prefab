@@ -150,6 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  team: 2
   MaxHealth: 250
   CurHealth: 0
 --- !u!61 &284229544330410911

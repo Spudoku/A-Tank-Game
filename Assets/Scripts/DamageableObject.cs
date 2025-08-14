@@ -3,6 +3,14 @@ using UnityEngine;
 
 public class DamageableObject : MonoBehaviour
 {
+    public enum Team
+    {
+        player,
+        enemy,
+        empty
+    }
+
+    public Team team = Team.empty;
     public float MaxHealth = 1;
     public float CurHealth;
 

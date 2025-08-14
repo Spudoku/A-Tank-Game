@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : DamageableObject
 {
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override IEnumerator Die()
     {
