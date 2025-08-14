@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
@@ -8,15 +9,11 @@ public class Projectile : MonoBehaviour
     public float Damage;
     [SerializeField] float blastRadius;
     public bool heals = false;
-
-
     [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private float explosionDamage = 0;
 
 
     [Header("Cosmetics")]
-    [SerializeField] private static GameObject explosionParticlePlayer;
-
-    [SerializeField] private ParticleSystem trail;
 
 
 
@@ -32,13 +29,14 @@ public class Projectile : MonoBehaviour
 
     private Rigidbody2D rb;
 
-    List<DamageableObject> targets = new List<DamageableObject>();
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-
+        if (explosionPrefab != null && blastRadius <= 0f)
+        {
+            blastRadius = 0.25f;
+        }
 
     }
 
@@ -65,35 +63,31 @@ public class Projectile : MonoBehaviour
         hasHit = true;
 
 
+        if (hitSFX != null)
+        {
+            AudioSource.PlayClipAtPoint(hitSFX, transform.position);
+        }
+
+
 
 
         // determine which objects should take damage
-        if (blastRadius > 0 && explosionPrefab != null)
-        {
-            InitiateExplosion();
-
-        }
-        else
-        {
-            if (owner != null && collision.gameObject != owner && collision.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
-            {
-                targets.Add(damageableObject);
-            }
-        }
-
-        // apply damage or healing to objects
-        foreach (DamageableObject target in targets)
+        if (!(owner != null && collision.gameObject == owner) && collision.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
         {
             if (heals)
             {
-                target.Heal(Damage);
+                damageableObject.Heal(Damage);
             }
             else
             {
-                target.Damage(Damage);
+                damageableObject.Damage(Damage);
             }
         }
 
+        if (explosionPrefab != null)
+        {
+            InitiateExplosion();
+        }
         // execute any instructions
         foreach (WeaponInstruction instruction in onHitInstructions)
         {
@@ -108,7 +102,12 @@ public class Projectile : MonoBehaviour
 
     private void InitiateExplosion()
     {
-
+        GameObject explosionGO = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        Explosion explosion = explosionGO.GetComponent<Explosion>();
+        if (explosion != null)
+        {
+            explosion.Initiate(owner, blastRadius, explosionDamage, heals);
+        }
     }
 
 

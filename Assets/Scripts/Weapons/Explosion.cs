@@ -14,7 +14,8 @@ public class Explosion : MonoBehaviour
 
     private bool hasExploded = false;
 
-    List<DamageableObject> targets = new List<DamageableObject>();
+    [SerializeField] float lifeTime = 0.25f;
+
 
     public void Initiate(GameObject owner, float blastRadius, float damage, bool heals)
     {
@@ -22,43 +23,48 @@ public class Explosion : MonoBehaviour
         this.blastRadius = blastRadius;
         this.damage = damage;
         this.heals = heals;
+        CalculateParticleSpeed();
         if (hasExploded)
         {
             return;
         }
         hasExploded = true;
-        Explode();
+        Debug.Log("[Explosion.Initiate] explosion initiated!");
+        StartCoroutine(Explode());
     }
 
     private IEnumerator Explode()
     {
-
+        Debug.Log("[Explosion.Explode] explosion coroutine has begun!");
         particles.Play();
 
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
         foreach (Collider2D collider in colliders)
         {
-            if (owner != null && collider.gameObject != owner && collider.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
+            if (!(owner != null && collider.gameObject == owner) && collider.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
             {
-                targets.Add(damageableObject);
+                Debug.Log($"[Explosion.Explode] targeting object {collider.gameObject}!");
+                if (heals)
+                {
+                    damageableObject.Heal(damage);
+                }
+                else
+                {
+                    damageableObject.Damage(damage);
+                }
             }
         }
 
-        foreach (DamageableObject target in targets)
-        {
-            if (heals)
-            {
-                target.Heal(damage);
-            }
-            else
-            {
-                target.Damage(damage);
-            }
-        }
+        Debug.Log($"[Explosion.Explode] waiting for particles to dissapate!");
+        yield return new WaitForSeconds(lifeTime);
+        Debug.Log($"[Explosion.Explode] destroying explosion object!");
+        Destroy(gameObject);
+    }
 
-        while (particles.particleCount > 0)
-        {
-            yield return null;
-        }
+    private void CalculateParticleSpeed()
+    {
+        var main = particles.main;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0, lifeTime);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(0, blastRadius / lifeTime);
     }
 }
