@@ -49,6 +49,10 @@ public class InventorySlot : MonoBehaviour
         {
             countText.text = "";
         }
+        else if (itemStack.Count > 100000)
+        {
+            countText.text = $"∞";
+        }
         else
         {
             countText.text = $"{itemStack.Count}";

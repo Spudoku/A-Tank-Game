@@ -134,7 +134,8 @@ MonoBehaviour:
   Damage: 10
   blastRadius: 0
   heals: 0
-  trail: {fileID: 6955535230213692219}
+  explosionPrefab: {fileID: 0}
+  explosionDamage: 0
   onHitInstructions: []
   owner: {fileID: 0}
 --- !u!70 &1560475017647482794
@@ -5234,8 +5235,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.1
-      minScalar: 0
+      scalar: 0.2
+      minScalar: 0.1
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -5988,8 +5989,8 @@ ParticleSystem:
     rateOverDistance:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
-      minScalar: 0
+      scalar: 1
+      minScalar: 10
       maxCurve:
         serializedVersion: 2
         m_Curve:

@@ -1,9 +1,10 @@
 using System;
 
+[System.Serializable]
 public class ItemStack
 {
-    public Item Item { get; private set; }
-    public int Count { get; private set; }
+    public Item Item;
+    public int Count;
 
     public ItemStack()
     {

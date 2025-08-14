@@ -7,7 +7,9 @@ public class Inventory : MonoBehaviour
 {
     public bool isTarget = false;
     public int inventorySize = 10;
-    private ItemStack[] inventoryList;
+    [SerializeField] private ItemStack[] inventoryList;
+
+    [SerializeField] private ItemStack[] startingItems;
 
     [Header("Active Item")]
     [SerializeField] private Item activeItem = null;
@@ -36,6 +38,11 @@ public class Inventory : MonoBehaviour
             inventoryList[i] = new ItemStack();
         }
         hUDmanager.InitInventoryHUD();
+
+        foreach (ItemStack item in startingItems)
+        {
+            AddItem(item);
+        }
         hUDmanager.UpdateInventoryHUD();
         hUDmanager.SelectItemAtIndex(0);
 
