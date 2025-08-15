@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3511472817092269695}
   - component: {fileID: 5779272189331109752}
   - component: {fileID: 608417085842289050}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BoxSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134,7 +134,8 @@ MonoBehaviour:
   Damage: 0
   blastRadius: 0
   heals: 0
-  trail: {fileID: 6955535230213692219}
+  explosionPrefab: {fileID: 0}
+  explosionDamage: 0
   onHitInstructions:
   - type: 0
     objectPrefab: {fileID: 1192371092610607635, guid: d4745bf8d5dba2044a09cdc5ddd45e31, type: 3}
@@ -188,7 +189,7 @@ GameObject:
   - component: {fileID: 5045640181104645114}
   - component: {fileID: 8715697146507718119}
   - component: {fileID: 1345785968164880773}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: hitParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5079,7 +5080,7 @@ GameObject:
   - component: {fileID: 3093933359216104294}
   - component: {fileID: 6955535230213692219}
   - component: {fileID: 760282583108503455}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: trailParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,8 +12,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] protected TargetFinder targetFinder;
     [SerializeField] protected DamageableObject damageableObject;
 
+    [SerializeField] protected Transform launchPoint;
+
     [Header("Current state")]
     [SerializeField] protected GameObject target;
+
+    [SerializeField] protected int currentPrimaryAmmo;
+    [SerializeField] protected float primaryUseTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -26,16 +31,33 @@ public class Enemy : MonoBehaviour
         los = GetComponent<LineOfSight>();
         targetFinder = GetComponent<TargetFinder>();
         targetFinder.Initialize(los, stats.sightRange, stats.team);
+
+        currentPrimaryAmmo = stats.primaryAmmo;
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
         target = targetFinder.target;
     }
 
-    protected void Move()
+    protected virtual void Move()
     {
 
+    }
+
+    protected virtual void Attack()
+    {
+        if (primaryUseTimer < 0 && stats.primaryWeapon != null && currentPrimaryAmmo > 0)
+        {
+            if (launchPoint == null)
+            {
+                Debug.Log("[Enemy.Attack] Error: no launch point set to this enemy!");
+                return;
+            }
+            primaryUseTimer = stats.primaryWeapon.useSpeed;
+            currentPrimaryAmmo--;
+            stats.primaryWeapon.Use(launchPoint.position, launchPoint.rotation);
+        }
     }
 }

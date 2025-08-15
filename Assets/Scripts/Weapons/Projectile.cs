@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
@@ -69,10 +70,10 @@ public class Projectile : MonoBehaviour
         }
 
 
-
+        DamageableObject damageableObject = collision.GetComponentInChildren<>();
 
         // determine which objects should take damage
-        if (!(owner != null && collision.gameObject == owner) && collision.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
+        if (!(owner != null && collision.gameObject == owner) && damageableObject != null)
         {
             if (heals)
             {

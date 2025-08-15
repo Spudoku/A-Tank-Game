@@ -36,6 +36,8 @@ public class TargetFinder : MonoBehaviour
         this.los = los;
         this.sightRange = sightRange;
         this.team = team;
+
+        los.sightRange = this.sightRange;
     }
 
     private void UpdateTargets()

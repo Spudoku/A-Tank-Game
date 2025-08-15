@@ -19,6 +19,8 @@ public class EnemyStats : ScriptableObject
     public float maxSpeed = 5f;
     public float deceleration = 20f;
 
+    public float rotationSpeed = 90f;
+
     [Header("AI")]
     public float fovCone = 90f;
     public float sightRange = 20f;
