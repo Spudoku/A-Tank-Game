@@ -8,6 +8,8 @@ public class Drone : Enemy
     private Rigidbody2D rb;
 
     Vector2 moveVel;
+    [Header("Debug")]
+    [SerializeField] float horizDistance;
 
     protected override void Awake()
     {
@@ -32,6 +34,7 @@ public class Drone : Enemy
     {
         float targetXVel = DecideHorizontalMovement() * stats.maxSpeed;
         float targetYVel = DecideVerticalMovement() * stats.maxSpeed;
+        Debug.Log($"[Drone.Move] target velocity: {new Vector2(targetXVel, targetYVel)}");
         if (Mathf.Abs(targetXVel) > 0)
         {
             moveVel = Vector2.Lerp(moveVel, new(targetXVel, targetYVel), stats.acceleration * Time.fixedDeltaTime);
@@ -58,19 +61,8 @@ public class Drone : Enemy
         // Distance to target
         if (target != null)
         {
-            float horizDistance = Vector2.Distance(new(target.transform.position.x, transform.position.y), transform.position);
-            if (Mathf.Approximately(horizDistance, 0))
-            {
-                return 0;
-            }
-            else if (horizDistance > 0)
-            {
-                return -1;
-            }
-            else
-            {
-                return 1;
-            }
+            horizDistance = target.transform.position.x - transform.position.x;
+            return Mathf.Sign(horizDistance);
         }
         return 0;
     }
