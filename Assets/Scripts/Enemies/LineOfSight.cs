@@ -22,6 +22,8 @@ public class LineOfSight : MonoBehaviour
     public bool CanSeeGO(GameObject go, float range)
     {
         RaycastHit2D hit = Physics2D.Raycast(transform.position + 1.1f * transform.localScale.x * (go.transform.position - transform.position).normalized, (go.transform.position - transform.position) + (go.transform.position - transform.position) * transform.localScale.x, range, layerMask);
+        Debug.DrawLine(transform.position, hit.point, Color.blue, 5f);
+        Debug.Log($"[LineOfSight.CanSeeGO] trying to look at {go} at range {range}; hit.position is {hit.point}");
         if (hit.collider != null && hit.collider.gameObject.Equals(go))
         {
             return true;

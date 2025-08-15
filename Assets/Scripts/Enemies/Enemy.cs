@@ -10,13 +10,19 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] protected LineOfSight los;
     [SerializeField] protected TargetFinder targetFinder;
+    [SerializeField] protected DamageableObject damageableObject;
 
     [Header("Current state")]
     [SerializeField] protected GameObject target;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
+        damageableObject = GetComponent<DamageableObject>();
+        damageableObject.MaxHealth = stats.maxHP;
+        damageableObject.CurHealth = stats.startingHP;
+        damageableObject.team = stats.team;
+
         los = GetComponent<LineOfSight>();
         targetFinder = GetComponent<TargetFinder>();
         targetFinder.Initialize(los, stats.sightRange, stats.team);
