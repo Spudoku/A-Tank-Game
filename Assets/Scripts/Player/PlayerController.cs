@@ -96,7 +96,7 @@ public class PlayerController : MonoBehaviour
         {
             // Debug.Log(groundHit.collider.gameObject);
 
-            Debug.DrawLine(transform.position, (Vector2)transform.position + slopeDirection, Color.red, 200f);
+            // Debug.DrawLine(transform.position, (Vector2)transform.position + slopeDirection, Color.red, 200f);
 
 
             float targetXVel = moveInput.x * stats.maxSpeed;

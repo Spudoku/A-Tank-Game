@@ -47,6 +47,11 @@ public class Enemy : MonoBehaviour
         primaryUseTimer -= Time.deltaTime;
     }
 
+    protected virtual void FixedUpdate()
+    {
+
+    }
+
     protected virtual void Move()
     {
 

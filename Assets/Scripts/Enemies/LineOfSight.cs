@@ -64,4 +64,16 @@ public class LineOfSight : MonoBehaviour
         return false;
     }
 
+    public float DistanceUntilObject(Vector2 start, Vector2 dir, float range = Mathf.Infinity)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(start, dir, range);
+        if (hit.collider != null)
+        {
+            return Vector2.Distance(start, hit.point);
+        }
+        return Mathf.Infinity;
+    }
+
+
+
 }
