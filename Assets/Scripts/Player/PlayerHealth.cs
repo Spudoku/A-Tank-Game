@@ -18,8 +18,9 @@ public class PlayerHealth : DamageableObject
                 mono.enabled = false;
             }
         }
-        Time.timeScale = 0f;
-        yield return new WaitForSeconds(2);
+
+        yield return null;
+
         // now can play death effects safely
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

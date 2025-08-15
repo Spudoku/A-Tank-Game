@@ -33,12 +33,18 @@ public class Enemy : MonoBehaviour
         targetFinder.Initialize(los, stats.sightRange, stats.team);
 
         currentPrimaryAmmo = stats.primaryAmmo;
+        if (stats.infintePrimaryAmmo)
+        {
+            currentPrimaryAmmo = 10000000;
+        }
+
     }
 
     // Update is called once per frame
     protected virtual void Update()
     {
         target = targetFinder.target;
+        primaryUseTimer -= Time.deltaTime;
     }
 
     protected virtual void Move()

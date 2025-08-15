@@ -19,7 +19,7 @@ public class Sentry : Enemy
     protected override void Update()
     {
         base.Update();
-        if (target != null)
+        if (target != null && los.CanSeeGO(target, stats.sightRange))
         {
             // rotate towards target
             turret.RotateTowards(target.transform);

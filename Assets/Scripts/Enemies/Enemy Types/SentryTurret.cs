@@ -25,9 +25,10 @@ public class SentryTurret : MonoBehaviour
         // Clamp the angle within the defined limits
         float currentLocalAngle = transform.localEulerAngles.z;
 
-        float deltaAngle = Mathf.DeltaAngle(currentLocalAngle, targetAngle);
+        float deltaAngle = currentLocalAngle + Mathf.DeltaAngle(currentLocalAngle, targetAngle);
 
-        float clampedAngle = Mathf.Lerp(currentLocalAngle, Mathf.Clamp(currentLocalAngle + deltaAngle, minRotation, maxRotation), rotationSpeed * Time.deltaTime);
+        float clampedAngle = Mathf.Lerp(currentLocalAngle, deltaAngle, rotationSpeed * Time.deltaTime * Mathf.Deg2Rad);
+        Debug.Log($"[SentryTurret.RotateTowards] rotating towards {targetPos.position}; dir is {dir}; targetAngle is {targetAngle}; currentAngle is {currentLocalAngle}");
 
         // Apply the clamped angle to the object's local rotation
         transform.localRotation = Quaternion.Euler(0, 0, clampedAngle);
