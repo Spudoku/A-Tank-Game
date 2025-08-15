@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a32c3021580112e418a813a4e02940b7, type: 3}
   m_Name: Sentry
   m_EditorClassIdentifier: 
-  maxHP: 100
-  startingHP: 100
+  maxHP: 300
+  startingHP: 300
   primaryWeapon: {fileID: 0}
   primaryAmmo: 0
   infintePrimaryAmmo: 1
-  acceleration: 5
-  maxSpeed: 5
-  deceleration: 20
+  acceleration: 0
+  maxSpeed: 0
+  deceleration: 90
+  rotationSpeed: 3
+  minRotation: -10
+  maxRotation: 200
   fovCone: 90
-  sightRange: 20
+  sightRange: 50
   team: 1

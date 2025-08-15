@@ -70,7 +70,7 @@ public class Projectile : MonoBehaviour
         }
 
 
-        DamageableObject damageableObject = collision.GetComponentInChildren<>();
+        DamageableObject damageableObject = collision.GetComponentInParent<DamageableObject>();
 
         // determine which objects should take damage
         if (!(owner != null && collision.gameObject == owner) && damageableObject != null)

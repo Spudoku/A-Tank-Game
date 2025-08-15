@@ -1,8 +1,8 @@
 using UnityEngine;
 
 [RequireComponent(typeof(DamageableObject))]
-[RequireComponent(typeof(TargetFinder))]
-[RequireComponent(typeof(LineOfSight))]
+// [RequireComponent(typeof(TargetFinder))]
+// [RequireComponent(typeof(LineOfSight))]
 public class Enemy : MonoBehaviour
 {
     [Header("Basics")]
@@ -21,15 +21,15 @@ public class Enemy : MonoBehaviour
     [SerializeField] protected float primaryUseTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    protected virtual void Awake()
     {
         damageableObject = GetComponent<DamageableObject>();
         damageableObject.MaxHealth = stats.maxHP;
         damageableObject.CurHealth = stats.startingHP;
         damageableObject.team = stats.team;
 
-        los = GetComponent<LineOfSight>();
-        targetFinder = GetComponent<TargetFinder>();
+        // los = GetComponent<LineOfSight>();
+        // targetFinder = GetComponent<TargetFinder>();
         targetFinder.Initialize(los, stats.sightRange, stats.team);
 
         currentPrimaryAmmo = stats.primaryAmmo;

@@ -21,6 +21,9 @@ public class EnemyStats : ScriptableObject
 
     public float rotationSpeed = 90f;
 
+    public float minRotation = -90f;        // relative to transform.right (I think)
+    public float maxRotation = 90f;
+
     [Header("AI")]
     public float fovCone = 90f;
     public float sightRange = 20f;

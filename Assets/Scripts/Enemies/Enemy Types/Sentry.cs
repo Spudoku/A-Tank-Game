@@ -1,17 +1,28 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
+// This is required for the TURRET of a sentry
 public class Sentry : Enemy
 {
-
+    [SerializeField] private SentryTurret turret;
 
     // Update is called once per frame
+    protected override void Awake()
+    {
+        base.Awake();
+        if (turret != null)
+        {
+            turret.Initialize(stats.minRotation, stats.maxRotation, stats.rotationSpeed);
+        }
+    }
+
     protected override void Update()
     {
         base.Update();
         if (target != null)
         {
             // rotate towards target
-            RotateTowards(target.transform);
+            turret.RotateTowards(target.transform);
             // if enemy is "close enough", fire
             if (true)
             {
@@ -24,10 +35,7 @@ public class Sentry : Enemy
         }
     }
 
-    protected void RotateTowards(Transform targetPos)
-    {
 
-    }
 
     protected override void Attack()
     {
