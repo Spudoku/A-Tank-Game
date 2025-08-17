@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
 
 
     [SerializeField] Vector2 velocity;
+    [SerializeField] float rotationVelocity;
     [SerializeField] float speed;
 
     [SerializeField] Vector2 targetVelocity;
@@ -82,6 +83,7 @@ public class PlayerController : MonoBehaviour
         speed = velocity.magnitude;
         forward = transform.right;
         forwardMag = forward.magnitude;
+        rotationVelocity = rb.angularVelocity;
 
 
     }
