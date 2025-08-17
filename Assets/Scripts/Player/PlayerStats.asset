@@ -20,7 +20,9 @@ MonoBehaviour:
   airAcceleration: 0.1
   airDeceleration: 5
   maxSpeed: 10
-  airRotation: 90
+  maxAirRotation: 360
+  airRotationAcceleration: 90
+  airRotationDamp: 180
   GroundLayer:
     serializedVersion: 2
     m_Bits: 72
