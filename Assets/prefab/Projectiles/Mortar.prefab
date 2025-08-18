@@ -131,11 +131,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 50
+  knockbackMultiplier: 1
   blastRadius: 3
   heals: 0
   explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
   explosionDamage: 150
-  explosionForce: 100
+  explosionForce: 50
   onHitInstructions: []
   owner: {fileID: 0}
 --- !u!70 &1560475017647482794

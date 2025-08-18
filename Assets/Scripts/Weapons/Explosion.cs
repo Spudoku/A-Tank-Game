@@ -58,7 +58,7 @@ public class Explosion : MonoBehaviour
             if (collider.gameObject.TryGetComponent<Rigidbody2D>(out var colliderRB))
             {
                 Debug.DrawLine(collider.transform.position, transform.position, Color.red, 5f);
-                colliderRB.AddForce((collider.transform.position - transform.position) * blastForce, ForceMode2D.Impulse);
+                colliderRB.AddForce((collider.transform.position - transform.position).normalized * blastForce, ForceMode2D.Impulse);
             }
         }
 

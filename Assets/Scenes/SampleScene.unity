@@ -1163,6 +1163,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7366444021404329601, guid: 0dc2df667ce7b884ea6cea8bbcc42ebb, type: 3}
+      propertyPath: m_Mass
+      value: 1000
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2443,6 +2447,10 @@ PrefabInstance:
     - target: {fileID: 2117217113880412790, guid: 0dc2df667ce7b884ea6cea8bbcc42ebb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7366444021404329601, guid: 0dc2df667ce7b884ea6cea8bbcc42ebb, type: 3}
+      propertyPath: m_Mass
+      value: 1000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4306,6 +4314,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7366444021404329601, guid: 0dc2df667ce7b884ea6cea8bbcc42ebb, type: 3}
+      propertyPath: m_Mass
+      value: 1000
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4443,6 +4455,10 @@ PrefabInstance:
     - target: {fileID: 2117217113880412790, guid: 0dc2df667ce7b884ea6cea8bbcc42ebb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7366444021404329601, guid: 0dc2df667ce7b884ea6cea8bbcc42ebb, type: 3}
+      propertyPath: m_Mass
+      value: 1000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5089,7 +5105,7 @@ MonoBehaviour:
   startingItems:
   - Item: {fileID: 11400000, guid: ddd4ec86e0b7e794f846f9f9be6b12a1, type: 2}
     Count: 10000
-  - Item: {fileID: 11400000, guid: c47e9bc68014c9b48a01cb3dbcb43718, type: 2}
+  - Item: {fileID: 11400000, guid: 51044b19a1c2ace4191f96062bcf790f, type: 2}
     Count: 1000
   - Item: {fileID: 11400000, guid: 3db8a692c4a673a4baa5c35f2eb35d59, type: 2}
     Count: 1000

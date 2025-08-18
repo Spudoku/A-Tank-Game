@@ -72,7 +72,7 @@ public class Projectile : MonoBehaviour
         {
             Debug.DrawLine(transform.position, (Vector2)transform.position + rb.mass * rb.linearVelocity, Color.blue, 5f);
             // colliderRB.AddForce((collision.transform.position - transform.position) * rb.mass * rb.linearVelocity, ForceMode2D.Impulse);
-            colliderRB.AddForce(knockbackMultiplier * rb.mass * rb.linearVelocity, ForceMode2D.Impulse);
+            colliderRB.AddForce(knockbackMultiplier * rb.mass * rb.linearVelocity.normalized, ForceMode2D.Impulse);
         }
 
 
