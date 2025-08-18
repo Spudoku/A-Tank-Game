@@ -16,6 +16,9 @@ public class PlayerController : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private Inventory inventory;
 
+    [Header("Turret")]
+    [SerializeField] private TurretGeneric turret;
+
     [Header("Debug Tools")]
 
     [SerializeField] private float rectifyTimer;
@@ -42,10 +45,14 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = stats.gravityScale;
         inventory = GetComponent<Inventory>();
+
     }
 
     void Update()
     {
+        ControlTurret();
+
+
         rectifyTimer -= Time.deltaTime;
         // Debug input
         // TODO: replace debug input
@@ -168,5 +175,20 @@ public class PlayerController : MonoBehaviour
 
     #region Inventory
 
+    #endregion
+
+    #region Turret
+    private void ControlTurret()
+    {
+        // Control Turret
+        if (turret != null)
+        {
+            Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+
+            Vector3 localMousePos = transform.parent.InverseTransformPoint(mousePos);
+            turret.LookAtPoint(localMousePos);
+        }
+    }
     #endregion
 }
