@@ -8,6 +8,7 @@ public class Explosion : MonoBehaviour
 
     private GameObject owner;
     private float blastRadius;
+    private float blastForce;
     private float damage;
 
     private bool heals;
@@ -17,10 +18,11 @@ public class Explosion : MonoBehaviour
     [SerializeField] float lifeTime = 0.25f;
 
 
-    public void Initiate(GameObject owner, float blastRadius, float damage, bool heals)
+    public void Initiate(GameObject owner, float blastRadius, float blastForce, float damage, bool heals)
     {
         this.owner = owner;
         this.blastRadius = blastRadius;
+        this.blastForce = blastForce;
         this.damage = damage;
         this.heals = heals;
         CalculateParticleSpeed();
@@ -52,6 +54,11 @@ public class Explosion : MonoBehaviour
                 {
                     damageableObject.Damage(damage);
                 }
+            }
+            if (collider.gameObject.TryGetComponent<Rigidbody2D>(out var colliderRB))
+            {
+                Debug.DrawLine(collider.transform.position, transform.position, Color.red, 5f);
+                colliderRB.AddForce((collider.transform.position - transform.position).normalized * blastForce, ForceMode2D.Impulse);
             }
         }
 

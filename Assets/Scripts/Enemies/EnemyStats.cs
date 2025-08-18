@@ -27,5 +27,6 @@ public class EnemyStats : ScriptableObject
     [Header("AI")]
     public float fovCone = 90f;
     public float sightRange = 20f;
+    public bool requireLOS = false;
     public DamageableObject.Team team = DamageableObject.Team.enemy;
 }

@@ -11,6 +11,8 @@ public class TargetFinder : MonoBehaviour
     public GameObject target;
     [SerializeField] private DamageableObject.Team team;
 
+    [SerializeField] private bool requireLOS = false;
+
     // public LayerMask pathingLM;
 
     [SerializeField] private HashSet<GameObject> possibleTargets = new HashSet<GameObject>();
@@ -31,48 +33,67 @@ public class TargetFinder : MonoBehaviour
         target = GetNearestTarget();
     }
 
-    public void Initialize(LineOfSight los, float sightRange, DamageableObject.Team team)
+    public void Initialize(LineOfSight los, float sightRange, bool requireLOS, DamageableObject.Team team)
     {
         this.los = los;
         this.sightRange = sightRange;
         this.team = team;
-
+        this.requireLOS = requireLOS;
         los.sightRange = this.sightRange;
     }
 
     private void UpdateTargets()
     {
-        HashSet<GameObject> oldTargets = new(possibleTargets);
-
-        // cull invalid targets
-        foreach (GameObject go in oldTargets)
+        if (requireLOS)
         {
-            DamageableObject DO = go.GetComponentInParent<DamageableObject>();
-            if (go == null || Vector2.Distance(go.transform.position, transform.position) > sightRange || !los.CanSeeGO(go, sightRange))
+            HashSet<GameObject> oldTargets = new(possibleTargets);
+
+            // cull invalid targets
+            foreach (GameObject go in oldTargets)
             {
-                possibleTargets.Remove(go);
+                DamageableObject DO = go.GetComponentInParent<DamageableObject>();
+                if (go == null || Vector2.Distance(go.transform.position, transform.position) > sightRange || !los.CanSeeGO(go, sightRange))
+                {
+                    possibleTargets.Remove(go);
+                }
+
+                // if team changed
+                if ((go != null && DO != null && (DO.team == DamageableObject.Team.empty || DO.team == team)) || DO == null)
+                {
+                    possibleTargets.Remove(go);
+                }
             }
 
-            // if team changed
-            if ((go != null && DO != null && (DO.team == DamageableObject.Team.empty || DO.team == team)) || DO == null)
+            // add new possible targets
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, sightRange);
+            //  Debug.Log($"[TargetFinder.UpdateTargets] collider count: {colliders.Length}");
+            foreach (Collider2D collider in colliders)
             {
-                possibleTargets.Remove(go);
+                GameObject go = collider.gameObject;
+                DamageableObject DO = go.GetComponentInParent<DamageableObject>();
+                if (los.CanSeeGO(go, sightRange) && DO != null && DO.team != team && DO.team != DamageableObject.Team.empty)
+                {
+                    possibleTargets.Add(go);
+                }
+            }
+            // Debug.Log($"[TargetFinder.UpdateTargets] target count: {possibleTargets.Count}");
+        }
+        else
+        {
+            possibleTargets.Clear();
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, sightRange);
+            //  Debug.Log($"[TargetFinder.UpdateTargets] collider count: {colliders.Length}");
+            foreach (Collider2D collider in colliders)
+            {
+                GameObject go = collider.gameObject;
+                DamageableObject DO = go.GetComponentInParent<DamageableObject>();
+                if (DO != null && DO.team != team && DO.team != DamageableObject.Team.empty)
+                {
+                    possibleTargets.Add(go);
+                }
             }
         }
 
-        // add new possible targets
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, sightRange);
-        //  Debug.Log($"[TargetFinder.UpdateTargets] collider count: {colliders.Length}");
-        foreach (Collider2D collider in colliders)
-        {
-            GameObject go = collider.gameObject;
-            DamageableObject DO = go.GetComponentInParent<DamageableObject>();
-            if (los.CanSeeGO(go, sightRange) && DO != null && DO.team != team && DO.team != DamageableObject.Team.empty)
-            {
-                possibleTargets.Add(go);
-            }
-        }
-        // Debug.Log($"[TargetFinder.UpdateTargets] target count: {possibleTargets.Count}");
     }
 
     private GameObject GetNearestTarget()
