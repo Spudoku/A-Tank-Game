@@ -1,17 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
     [Header("Weapon Statistics")]
     public float Damage;
+    public float knockbackMultiplier = 1f;
     [SerializeField] float blastRadius;
     public bool heals = false;
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private float explosionDamage = 0;
+    [SerializeField] private float explosionForce = 0;
 
 
     [Header("Cosmetics")]
@@ -69,6 +67,14 @@ public class Projectile : MonoBehaviour
             AudioSource.PlayClipAtPoint(hitSFX, transform.position);
         }
 
+        // apply force
+        if (collision.gameObject.TryGetComponent<Rigidbody2D>(out var colliderRB))
+        {
+            Debug.DrawLine(transform.position, (Vector2)transform.position + rb.mass * rb.linearVelocity, Color.blue, 5f);
+            // colliderRB.AddForce((collision.transform.position - transform.position) * rb.mass * rb.linearVelocity, ForceMode2D.Impulse);
+            colliderRB.AddForce(knockbackMultiplier * rb.mass * rb.linearVelocity, ForceMode2D.Impulse);
+        }
+
 
         DamageableObject damageableObject = collision.GetComponentInParent<DamageableObject>();
 
@@ -104,10 +110,9 @@ public class Projectile : MonoBehaviour
     private void InitiateExplosion()
     {
         GameObject explosionGO = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-        Explosion explosion = explosionGO.GetComponent<Explosion>();
-        if (explosion != null)
+        if (explosionGO.TryGetComponent<Explosion>(out var explosion))
         {
-            explosion.Initiate(owner, blastRadius, explosionDamage, heals);
+            explosion.Initiate(owner, blastRadius, explosionForce, explosionDamage, heals);
         }
     }
 
