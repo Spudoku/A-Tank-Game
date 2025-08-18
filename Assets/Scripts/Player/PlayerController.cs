@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
 
 
     [SerializeField] Vector2 velocity;
+    [SerializeField] float rotationVelocity;
     [SerializeField] float speed;
 
     [SerializeField] Vector2 targetVelocity;
@@ -75,13 +76,14 @@ public class PlayerController : MonoBehaviour
 
                 Move(stats.airAcceleration, stats.airDeceleration, InputManager.Movement);
 
-                AirRotation(InputManager.Movement.x, stats.airRotation);
+                AirRotation(InputManager.Movement.x, stats.airRotationAcceleration, stats.airRotationDamp);
             }
         }
         velocity = rb.linearVelocity;
         speed = velocity.magnitude;
         forward = transform.right;
         forwardMag = forward.magnitude;
+        rotationVelocity = rb.angularVelocity;
 
 
     }
@@ -119,13 +121,18 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    private void AirRotation(float direction, float rotationSpeed)
+    private void AirRotation(float direction, float rotationSpeed, float rotationDamp)
     {
+        // TODO: fix air rotation by applying angular velocity
         if (direction == 0f)
         {
-            return;
+            rb.angularVelocity = Mathf.Lerp(rb.angularVelocity, 0f, rotationDamp * Time.fixedDeltaTime * Mathf.Deg2Rad);
         }
-        transform.Rotate(-Mathf.Sign(direction) * rotationSpeed * Time.fixedDeltaTime * Vector3.forward);
+        else
+        {
+            rb.angularVelocity = Mathf.Lerp(rb.angularVelocity, -Mathf.Sign(direction) * stats.maxAirRotation, rotationSpeed * Time.fixedDeltaTime * Mathf.Deg2Rad);
+        }
+
     }
 
     private void IsGrounded()

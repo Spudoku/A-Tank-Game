@@ -30,7 +30,7 @@ public class Enemy : MonoBehaviour
 
         // los = GetComponent<LineOfSight>();
         // targetFinder = GetComponent<TargetFinder>();
-        targetFinder.Initialize(los, stats.sightRange, stats.team);
+        targetFinder.Initialize(los, stats.sightRange, stats.requireLOS, stats.team);
 
         currentPrimaryAmmo = stats.primaryAmmo;
         if (stats.infintePrimaryAmmo)
