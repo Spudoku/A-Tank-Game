@@ -46,6 +46,7 @@ public class TurretGeneric : MonoBehaviour
                 break;
         }
         LookAtMouse();
+        VectorAngle(transform.position, transform.position + transform.parent.up, transform.position + transform.parent.up);
     }
 
     public void LookAtPoint(Vector3 point)
@@ -89,11 +90,15 @@ public class TurretGeneric : MonoBehaviour
 
     }
 
-    // Return the angle between two vectors given an anchor point
-    private float VectorAngle(Vector2 anchor, Vector2 a, Vector2 b, bool clockwise)
+    // Return the smallest angle between two vectors given an anchor point
+    // anchor: a point to "rotate around"
+    // a and b: positions in WORLD space, NOT relative to 
+    private float VectorAngle(Vector2 anchor, Vector2 a, Vector2 b)
     {
-        Vector2 normalizedA = a - anchor;
-        Vector2 normalizedB = b - anchor;
+        Vector2 normalizedA = (a - anchor).normalized;
+        Vector2 normalizedB = (b - anchor).normalized;
+        Debug.DrawLine(anchor, normalizedA, Color.green, 3f);
+        Debug.DrawLine(anchor, normalizedB, Color.cyan, 3f);
         return 0;
     }
 
