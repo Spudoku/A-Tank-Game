@@ -63,87 +63,27 @@ public class TurretGeneric : MonoBehaviour
         {
             relative = Vector2.up;
         }
-        // LookAtMouse();
-        // Debug.DrawLine(transform.position, transform.position + transform.right, Color.white, 5f);
-        // Debug.DrawLine(transform.position, transform.position + transform.parent.up, Color.white, 5f);
-        relativeAngle = VectorAngle(transform.position, transform.position + transform.right, transform.position + transform.parent.up);
+
     }
 
     public void LookAtPoint(Vector3 point)
     {
-        targetAngle = VectorAngle(transform.position, transform.position + relative, point);
-        leftBound = RotateVector(transform.position + relative, maxRelativeRotation);
-        rightBound = RotateVector(transform.position + relative, -maxRelativeRotation);
-        Debug.DrawLine(transform.position, leftBound, Color.red, 2f);
-        Debug.DrawLine(transform.position, rightBound, Color.blue, 2f);
-
-        transform.right = targetPoint;
+        Quaternion rotation = Quaternion.Euler(0, 0, maxRelativeRotation);
+        Vector3 leftBound = rotation * relative;
+        rotation = Quaternion.Euler(0, 0, -maxRelativeRotation);
+        Vector3 rightBound = rotation * relative;
+        Debug.DrawLine(transform.position, transform.position + leftBound, Color.red, 2f);
+        Debug.DrawLine(transform.position, transform.position + rightBound, Color.blue, 2f);
+        // Debug.Log($"[TurretGeneric.LookAtPoint] rotatedRelative: {rotatedRelative}");
     }
 
     void LookAtMouse()
     {
-        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-
-
-        Vector3 localMousePos = transform.parent.InverseTransformPoint(mousePos);
-        Vector3 dir = localMousePos - transform.localPosition;
-
-        float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-
-        // Clamp the angle within the defined limits
-        float currentLocalAngle = transform.localEulerAngles.z;
-
-        float deltaAngle = Mathf.DeltaAngle(currentLocalAngle, targetAngle);
-
-        float clampedAngle = Mathf.Clamp(currentLocalAngle + deltaAngle, minRotation, maxRotation);
-
-        // Apply the clamped angle to the object's local rotation
-        transform.localRotation = Quaternion.Euler(0, 0, clampedAngle);
 
 
     }
 
-    // Return the smallest angle between two vectors given an anchor point
-    // anchor: a point to "rotate around"
-    // a and b: positions in WORLD space, NOT relative to 
-    private float VectorAngle(Vector2 anchor, Vector2 a, Vector2 b)
-    {
 
-        // imagine lines from vertex anchor to vertex a, anchor to b, and a to b
-        float area = TriangleArea(anchor, a, b);
-
-        // calculate h
-        float ab = Vector2.Distance(anchor, a);
-        float bc = Vector2.Distance(a, b);  // the important one
-        float ca = Vector2.Distance(b, anchor);
-
-        float numerator = (ab * ab) + (ca * ca) - (bc * bc);
-        float denom = 2 * ab * ca;
-        return Mathf.Acos(numerator / denom) * Mathf.Rad2Deg;
-    }
-
-    // return location of vertex of vector if rotated by angle degrees
-    // uses 2D rotation matrix formula
-    private Vector2 RotateVector(Vector2 vector, float degrees)
-    {
-        Quaternion rotation = Quaternion.AngleAxis(degrees, (Vector3)transform.position + Vector3.forward);
-        return (Vector2)(rotation * vector);
-    }
-
-    // calculate area of a triangle with given height
-    // uses Heron's Formula
-    private float TriangleArea(Vector2 a, Vector2 b, Vector2 c)
-    {
-        float ab = Vector2.Distance(a, b);
-        float bc = Vector2.Distance(b, c);
-        float ca = Vector2.Distance(c, a);
-        // Debug.Log($"[TriangleArea] ab: {ab}; bc: {bc}; ca: {ca}");
-        // Debug.DrawLine(a, b, Color.red, 0.2f);
-        // Debug.DrawLine(b, c, Color.blue, 0.2f);
-        // Debug.DrawLine(c, a, Color.green, 0.2f);
-
-        return 0.25f * Mathf.Sqrt(ab + bc + ca) * Mathf.Sqrt(-ab + bc + ca) * Mathf.Sqrt(ab - bc + ca) * Mathf.Sqrt(ab + bc - ca);
-    }
 
 
 
