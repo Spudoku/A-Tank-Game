@@ -107,16 +107,12 @@ public class TurretGeneric : MonoBehaviour
 
         // calculate h
         float ab = Vector2.Distance(anchor, a);
-        float bc = Vector2.Distance(a, b);
+        float bc = Vector2.Distance(a, b);  // the important one
         float ca = Vector2.Distance(b, anchor);
-        Debug.Log($"[TriangleArea] ab: {ab}; bc: {bc}; ca: {ca}");
-        float height = 2 * (area / bc);
 
-        float angle1 = Mathf.Cos(height / ab) * Mathf.Rad2Deg;
-        float angle2 = Mathf.Cos(height / ca) * Mathf.Rad2Deg;
-        Debug.Log($"[VectorAngle] Area of triangle {anchor}, {a}, {b}: {area}; height: {height}");
-
-        return (angle1 + angle2);
+        float numerator = (ab * ab) + (ca * ca) - (bc * bc);
+        float denom = 2 * ab * ca;
+        return Mathf.Acos(numerator / denom) * Mathf.Rad2Deg;
     }
 
     // calculate area of a triangle with given height
