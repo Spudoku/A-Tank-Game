@@ -31,6 +31,9 @@ public class TurretGeneric : MonoBehaviour
 
     [SerializeField] float maxRelativeRotation = 90f;
 
+
+    [SerializeField] float targetAngle;
+
     [SerializeField] Vector2 leftBound;
     [SerializeField] Vector2 rightBound;
 
@@ -68,17 +71,11 @@ public class TurretGeneric : MonoBehaviour
 
     public void LookAtPoint(Vector3 point)
     {
-        float targetAngle = VectorAngle(transform.position, transform.position + relative, point);
-        leftBound = RotateVector(transform.localPosition, transform.localPosition + relative, -maxRelativeRotation) + (Vector2)transform.position;
-        rightBound = RotateVector(transform.localPosition, transform.localPosition + relative, maxRelativeRotation) + (Vector2)transform.position;
-        Debug.DrawLine(transform.position, (Vector2)transform.position + leftBound, Color.red, 2f);
-        Debug.DrawLine(transform.position, (Vector2)transform.position + rightBound, Color.blue, 2f);
+        targetAngle = VectorAngle(transform.position, transform.position + relative, point);
+        leftBound = RotateVector(transform.position + relative, maxRelativeRotation);
+        rightBound = RotateVector(transform.position + relative, -maxRelativeRotation);
 
-        // Vector3 dir = point - transform.localPosition;
-        // float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        // transform.localRotation = Quaternion.Euler(0, 0, angle);
-        targetPoint = RotateVector(transform.position, transform.position + relative, targetAngle);
-        transform.right = (Vector2)relative + targetPoint;
+        transform.right = targetPoint;
     }
 
     void LookAtMouse()
@@ -124,15 +121,17 @@ public class TurretGeneric : MonoBehaviour
     }
 
     // return location of vertex of vector if rotated by angle degrees
-    private Vector2 RotateVector(Vector2 anchor, Vector2 vector, float degrees)
+    // uses 2D rotation matrix formula
+    private Vector2 RotateVector(Vector2 relative, Vector2 vector, float degrees)
     {
-        float h = Vector2.Distance(anchor, vector);
-        float adjacent = Mathf.Cos(degrees * Mathf.Deg2Rad) * h;
-        float opposite = Mathf.Sin(degrees * Mathf.Deg2Rad) * h;
-        Vector2 rotatedVector = new Vector2(vector.x + opposite, vector.y + adjacent);
+        float radians = degrees * Mathf.Deg2Rad;
+        float sin = Mathf.Sin(radians);
+        float cos = Mathf.Cos(radians);
 
-        // Debug.DrawLine();
-        return rotatedVector;
+        float tx = vector.x;
+        float ty = vector.y;
+
+        return new Vector2((sin * tx) + (cos * ty), (cos * tx) - (sin * ty));
     }
 
     // calculate area of a triangle with given height
