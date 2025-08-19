@@ -74,6 +74,8 @@ public class TurretGeneric : MonoBehaviour
         targetAngle = VectorAngle(transform.position, transform.position + relative, point);
         leftBound = RotateVector(transform.position + relative, maxRelativeRotation);
         rightBound = RotateVector(transform.position + relative, -maxRelativeRotation);
+        Debug.DrawLine(transform.position, leftBound, Color.red, 2f);
+        Debug.DrawLine(transform.position, rightBound, Color.blue, 2f);
 
         transform.right = targetPoint;
     }
@@ -122,16 +124,10 @@ public class TurretGeneric : MonoBehaviour
 
     // return location of vertex of vector if rotated by angle degrees
     // uses 2D rotation matrix formula
-    private Vector2 RotateVector(Vector2 relative, Vector2 vector, float degrees)
+    private Vector2 RotateVector(Vector2 vector, float degrees)
     {
-        float radians = degrees * Mathf.Deg2Rad;
-        float sin = Mathf.Sin(radians);
-        float cos = Mathf.Cos(radians);
-
-        float tx = vector.x;
-        float ty = vector.y;
-
-        return new Vector2((sin * tx) + (cos * ty), (cos * tx) - (sin * ty));
+        Quaternion rotation = Quaternion.AngleAxis(degrees, (Vector3)transform.position + Vector3.forward);
+        return (Vector2)(rotation * vector);
     }
 
     // calculate area of a triangle with given height

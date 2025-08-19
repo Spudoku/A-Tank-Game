@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: e8421a95e0d120345baa8788cb140072, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: e8421a95e0d120345baa8788cb140072, type: 3}
       propertyPath: m_LocalRotation.w
@@ -258,6 +258,7 @@ MonoBehaviour:
   minRotation: 0
   maxRotation: 180
   maxRelativeRotation: 90
+  targetAngle: 0
   leftBound: {x: 0, y: 0}
   rightBound: {x: 0, y: 0}
   relativeAngle: 0
