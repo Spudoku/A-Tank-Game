@@ -1,4 +1,6 @@
 
+using System;
+
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -19,6 +21,8 @@ public class TurretGeneric : MonoBehaviour
     [SerializeField] RelativeTo rotateRelative;
 
     [Header("Debug")]
+
+    [SerializeField] Vector3 relative;
     [SerializeField] Vector2 curLeft;
     [SerializeField] Vector2 curRight;
 
@@ -27,9 +31,13 @@ public class TurretGeneric : MonoBehaviour
 
     [SerializeField] float maxRelativeRotation = 90f;
 
+    [SerializeField] Vector2 leftBound;
+    [SerializeField] Vector2 rightBound;
+
     [SerializeField] float relativeAngle;
-    [SerializeField] float targetAngle;
-    [SerializeField] Vector3 point;
+
+    [SerializeField] Vector2 targetPoint;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,30 +48,6 @@ public class TurretGeneric : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // switch (rotateRelative)
-        // {
-        //     case RelativeTo.parentTransformUP:
-        //         Debug.DrawLine(transform.position, transform.position + transform.parent.up, Color.red, 1.5f);
-        //         break;
-        //     case RelativeTo.parentTransformRight:
-        //         Debug.DrawLine(transform.position, transform.position + transform.parent.right, Color.red, 1.5f);
-        //         break;
-        //     case RelativeTo.Vector2UP:
-        //         Debug.DrawLine(transform.position, (Vector2)transform.position + Vector2.up, Color.red, 1.5f);
-        //         break;
-        //     default:
-        //         break;
-        // }
-        // LookAtMouse();
-        Debug.DrawLine(transform.position, transform.position + transform.right, Color.white, 5f);
-        Debug.DrawLine(transform.position, transform.position + transform.parent.up, Color.white, 5f);
-        relativeAngle = VectorAngle(transform.position, transform.position + transform.right, transform.position + transform.parent.up);
-    }
-
-    public void LookAtPoint(Vector3 point)
-    {
-        Vector3 relative;
-        this.point = point;
         if (rotateRelative == RelativeTo.parentTransformUP)
         {
             relative = transform.parent.up;
@@ -76,11 +60,25 @@ public class TurretGeneric : MonoBehaviour
         {
             relative = Vector2.up;
         }
-        targetAngle = VectorAngle(transform.position, transform.position + relative, point);
+        // LookAtMouse();
+        // Debug.DrawLine(transform.position, transform.position + transform.right, Color.white, 5f);
+        // Debug.DrawLine(transform.position, transform.position + transform.parent.up, Color.white, 5f);
+        relativeAngle = VectorAngle(transform.position, transform.position + transform.right, transform.position + transform.parent.up);
+    }
 
-        Vector3 dir = point - transform.localPosition;
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        transform.localRotation = Quaternion.Euler(0, 0, angle);
+    public void LookAtPoint(Vector3 point)
+    {
+        float targetAngle = VectorAngle(transform.position, transform.position + relative, point);
+        leftBound = RotateVector(transform.localPosition, transform.localPosition + relative, -maxRelativeRotation) + (Vector2)transform.position;
+        rightBound = RotateVector(transform.localPosition, transform.localPosition + relative, maxRelativeRotation) + (Vector2)transform.position;
+        Debug.DrawLine(transform.position, (Vector2)transform.position + leftBound, Color.red, 2f);
+        Debug.DrawLine(transform.position, (Vector2)transform.position + rightBound, Color.blue, 2f);
+
+        // Vector3 dir = point - transform.localPosition;
+        // float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        // transform.localRotation = Quaternion.Euler(0, 0, angle);
+        targetPoint = RotateVector(transform.position, transform.position + relative, targetAngle);
+        transform.right = (Vector2)relative + targetPoint;
     }
 
     void LookAtMouse()
@@ -126,10 +124,15 @@ public class TurretGeneric : MonoBehaviour
     }
 
     // return location of vertex of vector if rotated by angle degrees
-    private Vector2 RotateVector(Vector2 anchor, Vector2 vector, float degrees, bool clockWise)
+    private Vector2 RotateVector(Vector2 anchor, Vector2 vector, float degrees)
     {
+        float h = Vector2.Distance(anchor, vector);
+        float adjacent = Mathf.Cos(degrees * Mathf.Deg2Rad) * h;
+        float opposite = Mathf.Sin(degrees * Mathf.Deg2Rad) * h;
+        Vector2 rotatedVector = new Vector2(vector.x + opposite, vector.y + adjacent);
 
-        return vector;
+        // Debug.DrawLine();
+        return rotatedVector;
     }
 
     // calculate area of a triangle with given height
