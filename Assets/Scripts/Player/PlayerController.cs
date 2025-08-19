@@ -186,7 +186,7 @@ public class PlayerController : MonoBehaviour
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
 
-            Vector3 localMousePos = transform.parent.InverseTransformPoint(mousePos);
+            Vector3 localMousePos = transform.InverseTransformPoint(mousePos);
             turret.LookAtPoint(localMousePos);
         }
     }

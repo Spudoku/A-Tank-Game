@@ -251,11 +251,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c808c5f554013484aad46c122e809f21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotateRelative: 1
+  rotateRelative: 0
   curLeft: {x: 0, y: 0}
   curRight: {x: 0, y: 0}
   minRotation: 0
   maxRotation: 180
+  maxRelativeRotation: 90
+  relativeAngle: 0
 --- !u!1 &35239039
 GameObject:
   m_ObjectHideFlags: 0

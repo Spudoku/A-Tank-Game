@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
 
@@ -24,7 +25,11 @@ public class TurretGeneric : MonoBehaviour
     [SerializeField] float minRotation = -90f;
     [SerializeField] float maxRotation = 90f;
 
+    [SerializeField] float maxRelativeRotation = 90f;
+
     [SerializeField] float relativeAngle;
+    [SerializeField] float targetAngle;
+    [SerializeField] Vector3 point;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,7 +54,7 @@ public class TurretGeneric : MonoBehaviour
         //     default:
         //         break;
         // }
-        LookAtMouse();
+        // LookAtMouse();
         Debug.DrawLine(transform.position, transform.position + transform.right, Color.white, 5f);
         Debug.DrawLine(transform.position, transform.position + transform.parent.up, Color.white, 5f);
         relativeAngle = VectorAngle(transform.position, transform.position + transform.right, transform.position + transform.parent.up);
@@ -57,20 +62,25 @@ public class TurretGeneric : MonoBehaviour
 
     public void LookAtPoint(Vector3 point)
     {
+        Vector3 relative;
+        this.point = point;
+        if (rotateRelative == RelativeTo.parentTransformUP)
+        {
+            relative = transform.parent.up;
+        }
+        else if (rotateRelative == RelativeTo.parentTransformRight)
+        {
+            relative = transform.parent.right;
+        }
+        else
+        {
+            relative = Vector2.up;
+        }
+        targetAngle = VectorAngle(transform.position, transform.position + relative, point);
 
         Vector3 dir = point - transform.localPosition;
-
-        float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-
-        // Clamp the angle within the defined limits
-        float currentLocalAngle = transform.localEulerAngles.z;
-
-        float deltaAngle = Mathf.DeltaAngle(currentLocalAngle, targetAngle);
-
-        float clampedAngle = Mathf.Clamp(currentLocalAngle + deltaAngle, minRotation, maxRotation);
-
-        // Apply the clamped angle to the object's local rotation
-        transform.localRotation = Quaternion.Euler(0, 0, clampedAngle);
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        transform.localRotation = Quaternion.Euler(0, 0, angle);
     }
 
     void LookAtMouse()
@@ -113,6 +123,13 @@ public class TurretGeneric : MonoBehaviour
         float numerator = (ab * ab) + (ca * ca) - (bc * bc);
         float denom = 2 * ab * ca;
         return Mathf.Acos(numerator / denom) * Mathf.Rad2Deg;
+    }
+
+    // return location of vertex of vector if rotated by angle degrees
+    private Vector2 RotateVector(Vector2 anchor, Vector2 vector, float degrees, bool clockWise)
+    {
+
+        return vector;
     }
 
     // calculate area of a triangle with given height
