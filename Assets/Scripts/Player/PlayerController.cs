@@ -187,7 +187,7 @@ public class PlayerController : MonoBehaviour
 
 
             Vector3 localMousePos = transform.InverseTransformPoint(mousePos);
-            turret.LookAtPoint(localMousePos);
+            turret.LookAtPoint(mousePos);
         }
     }
     #endregion

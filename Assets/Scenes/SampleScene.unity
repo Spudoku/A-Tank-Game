@@ -253,16 +253,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotateRelative: 0
   relative: {x: 0, y: 0, z: 0}
-  curLeft: {x: 0, y: 0}
-  curRight: {x: 0, y: 0}
-  minRotation: 0
-  maxRotation: 180
-  maxRelativeRotation: 89
+  maxRelativeRotation: 90
   targetAngle: 0
-  leftBound: {x: 0, y: 0}
-  rightBound: {x: 0, y: 0}
-  relativeAngle: 0
-  targetPoint: {x: 0, y: 0}
+  actualAngle: 0
 --- !u!1 &35239039
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,7 +273,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &35239040
 Transform:
   m_ObjectHideFlags: 0
@@ -414,7 +407,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &70922969
 Transform:
   m_ObjectHideFlags: 0
