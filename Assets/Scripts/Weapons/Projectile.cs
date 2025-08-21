@@ -66,7 +66,7 @@ public class Projectile : MonoBehaviour
         {
             AudioSource.PlayClipAtPoint(hitSFX, transform.position);
         }
-
+        Rigidbody2D collisionRB = collision.gameObject.GetComponentInParent<Rigidbody2D>();
         // apply force
         if (collision.gameObject.TryGetComponent<Rigidbody2D>(out var colliderRB))
         {

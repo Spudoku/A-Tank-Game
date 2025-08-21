@@ -30,7 +30,11 @@ public class Enemy : MonoBehaviour
 
         // los = GetComponent<LineOfSight>();
         // targetFinder = GetComponent<TargetFinder>();
-        targetFinder.Initialize(los, stats.sightRange, stats.requireLOS, stats.team);
+        if (targetFinder != null)
+        {
+            targetFinder.Initialize(los, stats.sightRange, stats.requireLOS, stats.team);
+        }
+
 
         currentPrimaryAmmo = stats.primaryAmmo;
         if (stats.infintePrimaryAmmo)
@@ -43,7 +47,11 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     protected virtual void Update()
     {
-        target = targetFinder.target;
+        if (targetFinder != null)
+        {
+            target = targetFinder.target;
+        }
+
         primaryUseTimer -= Time.deltaTime;
     }
 

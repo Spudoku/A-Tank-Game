@@ -7,6 +7,8 @@ public class Explosion : MonoBehaviour
     [SerializeField] private ParticleSystem particles;
 
     private GameObject owner;
+
+    private DamageableObject.Team team;
     private float blastRadius;
     private float blastForce;
     private float damage;
@@ -43,9 +45,11 @@ public class Explosion : MonoBehaviour
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
         foreach (Collider2D collider in colliders)
         {
-            if (!(owner != null && collider.gameObject == owner) && collider.gameObject.TryGetComponent<DamageableObject>(out var damageableObject))
+            DamageableObject damageableObject = collider.GetComponentInParent<DamageableObject>();
+
+            // determine which objects should take damage
+            if (!(owner != null && collider.gameObject == owner) && damageableObject != null)
             {
-                Debug.Log($"[Explosion.Explode] targeting object {collider.gameObject}!");
                 if (heals)
                 {
                     damageableObject.Heal(damage);
@@ -55,11 +59,17 @@ public class Explosion : MonoBehaviour
                     damageableObject.Damage(damage);
                 }
             }
-            if (collider.gameObject.TryGetComponent<Rigidbody2D>(out var colliderRB))
+
+            Rigidbody2D collisionRB = collider.gameObject.GetComponentInParent<Rigidbody2D>();
+            // apply force
+            if (collisionRB != null)
             {
                 Debug.DrawLine(collider.transform.position, transform.position, Color.red, 5f);
-                colliderRB.AddForce((collider.transform.position - transform.position).normalized * blastForce, ForceMode2D.Impulse);
+                collisionRB.AddForce((collider.transform.position - transform.position).normalized * blastForce, ForceMode2D.Impulse);
             }
+
+
+
         }
 
         Debug.Log($"[Explosion.Explode] waiting for particles to dissapate!");
