@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine;
-using System;
+using TMPro;
 
 public class HUDmanager : MonoBehaviour
 {
@@ -14,13 +14,15 @@ public class HUDmanager : MonoBehaviour
     [SerializeField] private Color selectedColor;
 
     [SerializeField] private List<GameObject> inventorySlots = new List<GameObject>();
+    [SerializeField] private TMP_Text itemNameLabel;
 
     void Awake()
     {
+    }
 
-
-
-
+    void Update()
+    {
+        DisplayActiveItemName();
     }
 
     #region Inventory
@@ -52,6 +54,7 @@ public class HUDmanager : MonoBehaviour
         {
             UpdateInventoryHUDAtIndex(i);
         }
+
     }
 
     public void UpdateInventoryHUDAtIndex(int index)
@@ -71,6 +74,25 @@ public class HUDmanager : MonoBehaviour
         }
     }
 
+    private void DisplayActiveItemName()
+    {
+        if (itemNameLabel == null)
+        {
+            return;
+        }
+        Item item = targetInventory.GetActiveItem();
+        if (item != null)
+        {
+            itemNameLabel.text = item.itemName;
+        }
+        else
+        {
+            itemNameLabel.text = "";
+        }
+
+
+    }
+
 
     public void SelectItemAtIndex(int index)
     {
@@ -81,6 +103,7 @@ public class HUDmanager : MonoBehaviour
         }
         Image selectedBackground = inventorySlots[index].GetComponent<Image>();
         selectedBackground.color = selectedColor;
+
 
     }
 

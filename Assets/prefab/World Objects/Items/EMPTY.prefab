@@ -177,6 +177,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5870297592621679940}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1461926026083680077}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
 --- !u!1 &1192371092610607635 stripped
 GameObject:
@@ -213,7 +216,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 9042001610c2e2a47aeb0c5e0ac8f595, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -331,6 +334,19 @@ MonoBehaviour:
   team: 2
   MaxHealth: 100
   CurHealth: 0
+--- !u!114 &1461926026083680077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192371092610607635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44ee523f3ef3e745a40e458b3961180, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damping: 1
 --- !u!4 &2117217113880412790 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}

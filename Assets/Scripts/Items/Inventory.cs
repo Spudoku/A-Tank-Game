@@ -242,4 +242,8 @@ public class Inventory : MonoBehaviour
     {
         return IndexOf(item) >= 0 || IndexOf(null) >= 0;
     }
+    public Item GetActiveItem()
+    {
+        return activeItem;
+    }
 }

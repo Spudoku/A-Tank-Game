@@ -17,6 +17,7 @@ public class Explosion : MonoBehaviour
 
     private bool hasExploded = false;
 
+    [SerializeField] private float upwardsModifer = 3f;
     [SerializeField] float lifeTime = 0.25f;
 
 
@@ -64,8 +65,11 @@ public class Explosion : MonoBehaviour
             // apply force
             if (collisionRB != null)
             {
-                Debug.DrawLine(collider.transform.position, transform.position, Color.red, 5f);
-                collisionRB.AddForce((collider.transform.position - transform.position).normalized * blastForce, ForceMode2D.Impulse);
+
+                // Vector2 dir = collider.transform.position - transform.position;
+                // dir.y += upwardsModifer;
+                // collisionRB.AddForce(dir.normalized * blastForce, ForceMode2D.Impulse);
+                AddExplosionForce(collisionRB, blastForce, transform.position, blastRadius, upwardsModifer, ForceMode2D.Impulse);
             }
 
 
@@ -83,5 +87,26 @@ public class Explosion : MonoBehaviour
         var main = particles.main;
         main.startLifetime = new ParticleSystem.MinMaxCurve(0, lifeTime);
         main.startSpeed = new ParticleSystem.MinMaxCurve(0, blastRadius / lifeTime);
+    }
+
+    // code from:
+    // https://stackoverflow.com/questions/34250868/unity-addexplosionforce-to-2d
+    private static void AddExplosionForce(Rigidbody2D rigidBody, float explosionForce, Vector2 explosionPosition, float explosionRadius, float upwardsModifier = 0.0f, ForceMode2D mode = ForceMode2D.Force)
+    {
+        Vector2 explosionDir = rigidBody.position - explosionPosition;
+        float explosionDistance = explosionDir.magnitude;
+
+        // normalize without computing magnitude again
+        if (upwardsModifier == 0f)
+        {
+            explosionDir /= explosionDistance;
+        }
+        else
+        {
+            explosionDir.y += upwardsModifier;
+            explosionDir.Normalize();
+        }
+        Debug.DrawLine(rigidBody.position, rigidBody.position + explosionDir, Color.red, 5f);
+        rigidBody.AddForce(Mathf.Lerp(0, explosionForce, 1 - explosionDistance) * explosionDir, mode);
     }
 }

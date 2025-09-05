@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
   m_Name: CrateBullet
   m_EditorClassIdentifier: 
-  itemName: 
+  itemName: Crate Bullet
   useSpeed: 1
   sprite: {fileID: -3070368514560453532, guid: 424c7266d16afea4f97c8627840cfa09, type: 3}
   isConsumable: 0
