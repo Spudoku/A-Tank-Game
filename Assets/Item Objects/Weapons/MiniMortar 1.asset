@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
   m_Name: MiniMortar 1
   m_EditorClassIdentifier: 
-  itemName: Mortar
+  itemName: Mini Mortar
   useSpeed: 1.25
   sprite: {fileID: -6886593990455225690, guid: bb63f475cd8140b46a812fa70c09ea28, type: 3}
   isConsumable: 0
