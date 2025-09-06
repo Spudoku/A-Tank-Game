@@ -22,23 +22,13 @@ public class WeaponAimer : MonoBehaviour
             return null;
         }
 
-        Vector2? futurePoint = CalcFuturePoint(startingPosition, rb, projSpeed);
-
-        if (futurePoint == null)
-        {
-            return null;
-        }
 
 
         return null;
 
     }
 
-    public static Vector2? GetTrajectory(Vector2 startingPosition, Rigidbody2D target, Weapon weapon)
-    {
-        // get velocity of 
-        return null;
-    }
+
 
     // solve equation (t * vb)^2 = ||d + t*vt||^2
     public static Vector2? CalcFuturePoint(Vector2 startingPos, Rigidbody2D target, float weaponSpeed)

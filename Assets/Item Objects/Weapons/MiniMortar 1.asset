@@ -18,6 +18,6 @@ MonoBehaviour:
   isConsumable: 0
   projectile: {fileID: 392555620097658825, guid: 0b1dcc2c3a88052408bb4512ab84f1ac, type: 3}
   defaultForce: 50
-  angleVariance: 3
+  angleVariance: 1
   launchPoint: {fileID: 0}
   owner: {fileID: 0}

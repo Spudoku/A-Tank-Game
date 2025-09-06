@@ -7,6 +7,8 @@ public class Projectile : MonoBehaviour
     public float knockbackMultiplier = 1f;
     [SerializeField] float blastRadius;
     public bool heals = false;
+
+    public bool canDamageOwner = false;
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private float explosionDamage = 0;
     [SerializeField] private float explosionForce = 0;
@@ -112,7 +114,7 @@ public class Projectile : MonoBehaviour
         GameObject explosionGO = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         if (explosionGO.TryGetComponent<Explosion>(out var explosion))
         {
-            explosion.Initiate(owner, blastRadius, explosionForce, explosionDamage, heals);
+            explosion.Initiate(owner, blastRadius, explosionForce, explosionDamage, heals, canDamageOwner);
         }
     }
 

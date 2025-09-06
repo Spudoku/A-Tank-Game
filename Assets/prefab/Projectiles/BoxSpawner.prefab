@@ -105,7 +105,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 2
-  m_LinearDamping: 0.05
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
@@ -132,10 +132,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 0
+  knockbackMultiplier: 1
   blastRadius: 0
   heals: 0
+  canDamageOwner: 0
   explosionPrefab: {fileID: 0}
   explosionDamage: 0
+  explosionForce: 0
   onHitInstructions:
   - type: 0
     objectPrefab: {fileID: 1192371092610607635, guid: d4745bf8d5dba2044a09cdc5ddd45e31, type: 3}

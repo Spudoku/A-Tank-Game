@@ -4937,5 +4937,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   particles: {fileID: 5382049984548042748}
-  upwardsModifer: 3
+  upwardsModifer: 0.1
   lifeTime: 0.25

@@ -3,8 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Scriptable Objects/Weapon")]
 public class Weapon : Item
 {
-    public GameObject projectile { get; private set; }
-    public float defaultForce { get; private set; }
+    public GameObject projectile;
+    public float defaultForce;
     public float angleVariance;
     public Transform launchPoint;
     public GameObject owner;

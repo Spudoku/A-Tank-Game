@@ -14,6 +14,7 @@ public class Explosion : MonoBehaviour
     private float damage;
 
     private bool heals;
+    private bool canDamageOwner;
 
     private bool hasExploded = false;
 
@@ -21,13 +22,14 @@ public class Explosion : MonoBehaviour
     [SerializeField] float lifeTime = 0.25f;
 
 
-    public void Initiate(GameObject owner, float blastRadius, float blastForce, float damage, bool heals)
+    public void Initiate(GameObject owner, float blastRadius, float blastForce, float damage, bool heals, bool canDamageOwner)
     {
         this.owner = owner;
         this.blastRadius = blastRadius;
         this.blastForce = blastForce;
         this.damage = damage;
         this.heals = heals;
+        this.canDamageOwner = canDamageOwner;
         CalculateParticleSpeed();
         if (hasExploded)
         {
@@ -44,32 +46,46 @@ public class Explosion : MonoBehaviour
         particles.Play();
 
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
+
+        HashSet<Rigidbody2D> usedRBs = new();
+
         foreach (Collider2D collider in colliders)
         {
             DamageableObject damageableObject = collider.GetComponentInParent<DamageableObject>();
 
             // determine which objects should take damage
-            if (!(owner != null && collider.gameObject == owner) && damageableObject != null)
+            if (damageableObject != null)
             {
-                if (heals)
+                // only damage the owner if canDamageOwner == true
+                if (owner != null && owner == collider.gameObject && canDamageOwner)
                 {
-                    damageableObject.Heal(damage);
+                    if (heals)
+                    {
+                        damageableObject.Heal(damage);
+                    }
+                    else
+                    {
+                        damageableObject.Damage(damage);
+                    }
                 }
                 else
                 {
-                    damageableObject.Damage(damage);
+                    if (heals)
+                    {
+                        damageableObject.Heal(damage);
+                    }
+                    else
+                    {
+                        damageableObject.Damage(damage);
+                    }
                 }
             }
 
             Rigidbody2D collisionRB = collider.gameObject.GetComponentInParent<Rigidbody2D>();
             // apply force
-            if (collisionRB != null)
+            if (collisionRB != null && !usedRBs.Contains(collisionRB))
             {
-
-                // Vector2 dir = collider.transform.position - transform.position;
-                // dir.y += upwardsModifer;
-                // collisionRB.AddForce(dir.normalized * blastForce, ForceMode2D.Impulse);
-
+                usedRBs.Add(collisionRB);
                 AddExplosionForce(collisionRB, collider, blastForce, transform.position, blastRadius, upwardsModifer, ForceMode2D.Impulse);
             }
 
