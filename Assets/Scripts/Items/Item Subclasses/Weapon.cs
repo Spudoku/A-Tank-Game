@@ -3,9 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Scriptable Objects/Weapon")]
 public class Weapon : Item
 {
-    [SerializeField] protected GameObject projectile;
-    [SerializeField] protected float defaultForce;
-    [SerializeField] protected float angleVariance;
+    public GameObject projectile { get; private set; }
+    public float defaultForce { get; private set; }
+    public float angleVariance;
     public Transform launchPoint;
     public GameObject owner;
 
@@ -49,4 +49,6 @@ public class Weapon : Item
         Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
         projRB.linearVelocity = (proj.transform.right.normalized * defaultForce) / projRB.mass;
     }
+
+
 }
