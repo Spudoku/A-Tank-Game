@@ -1,3 +1,5 @@
+using System.Data.Common;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class WeaponAimer : MonoBehaviour
@@ -21,6 +23,10 @@ public class WeaponAimer : MonoBehaviour
         {
             return null;
         }
+
+        float dx = targetPosition.x - startingPosition.x;
+        float dy = targetPosition.y - startingPosition.y;
+
 
 
 

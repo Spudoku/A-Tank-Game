@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
-  m_Name: CrateBullet
+  m_Name: MachineGun
   m_EditorClassIdentifier: 
-  itemName: Crate Bullet
-  useSpeed: 1
-  sprite: {fileID: -3070368514560453532, guid: 424c7266d16afea4f97c8627840cfa09, type: 3}
+  itemName: Machine Gun
+  useSpeed: 0.1
+  sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
-  projectile: {fileID: 392555620097658825, guid: bd86e260e832cc84fad0c4fcd80bd134, type: 3}
-  defaultForce: 20
-  angleVariance: 0
+  projectile: {fileID: 6294404277495177885, guid: 7e13cc08393ebb242925a5d1fb96edf1, type: 3}
+  defaultForce: 10
+  angleVariance: 3
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
