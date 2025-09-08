@@ -28,31 +28,31 @@ public class WeaponAimer : MonoBehaviour
 
         float dx = targetPosition.x - startingPosition.x;
         float dy = targetPosition.y - startingPosition.y;
-        float gravity = -Physics2D.gravity.y;
+        float gravity = Physics2D.gravity.y;
 
         float speedSquared = projSpeed * projSpeed;
+        float a = (0.5f * gravity * dx * dx) / speedSquared;
+        float b = -dx;
+        float c = dy + a;
 
-        float determinant = speedSquared * speedSquared - gravity * (gravity * dx * dx + 2 * speedSquared * dy);
-        if (determinant < 0)
+        float discriminant = b * b - 4 * a * c;
+        if (discriminant < 0)
         {
-            Debug.Log($"[WeaponAimer.GetTrajectory] determinant {determinant} < 0; returning null!");
+            Debug.Log($"[WeaponAimer.GetTrajectory] discriminant {discriminant} < 0; returning null!");
             return null;
         }
-        float sqrt = Mathf.Sqrt(determinant);
 
-        float low = (speedSquared - sqrt) / (gravity * dx);
-        float high = (speedSquared + sqrt) / (gravity * dx);
-        Debug.Log($"[WeaponAimer.GetTrajectory] low: {low}; high: {high}");
+        float tanThetaLow = (-b - Mathf.Sqrt(discriminant)) / (2 * a);
+        float tanThetaHigh = (-b + Mathf.Sqrt(discriminant)) / (2 * a);
 
-        float angle = high;
-        if (dx < 0)
-        {
-            angle = Mathf.PI - angle;
-        }
+        float tanTheta = tanThetaHigh;
+
+        float vx = Mathf.Sqrt(speedSquared / (1 + tanTheta * tanTheta)) * Mathf.Sign(dx);
+        float vy = vx * tanTheta;
 
 
 
-        Vector2 vector = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * projSpeed;
+        Vector2 vector = new Vector2(vx, vy);
         Debug.Log($"[WeaponAimer.GetTrajectory] returning {vector}");
         return vector;
 
