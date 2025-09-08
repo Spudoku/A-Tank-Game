@@ -22,7 +22,7 @@ public class TurnToTarget : MonoBehaviour
     void Start()
     {
         targetFinder = GetComponent<TargetFinder>();
-        shootTimer = 5f;
+
     }
 
     // Update is called once per frame

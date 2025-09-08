@@ -31,7 +31,13 @@ public class WeaponAimer : MonoBehaviour
         float gravity = Physics2D.gravity.y;
 
         float speedSqr = projSpeed * projSpeed;
-        float sqrt = (float)Math.Sqrt(speedSqr * speedSqr - gravity * (gravity * dx * dx + 2f * dy * speedSqr));
+        float discriminant = speedSqr * speedSqr * gravity * (gravity * dx * dx + 2 * dy * speedSqr);
+        if (discriminant < 0)
+        {
+            Debug.Log($"[WeaponAimer.GetTrajectory] discriminant = {discriminant}; no possible solution is available");
+            return null;
+        }
+        float sqrt = Mathf.Sqrt(discriminant);
 
         float low = (speedSqr - sqrt) / (gravity * dx);
         float high = (speedSqr + sqrt) / (gravity * dx);
