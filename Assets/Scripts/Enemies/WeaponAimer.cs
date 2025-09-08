@@ -45,9 +45,13 @@ public class WeaponAimer : MonoBehaviour
         float tanThetaLow = (-b - Mathf.Sqrt(discriminant)) / (2 * a);
         float tanThetaHigh = (-b + Mathf.Sqrt(discriminant)) / (2 * a);
 
-        float tanTheta = tanThetaHigh;
+        float tanTheta = tanThetaLow;
 
-        float vx = Mathf.Sqrt(speedSquared / (1 + tanTheta * tanTheta)) * Mathf.Sign(dx);
+        float vx = Mathf.Sqrt(speedSquared / (1 + tanTheta * tanTheta));
+        if (dx < 0)
+        {
+            vx = -vx;
+        }
         float vy = vx * tanTheta;
 
 
