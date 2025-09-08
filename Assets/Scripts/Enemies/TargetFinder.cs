@@ -18,7 +18,7 @@ public class TargetFinder : MonoBehaviour
     [SerializeField] private HashSet<GameObject> possibleTargets = new HashSet<GameObject>();
 
     [SerializeField] private LineOfSight los;
-    [SerializeField] private float sightRange;
+    [SerializeField] private float sightRange = 20f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

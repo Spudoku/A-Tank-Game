@@ -1,3 +1,4 @@
+using System;
 using System.Data.Common;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
@@ -21,16 +22,43 @@ public class WeaponAimer : MonoBehaviour
 
         if (projectile == null)
         {
+            Debug.LogError("[WeaponAimer.GetTrajectory] projectile is null!");
             return null;
         }
 
         float dx = targetPosition.x - startingPosition.x;
         float dy = targetPosition.y - startingPosition.y;
+        float gravity = Physics2D.gravity.y;
+
+        float speedSqr = projSpeed * projSpeed;
+        float sqrt = (float)Math.Sqrt(speedSqr * speedSqr - gravity * (gravity * dx * dx + 2f * dy * speedSqr));
+
+        float low = (speedSqr - sqrt) / (gravity * dx);
+        float high = (speedSqr + sqrt) / (gravity * dx);
+
+        low = Mathf.Atan(low) * Mathf.Rad2Deg;
+        high = Mathf.Atan(high) * Mathf.Rad2Deg;
+        Debug.Log($"[WeaponAimer.GetTrajectory] low: {low}; high: {high}");
+
+        float angle;
+        if (low > 0)
+        {
+            angle = low;
+        }
+        else if (high > 0)
+        {
+            angle = high;
+        }
+        else
+        {
+            return null;
+        }
 
 
 
-
-        return null;
+        Vector2 vector = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * projSpeed;
+        Debug.Log($"[WeaponAimer.GetTrajectory] returning {vector}");
+        return vector;
 
     }
 

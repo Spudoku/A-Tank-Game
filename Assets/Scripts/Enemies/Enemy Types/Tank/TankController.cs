@@ -5,13 +5,6 @@ using UnityEngine;
 public class TankController : EnemyController
 {
 
-
-
-
-
-
-
-
     [Header("Turret")]
     [SerializeField] private TurretGeneric turret;
 
