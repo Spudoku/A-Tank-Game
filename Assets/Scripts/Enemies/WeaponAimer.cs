@@ -28,26 +28,23 @@ public class WeaponAimer : MonoBehaviour
 
         float dx = targetPosition.x - startingPosition.x;
         float dy = targetPosition.y - startingPosition.y;
-        float gravity = Physics2D.gravity.y;
+        float gravity = -Physics2D.gravity.y;
 
-        float speedSqr = projSpeed * projSpeed;
-        float discriminant = speedSqr * speedSqr * gravity * (gravity * dx * dx + 2 * dy * speedSqr);
-        if (discriminant < 0)
+        float speedSquared = projSpeed * projSpeed;
+
+        float determinant = speedSquared * speedSquared - gravity * (gravity * dx * dx + 2 * speedSquared * dy);
+        if (determinant < 0)
         {
-            Debug.Log($"[WeaponAimer.GetTrajectory] discriminant = {discriminant}; no possible solution is available");
+            Debug.Log($"[WeaponAimer.GetTrajectory] determinant {determinant} < 0; returning null!");
             return null;
         }
-        float sqrt = Mathf.Sqrt(discriminant);
+        float sqrt = Mathf.Sqrt(determinant);
 
-        float low = (speedSqr - sqrt) / (gravity * dx);
-        float high = (speedSqr + sqrt) / (gravity * dx);
-
-        low = Mathf.Atan(low);
-        high = Mathf.Atan(high);
+        float low = (speedSquared - sqrt) / (gravity * dx);
+        float high = (speedSquared + sqrt) / (gravity * dx);
         Debug.Log($"[WeaponAimer.GetTrajectory] low: {low}; high: {high}");
 
-        float angle = low;
-
+        float angle = high;
         if (dx < 0)
         {
             angle = Mathf.PI - angle;
