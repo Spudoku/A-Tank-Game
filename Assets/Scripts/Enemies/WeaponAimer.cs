@@ -36,22 +36,15 @@ public class WeaponAimer : MonoBehaviour
         float low = (speedSqr - sqrt) / (gravity * dx);
         float high = (speedSqr + sqrt) / (gravity * dx);
 
-        low = Mathf.Atan(low) * Mathf.Rad2Deg;
-        high = Mathf.Atan(high) * Mathf.Rad2Deg;
+        low = Mathf.Atan(low);
+        high = Mathf.Atan(high);
         Debug.Log($"[WeaponAimer.GetTrajectory] low: {low}; high: {high}");
 
-        float angle;
-        if (low > 0)
+        float angle = low;
+
+        if (dx < 0)
         {
-            angle = low;
-        }
-        else if (high > 0)
-        {
-            angle = high;
-        }
-        else
-        {
-            return null;
+            angle = Mathf.PI - angle;
         }
 
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Machine Gun
   useSpeed: 0.1
-  sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
+  sprite: {fileID: 3133944397198400543, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
   projectile: {fileID: 6294404277495177885, guid: 7e13cc08393ebb242925a5d1fb96edf1, type: 3}
   defaultForce: 10

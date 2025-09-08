@@ -3498,7 +3498,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   trajectory: {x: 0, y: 0}
-  weapon: {fileID: 11400000, guid: 7623b8b0607bf984ea89555284b02de8, type: 2}
+  weapon: {fileID: 11400000, guid: 689c1287f0c74da4290bb24f11c2e98d, type: 2}
+  shootTimer: 0
 --- !u!1001 &1808281068
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3657,6 +3658,8 @@ MonoBehaviour:
   inventoryList: []
   startingItems:
   - Item: {fileID: 11400000, guid: 7623b8b0607bf984ea89555284b02de8, type: 2}
+    Count: 10000
+  - Item: {fileID: 11400000, guid: dd46c61ce27269b489759f2cc1274f81, type: 2}
     Count: 10000
   activeItem: {fileID: 0}
   cooldown: 0

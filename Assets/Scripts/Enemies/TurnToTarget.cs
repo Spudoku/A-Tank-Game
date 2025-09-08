@@ -15,17 +15,21 @@ public class TurnToTarget : MonoBehaviour
     [SerializeField] private Vector2 trajectory;
     [SerializeField] Weapon weapon;
 
+    [Header("Debug")]
+    [SerializeField] private float shootTimer;
+
     private Vector2 relative = Vector2.right;
     void Start()
     {
         targetFinder = GetComponent<TargetFinder>();
+        shootTimer = 5f;
     }
 
     // Update is called once per frame
     void Update()
     {
         target = targetFinder.target;
-
+        shootTimer -= Time.deltaTime;
         if (target != null)
         {
             Vector2? vector = WeaponAimer.GetTrajectory(transform.position, target.transform.position, weapon);
@@ -40,9 +44,20 @@ public class TurnToTarget : MonoBehaviour
                 trajectory = Vector2.zero;
             }
 
+            if (shootTimer < 0)
+            {
+                FireWeapon();
+            }
         }
 
 
+    }
+
+    void FireWeapon()
+    {
+        shootTimer = weapon.useSpeed;
+        weapon.owner = gameObject;
+        weapon.Use(transform.position, transform.rotation);
     }
 
     public void LookAtPoint(Vector3 point)
