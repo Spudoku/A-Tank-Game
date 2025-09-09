@@ -7,6 +7,12 @@ public class EnemyStats : ScriptableObject
     public float maxHP = 100;
     public float startingHP = 100;
 
+    [Header("AI")]
+    public float fovCone = 90f;
+    public float sightRange = 20f;
+    public bool requireLOS = false;
+    public DamageableObject.Team team = DamageableObject.Team.enemy;
+
     [Header("Weapons")]
     public Weapon primaryWeapon;
     public int primaryAmmo;
@@ -37,9 +43,5 @@ public class EnemyStats : ScriptableObject
     public float rectifyTime = 2f;           // time it takes for rectify to finish
 
 
-    [Header("AI")]
-    public float fovCone = 90f;
-    public float sightRange = 20f;
-    public bool requireLOS = false;
-    public DamageableObject.Team team = DamageableObject.Team.enemy;
+
 }

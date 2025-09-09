@@ -48,6 +48,7 @@ public class Explosion : MonoBehaviour
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
 
         HashSet<Rigidbody2D> usedRBs = new();
+        HashSet<DamageableObject> usedDOs = new();
 
         foreach (Collider2D collider in colliders)
         {
@@ -57,8 +58,9 @@ public class Explosion : MonoBehaviour
             if (damageableObject != null)
             {
                 // only damage the owner if canDamageOwner == true
-                if (owner != null && owner == collider.gameObject && canDamageOwner)
+                if (owner != null && owner == collider.gameObject && canDamageOwner && !usedDOs.Contains(damageableObject))
                 {
+                    usedDOs.Add(damageableObject);
                     if (heals)
                     {
                         damageableObject.Heal(damage);
@@ -70,14 +72,19 @@ public class Explosion : MonoBehaviour
                 }
                 else
                 {
-                    if (heals)
+                    if (!usedDOs.Contains(damageableObject))
                     {
-                        damageableObject.Heal(damage);
+                        usedDOs.Add(damageableObject);
+                        if (heals)
+                        {
+                            damageableObject.Heal(damage);
+                        }
+                        else
+                        {
+                            damageableObject.Damage(damage);
+                        }
                     }
-                    else
-                    {
-                        damageableObject.Damage(damage);
-                    }
+
                 }
             }
 
