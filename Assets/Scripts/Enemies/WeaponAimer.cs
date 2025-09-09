@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 public class WeaponAimer : MonoBehaviour
 {
     // calculate a trajectory to hit targetPosition with a weapon
+
+    // calculate a trajectory to hit targetPosition with a weapon
     public static Vector2? GetTrajectory(Vector2 startingPosition, Vector2 targetPosition, Weapon weapon)
     {
         if (weapon == null)
