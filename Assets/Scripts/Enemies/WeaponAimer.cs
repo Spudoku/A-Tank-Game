@@ -2,6 +2,7 @@ using System;
 using System.Data.Common;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class WeaponAimer : MonoBehaviour
 {
@@ -15,10 +16,6 @@ public class WeaponAimer : MonoBehaviour
 
         GameObject weaponGO = weapon.projectile;
         Projectile projectile = weaponGO.GetComponent<Projectile>();
-        Rigidbody2D rb = weaponGO.GetComponent<Rigidbody2D>();
-        float force = weapon.defaultForce;
-        float mass = rb.mass;
-        float projSpeed = force / mass;
 
         if (projectile == null)
         {
@@ -26,33 +23,57 @@ public class WeaponAimer : MonoBehaviour
             return null;
         }
 
+        Rigidbody2D rb = weaponGO.GetComponent<Rigidbody2D>();
+        float force = weapon.defaultForce;
+        float mass = rb.mass;
+        float projSpeed = force / mass;
+
+
+        float speedSqr = projSpeed * projSpeed;
+        float gravity = Mathf.Abs(Physics.gravity.y);
+
+
         float dx = targetPosition.x - startingPosition.x;
         float dy = targetPosition.y - startingPosition.y;
-        float gravity = Physics2D.gravity.y;
 
-        float speedSquared = projSpeed * projSpeed;
-        float a = (0.5f * gravity * dx * dx) / speedSquared;
-        float b = -dx;
+        float a = gravity * dx * dx / (2 * speedSqr);
+
+        float b = dx;
+
         float c = dy + a;
 
-        float discriminant = b * b - 4 * a * c;
+        float discriminant = speedSqr * speedSqr - gravity * ((gravity * dx * dx) + (2 * dy * speedSqr));
+
         if (discriminant < 0)
         {
-            Debug.Log($"[WeaponAimer.GetTrajectory] discriminant {discriminant} < 0; returning null!");
             return null;
         }
 
-        float tanThetaLow = (-b - Mathf.Sqrt(discriminant)) / (2 * a);
-        float tanThetaHigh = (-b + Mathf.Sqrt(discriminant)) / (2 * a);
+        float sqrt = Mathf.Sqrt(discriminant);
 
-        float tanTheta = tanThetaLow;
+        float low = Mathf.Atan((-speedSqr - sqrt) / (gravity * dx));
+        float high = Mathf.Atan((-speedSqr + sqrt) / (gravity * dx));
 
-        float vx = Mathf.Sqrt(speedSquared / (1 + tanTheta * tanTheta));
+        Debug.Log($"[WeaponAimer.GetTrajectory] dy:{dy}; low: {low * Mathf.Rad2Deg}; high: {high * Mathf.Rad2Deg}");
+        float theta = low;
+        if (dy >= 0)
+        {
+            theta = Mathf.Min(low, high);
+        }
+        else
+        {
+            theta = Mathf.Max(low, high);
+        }
+
+
+
+        float vx = Mathf.Cos(theta) * projSpeed;
+
         if (dx < 0)
         {
             vx = -vx;
         }
-        float vy = vx * tanTheta;
+        float vy = Mathf.Abs(Mathf.Sin(theta) * projSpeed);
 
 
 
