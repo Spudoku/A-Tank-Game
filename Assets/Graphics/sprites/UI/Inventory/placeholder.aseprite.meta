@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 70c06383f98b896499dc09f5e8675b2d
+guid: ca8d63ff56c5f724287c60d3d6284e81
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -8,7 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
-  importerVersion: 1
+  importerVersion: 2
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -98,7 +98,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638901709827988560
+  platformSettingsDirtyTick: 638901674987220582
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -123,7 +123,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: slot
+  - name: placeholder
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -133,9 +133,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 18
-      height: 18
-    spriteID: 970eeb1b8623f9a48b63553098e9bba0
+      width: 14
+      height: 14
+    spriteID: 53f7d1abb6b840b46ab0ea675d182d82
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -147,21 +147,26 @@ ScriptedImporter:
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -1045867542
-    name: slot
+    uuid:
+      value0: 1802547167
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 1802547167
+    name: placeholder
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: slot
+    - name: placeholder
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 18
-        height: 18
-      spriteId: 970eeb1b8623f9a48b63553098e9bba0
+        width: 14
+        height: 14
+      spriteId: 53f7d1abb6b840b46ab0ea675d182d82
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -216,5 +221,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 18, y: 18}
+  canvasSize: {x: 14, y: 14}
   previousTextureSize: {x: 32, y: 32}
