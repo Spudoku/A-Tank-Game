@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
+  m_Name: Shotgun Mortar
+  m_EditorClassIdentifier: 
+  itemName: Mortar Shotgun
+  useSpeed: 0.9
+  sprite: {fileID: 9160979838333704759, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
+  isConsumable: 0
+  projectile: {fileID: 6294404277495177885, guid: 7d4c5092fe4ec6946b9eb5e0a242077f, type: 3}
+  projectileCount: 6
+  defaultForce: 20
+  angleVariance: 8
+  launchPoint: {fileID: 0}
+  owner: {fileID: 0}

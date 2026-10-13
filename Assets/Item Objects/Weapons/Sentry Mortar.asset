@@ -17,7 +17,8 @@ MonoBehaviour:
   sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
   projectile: {fileID: 6294404277495177885, guid: f533d7a34f53fa34e8ef74acbd6525ca, type: 3}
-  defaultForce: 50
+  projectileCount: 1
+  defaultForce: 30
   angleVariance: 3
   launchPoint: {fileID: 0}
   owner: {fileID: 0}

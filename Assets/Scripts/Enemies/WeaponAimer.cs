@@ -75,7 +75,8 @@ public class WeaponAimer : MonoBehaviour
 		{
 			vx = -vx;
 		}
-		float vy = Mathf.Abs(Mathf.Sin(theta) * projSpeed);
+		// float vy = Mathf.Abs(Mathf.Sin(theta) * projSpeed);
+		float vy = Mathf.Sin(theta) * projSpeed;
 
 
 

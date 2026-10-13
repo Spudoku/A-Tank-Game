@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
+	const float FORCE_MULT_DISTANCE = 7f;
 	public bool isTarget = false;
 	public int inventorySize = 10;
 	[SerializeField] private ItemStack[] inventoryList;
@@ -91,7 +92,10 @@ public class Inventory : MonoBehaviour
 		{
 			activeWeapon.launchPoint = launchPoint;
 			activeWeapon.owner = gameObject;
-			activeItem.Use();
+			// deterome force mult
+			float power = CalcForceMult();
+			Debug.Log($"[Inventory.UseActiveItem] firing weapon with power mult {power}");
+			activeWeapon.Use(power);
 		}
 		else
 		{
@@ -245,5 +249,19 @@ public class Inventory : MonoBehaviour
 	public Item GetActiveItem()
 	{
 		return activeItem;
+	}
+
+	public float CalcForceMult()
+	{
+		Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+		mousePos.z = launchPoint.position.z;
+
+		float distance = Vector3.Distance(mousePos, launchPoint.position);
+
+		float power = Mathf.Clamp(distance / FORCE_MULT_DISTANCE, 0.35f, 1f);
+		Debug.Log($"[Inventory.CalcForceMult] mousePos: {mousePos}; launchPoint: {launchPoint.position}; distance: {distance}; power: {power}");
+
+
+		return power;
 	}
 }
