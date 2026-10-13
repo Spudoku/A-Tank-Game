@@ -21,7 +21,7 @@ public class Enemy : MonoBehaviour
 	[SerializeField] protected float primaryUseTimer;
 
 	[Header("Debug Tools")]
-	[SerializeField] TrajectoryAimer trajectoryAimer;
+	[SerializeField] protected TrajectoryAimer trajectoryAimer;
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	protected virtual void Awake()
@@ -64,7 +64,7 @@ public class Enemy : MonoBehaviour
 
 		if (trajectoryAimer)
 		{
-			Debug.Log("[Enemy.Attack] attacking! using calc trajectory");
+			// Debug.Log("[Enemy.Attack] attacking! using calc trajectory");
 			float force = primaryWeapon.defaultForce;
 			float mass = primaryWeapon.projectile.GetComponent<Rigidbody2D>().mass;
 			Vector2 dir = launchPoint.right;

@@ -557,6 +557,7 @@ MonoBehaviour:
   target: {fileID: 0}
   team: 1
   requireLOS: 0
+  possibleTargets: []
   los: {fileID: 7004317251366367183}
   sightRange: 20
 --- !u!114 &443321165935862422
@@ -572,6 +573,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pointer: {fileID: 7347637233010960085, guid: 297117c2a2132704e85b455a43bce663, type: 3}
-  steps: 10
-  interval: 0.25
+  steps: 15
+  interval: 0.3
   isVisible: 1

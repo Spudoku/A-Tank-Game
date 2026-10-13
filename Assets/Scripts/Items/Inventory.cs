@@ -259,7 +259,7 @@ public class Inventory : MonoBehaviour
 		float distance = Vector3.Distance(mousePos, launchPoint.position);
 
 		float power = Mathf.Clamp(distance / FORCE_MULT_DISTANCE, 0.35f, 1f);
-		Debug.Log($"[Inventory.CalcForceMult] mousePos: {mousePos}; launchPoint: {launchPoint.position}; distance: {distance}; power: {power}");
+		// Debug.Log($"[Inventory.CalcForceMult] mousePos: {mousePos}; launchPoint: {launchPoint.position}; distance: {distance}; power: {power}");
 
 
 		return power;

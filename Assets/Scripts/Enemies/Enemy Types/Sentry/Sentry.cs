@@ -52,15 +52,20 @@ public class Sentry : Enemy
 		// Control Turret
 		if (turret != null)
 		{
-			Vector2? vector = WeaponAimer.GetTrajectory(turret.transform.position, target.transform.position, stats.primaryWeapon);
+			Vector2? vector = WeaponAimer.GetTrajectory(launchPoint.position, target.transform.position, stats.primaryWeapon);
 
 			if (vector.HasValue)
 			{
 				trajectory = vector.Value;
-				turret.LookAtPoint((Vector3)trajectory + transform.position);
+				// turret.LookAtPoint((Vector3)trajectory + turret.transform.position);
+
+
+
+				turret.LookAtPoint(trajectory + (Vector2)transform.position);
 				if (primaryUseTimer < 0)
 				{
 					Attack();
+					Debug.Log($"[Sentry.ControlTurret] attacking target at location {target.transform.position}; target name: {target.gameObject.name}");
 				}
 			}
 			else
@@ -72,14 +77,16 @@ public class Sentry : Enemy
 		}
 	}
 
-	public void LookAtPoint(Vector3 point)
+	public void LookAtPoint(Vector2 point)
 	{
 		Debug.DrawLine(transform.position, point, Color.blue, 2f);
-		Vector2 target = (point - transform.position).normalized;
+		Vector2 target = (point - (Vector2)transform.position).normalized;
 		float targetAngle = Vector2.SignedAngle(relative, target);
 
 		Quaternion rotation = Quaternion.Euler(0, 0, targetAngle);
 		transform.right = rotation * relative;
+
+
 
 	}
 	#endregion

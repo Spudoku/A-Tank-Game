@@ -62,6 +62,7 @@ public class Weapon : Item
 			GameObject proj = Instantiate(projectile, location, variedRotation);
 			Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
 			projRB.linearVelocity = (proj.transform.right.normalized * defaultForce * forceMult) / projRB.mass;
+
 		}
 
 	}
