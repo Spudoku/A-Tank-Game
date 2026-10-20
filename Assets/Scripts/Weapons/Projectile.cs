@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class Projectile : MonoBehaviour
 {
 	public static float DEFAULT_LIFETIME = 10.5f;
@@ -22,7 +23,9 @@ public class Projectile : MonoBehaviour
 
 
 	[Header("Sounds")]
+	AudioSource audioSource;
 	AudioClip hitSFX;
+	AudioClip explodeSFX;
 
 	[Header("Other")]
 	public WeaponInstruction[] onHitInstructions;
@@ -41,6 +44,7 @@ public class Projectile : MonoBehaviour
 		{
 			blastRadius = 0.25f;
 		}
+		audioSource = GetComponent<AudioSource>();
 		StartCoroutine(LifetimeTimer());
 	}
 
@@ -66,6 +70,11 @@ public class Projectile : MonoBehaviour
 		}
 		hasHit = true;
 
+		if (hitSFX != null)
+		{
+			AudioSource.PlayClipAtPoint(hitSFX, transform.position);
+		}
+
 		Detonate_Projectile(collision.gameObject);
 
 
@@ -75,9 +84,9 @@ public class Projectile : MonoBehaviour
 
 	private void Detonate_Projectile(GameObject target)
 	{
-		if (hitSFX != null)
+		if (explodeSFX != null)
 		{
-			AudioSource.PlayClipAtPoint(hitSFX, transform.position);
+			AudioSource.PlayClipAtPoint(explodeSFX, transform.position);
 		}
 
 		if (target)
@@ -142,6 +151,12 @@ public class Projectile : MonoBehaviour
 		{
 			Detonate_Projectile(null);
 		}
+	}
+
+	public void InitalizeSounds(AudioClip explodeClip, AudioClip hitClip)
+	{
+		this.explodeSFX = explodeClip;
+		this.hitSFX = hitClip;
 	}
 
 }

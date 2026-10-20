@@ -19,6 +19,8 @@ public class Sentry : Enemy
 	[SerializeField] float targetAngle;
 	[SerializeField] float actualAngle;
 
+	[SerializeField] bool aimHigh = true;
+
 
 	private enum RelativeTo
 	{
@@ -52,8 +54,7 @@ public class Sentry : Enemy
 		// Control Turret
 		if (turret != null)
 		{
-			Vector2? vector = WeaponAimer.GetTrajectory(launchPoint.position, target.transform.position, stats.primaryWeapon);
-
+			Vector2? vector = WeaponAimer.GetTrajectory(launchPoint.position, target.transform.position, stats.primaryWeapon, aimHigh);
 			if (vector.HasValue)
 			{
 				trajectory = vector.Value;
@@ -62,16 +63,22 @@ public class Sentry : Enemy
 
 
 				turret.LookAtPoint(trajectory + (Vector2)transform.position);
+
 				if (primaryUseTimer < 0)
 				{
-					Attack();
 					Debug.Log($"[Sentry.ControlTurret] attacking target at location {target.transform.position}; target name: {target.gameObject.name}");
+					Attack();
 				}
+
+
 			}
 			else
 			{
 				trajectory = Vector2.zero;
 			}
+
+
+
 
 
 		}

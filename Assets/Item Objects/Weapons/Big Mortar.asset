@@ -17,9 +17,12 @@ MonoBehaviour:
   sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
   projectile: {fileID: 6294404277495177885, guid: 729123c0eb816464bb226aa2ff8955d9, type: 3}
-  mass: 0
+  mass: 10
   projectileCount: 1
   defaultForce: 150
   angleVariance: 3
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
+  launchSFX: {fileID: 8300000, guid: 77258c8ca3fdce9478d9a8813344efbc, type: 3}
+  hitSFX: {fileID: 0}
+  explodeSFX: {fileID: 8300000, guid: e529efb094f4c274783dfc78dc64e8d4, type: 3}

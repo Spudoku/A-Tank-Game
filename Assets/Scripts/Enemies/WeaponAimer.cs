@@ -9,7 +9,7 @@ public class WeaponAimer : MonoBehaviour
 	// calculate a trajectory to hit targetPosition with a weapon
 
 	// calculate a trajectory to hit targetPosition with a weapon
-	public static Vector2? GetTrajectory(Vector2 startingPosition, Vector2 targetPosition, Weapon weapon)
+	public static Vector2? GetTrajectory(Vector2 startingPosition, Vector2 targetPosition, Weapon weapon, bool preferHigh = true)
 	{
 		if (weapon == null)
 		{
@@ -21,7 +21,6 @@ public class WeaponAimer : MonoBehaviour
 
 		if (projectile == null)
 		{
-			// Debug.LogError("[WeaponAimer.GetTrajectory] projectile is null!");
 			return null;
 		}
 
@@ -30,60 +29,58 @@ public class WeaponAimer : MonoBehaviour
 		float mass = rb.mass;
 		float projSpeed = force / mass;
 
-
 		float speedSqr = projSpeed * projSpeed;
 		float gravity = Mathf.Abs(Physics.gravity.y);
 
-
-		float dx = targetPosition.x - startingPosition.x;
+		// 1. Separate raw directional dx from absolute distance dx
+		float rawDx = targetPosition.x - startingPosition.x;
+		float dx = Mathf.Abs(rawDx);
 		float dy = targetPosition.y - startingPosition.y;
 
+		if (dx < 0.001f)
+		{
+			dx = 0.001f; // prevent division by zero
+		}
+
 		float a = gravity * dx * dx / (2 * speedSqr);
-
 		float b = dx;
-
 		float c = dy + a;
 
+		// 2. Discriminant calculation using absolute dx
 		float discriminant = speedSqr * speedSqr - gravity * ((gravity * dx * dx) + (2 * dy * speedSqr));
 
 		if (discriminant < 0)
 		{
-			return null;
+			return null; // Target is out of range
 		}
 
 		float sqrt = Mathf.Sqrt(discriminant);
 
-		float low = Mathf.Atan((-speedSqr - sqrt) / (gravity * dx));
-		float high = Mathf.Atan((-speedSqr + sqrt) / (gravity * dx));
+		// 3. Atan calculations always use positive absolute dx
+		float low = Mathf.Atan((speedSqr - sqrt) / (gravity * dx));
+		float high = Mathf.Atan((speedSqr + sqrt) / (gravity * dx));
 
-		// Debug.Log($"[WeaponAimer.GetTrajectory] dy:{dy}; low: {low * Mathf.Rad2Deg}; high: {high * Mathf.Rad2Deg}");
-		float theta = low;
+		// 4. Choose arc (keeping your preference for lobbing / high arc when needed)
+		float theta;
 		if (dy >= 0)
 		{
 			theta = Mathf.Min(low, high);
 		}
 		else
 		{
-			theta = Mathf.Max(low, high);
+			theta = preferHigh ? Mathf.Max(low, high) : Mathf.Min(low, high); // Lob shot for targets below
 		}
 
-
-
+		// 5. Calculate velocities assuming rightward movement, then mirror if rawDx is leftward
 		float vx = Mathf.Cos(theta) * projSpeed;
-
-		if (dx < 0)
+		if (rawDx < 0)
 		{
 			vx = -vx;
 		}
-		// float vy = Mathf.Abs(Mathf.Sin(theta) * projSpeed);
+
 		float vy = Mathf.Sin(theta) * projSpeed;
 
-
-
-		Vector2 vector = new Vector2(vx, vy);
-		// Debug.Log($"[WeaponAimer.GetTrajectory] returning {vector}");
-		return vector;
-
+		return new Vector2(vx, vy);
 	}
 
 

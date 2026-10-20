@@ -5,7 +5,7 @@ using UnityEngine;
 public class Weapon : Item
 {
 	public GameObject projectile;
-	public float mass;
+	public float mass = 1f;
 	public int projectileCount = 1;
 
 	public float defaultForce;
@@ -13,7 +13,10 @@ public class Weapon : Item
 	public Transform launchPoint;
 	public GameObject owner;
 
-
+	[Header("Sounds")]
+	[SerializeField] AudioClip launchSFX;
+	[SerializeField] AudioClip hitSFX;
+	[SerializeField] AudioClip explodeSFX;
 
 	public override void Use()
 	{
@@ -56,12 +59,26 @@ public class Weapon : Item
 
 
 		int launchCount = Math.Max(1, projectileCount);
+		if (launchSFX != null)
+		{
+			AudioSource.PlayClipAtPoint(launchSFX, location);
+
+		}
 		for (int i = 0; i < launchCount; i++)
 		{
 			Quaternion variedRotation = rotation * Quaternion.AngleAxis(UnityEngine.Random.Range(-angleVariance, angleVariance), Vector3.forward);
 			GameObject proj = Instantiate(projectile, location, variedRotation);
 			Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
+
+			projRB.mass = mass;
+
 			projRB.linearVelocity = (proj.transform.right.normalized * defaultForce * forceMult) / projRB.mass;
+			if (proj.TryGetComponent<Projectile>(out var newProjComponent))
+			{
+				newProjComponent.InitalizeSounds(explodeSFX, hitSFX);
+			}
+
+
 
 		}
 
