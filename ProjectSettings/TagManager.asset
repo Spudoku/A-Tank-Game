@@ -6,6 +6,7 @@ TagManager:
   tags:
   - item-box-spriteholder
   - inventorySlot
+  - mainHitbox
   layers:
   - Default
   - TransparentFX

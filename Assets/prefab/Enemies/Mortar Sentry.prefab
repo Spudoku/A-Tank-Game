@@ -208,9 +208,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  baseStats: {fileID: 11400000, guid: b3bcfe51152566b47931cb275b8c818c, type: 2}
   team: 2
   MaxHealth: 1
   CurHealth: 0
+  HPRegen: 0
 --- !u!114 &3180734313881083518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,12 +233,14 @@ MonoBehaviour:
   target: {fileID: 0}
   currentPrimaryAmmo: 0
   primaryUseTimer: 0
+  trajectoryAimer: {fileID: 443321165935862422}
   turret: {fileID: 1468614803371566439}
   rotateRelative: 0
   relative: {x: 0, y: 0, z: 0}
   maxRelativeRotation: 90
   targetAngle: 0
   actualAngle: 0
+  aimHigh: 1
 --- !u!1 &1754254937714377428
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,6 +397,7 @@ GameObject:
   - component: {fileID: 730607984979707996}
   - component: {fileID: 7004317251366367183}
   - component: {fileID: 7692481859692715794}
+  - component: {fileID: 443321165935862422}
   m_Layer: 0
   m_Name: los
   m_TagString: Untagged
@@ -555,5 +560,22 @@ MonoBehaviour:
   target: {fileID: 0}
   team: 1
   requireLOS: 0
+  possibleTargets: []
   los: {fileID: 7004317251366367183}
   sightRange: 20
+--- !u!114 &443321165935862422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6775783279659709866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61146848239e6b140a1e2384a3facf10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pointer: {fileID: 7347637233010960085, guid: 297117c2a2132704e85b455a43bce663, type: 3}
+  steps: 15
+  interval: 0.3
+  isVisible: 1

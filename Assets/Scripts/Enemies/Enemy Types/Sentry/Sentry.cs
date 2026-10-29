@@ -4,80 +4,97 @@ using UnityEngine;
 public class Sentry : Enemy
 {
 
-    [Header("Turret")]
-    [SerializeField] private TurretGeneric turret;
-    [SerializeField] RelativeTo rotateRelative;
+	[Header("Turret")]
+	[SerializeField] private TurretGeneric turret;
+	[SerializeField] RelativeTo rotateRelative;
 
-    [Header("Debug")]
+	[Header("Debug")]
 
-    [SerializeField] Vector3 relative;
-
-
-    [SerializeField] float maxRelativeRotation = 90f;
+	[SerializeField] Vector3 relative;
 
 
-    [SerializeField] float targetAngle;
-    [SerializeField] float actualAngle;
-    private enum RelativeTo
-    {
-        parentTransformUP,
-        parentTransformRight,
-        Vector2UP,
-    }
+	[SerializeField] float maxRelativeRotation = 90f;
 
-    Vector2 trajectory;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+	[SerializeField] float targetAngle;
+	[SerializeField] float actualAngle;
 
-    }
+	[SerializeField] bool aimHigh = true;
 
-    // Update is called once per frame
-    protected override void Update()
-    {
-        base.Update();
 
-        if (target != null)
-        {
-            ControlTurret();
-        }
-    }
+	private enum RelativeTo
+	{
+		parentTransformUP,
+		parentTransformRight,
+		Vector2UP,
+	}
 
-    #region Turret
-    private void ControlTurret()
-    {
-        // Control Turret
-        if (turret != null)
-        {
-            Vector2? vector = WeaponAimer.GetTrajectory(turret.transform.position, target.transform.position, stats.primaryWeapon);
+	Vector2 trajectory;
 
-            if (vector.HasValue)
-            {
-                trajectory = vector.Value;
-                turret.LookAtPoint((Vector3)trajectory + transform.position);
-            }
-            else
-            {
-                trajectory = Vector2.zero;
-            }
+	// Start is called once before the first execution of Update after the MonoBehaviour is created
+	void Start()
+	{
 
-            if (primaryUseTimer < 0)
-            {
-                Attack();
-            }
-        }
-    }
+	}
 
-    public void LookAtPoint(Vector3 point)
-    {
-        Debug.DrawLine(transform.position, point, Color.blue, 2f);
-        Vector2 target = (point - transform.position).normalized;
-        float targetAngle = Vector2.SignedAngle(relative, target);
+	// Update is called once per frame
+	protected override void Update()
+	{
+		base.Update();
 
-        Quaternion rotation = Quaternion.Euler(0, 0, targetAngle);
-        transform.right = rotation * relative;
+		if (target != null)
+		{
+			ControlTurret();
+		}
+	}
 
-    }
-    #endregion
+	#region Turret
+	private void ControlTurret()
+	{
+		// Control Turret
+		if (turret != null)
+		{
+			Vector2? vector = WeaponAimer.GetTrajectory(launchPoint.position, target.transform.position, stats.primaryWeapon, aimHigh);
+			if (vector.HasValue)
+			{
+				trajectory = vector.Value;
+				// turret.LookAtPoint((Vector3)trajectory + turret.transform.position);
+
+
+
+				turret.LookAtPoint(trajectory + (Vector2)transform.position);
+
+				if (primaryUseTimer < 0)
+				{
+					Debug.Log($"[Sentry.ControlTurret] attacking target at location {target.transform.position}; target name: {target.gameObject.name}");
+					Attack();
+				}
+
+
+			}
+			else
+			{
+				trajectory = Vector2.zero;
+			}
+
+
+
+
+
+		}
+	}
+
+	public void LookAtPoint(Vector2 point)
+	{
+		Debug.DrawLine(transform.position, point, Color.blue, 2f);
+		Vector2 target = (point - (Vector2)transform.position).normalized;
+		float targetAngle = Vector2.SignedAngle(relative, target);
+
+		Quaternion rotation = Quaternion.Euler(0, 0, targetAngle);
+		transform.right = rotation * relative;
+
+
+
+	}
+	#endregion
 }

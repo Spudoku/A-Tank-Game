@@ -13,11 +13,16 @@ MonoBehaviour:
   m_Name: MachineGun
   m_EditorClassIdentifier: 
   itemName: Machine Gun
-  useSpeed: 0.1
+  useSpeed: 0.08
   sprite: {fileID: 3133944397198400543, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
   projectile: {fileID: 6294404277495177885, guid: 7e13cc08393ebb242925a5d1fb96edf1, type: 3}
+  mass: 0.25
+  projectileCount: 1
   defaultForce: 10
-  angleVariance: 3
+  angleVariance: 3.5
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
+  launchSFX: {fileID: 8300000, guid: 6482984fd44d54d4fb6d52e68897b674, type: 3}
+  hitSFX: {fileID: 0}
+  explodeSFX: {fileID: 0}

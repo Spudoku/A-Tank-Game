@@ -1,54 +1,101 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Weapon", menuName = "Scriptable Objects/Weapon")]
 public class Weapon : Item
 {
-    public GameObject projectile;
-    public float defaultForce;
-    public float angleVariance;
-    public Transform launchPoint;
-    public GameObject owner;
+	[Header("Launch Statistics")]
+	public GameObject projectile;
+	public float mass = 1f;
+	public int projectileCount = 1;
+
+	public float defaultForce;
+	public float angleVariance;
+	public Transform launchPoint;
+	public GameObject owner;
+
+	[Header("Weapon Statistics")]
+	public float Damage;
+	public float knockbackMultiplier = 1f;
+	public float blastRadius;
+	public bool heals = false;
+
+	public bool canDamageOwner = false;
+	public GameObject explosionPrefab;
+	public float explosionDamage = 0;
+	public float explosionForce = 0;
+
+	[Header("Sounds")]
+	public AudioClip launchSFX;
+	public AudioClip hitSFX;
+	public AudioClip explodeSFX;
+
+	public override void Use()
+	{
+		Use(1.0f);
+
+	}
+
+	public void Use(float forceMult)
+	{
+		if (projectile.TryGetComponent<Projectile>(out var proj))
+		{
+			proj.owner = owner;
+		}
+		if (launchPoint != null)
+		{
+			Launch(launchPoint.position, launchPoint.rotation, forceMult);
+		}
+		else
+		{
+			Debug.Log($"[Weapon.Use] no launchPoint found.");
+			Launch(new(), Quaternion.identity, forceMult);
+		}
+	}
+
+	public override void Use(Vector2 location, Quaternion rotation)
+	{
+		if (projectile.TryGetComponent<Projectile>(out var proj))
+		{
+			proj.owner = owner;
+		}
+
+
+		Launch(location, rotation, 1.0f);
+		// Debug.Log($"[{itemName}] performed the action!");
+	}
+
+
+	protected virtual void Launch(Vector2 location, Quaternion rotation, float forceMult)
+	{
+
+
+		int launchCount = Math.Max(1, projectileCount);
+		if (launchSFX != null)
+		{
+			AudioSource.PlayClipAtPoint(launchSFX, location);
+
+		}
+		for (int i = 0; i < launchCount; i++)
+		{
+			Quaternion variedRotation = rotation * Quaternion.AngleAxis(UnityEngine.Random.Range(-angleVariance, angleVariance), Vector3.forward);
+			GameObject proj = Instantiate(projectile, location, variedRotation);
+			Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
+
+			projRB.mass = mass;
+
+			projRB.linearVelocity = (proj.transform.right.normalized * defaultForce * forceMult) / projRB.mass;
+			if (proj.TryGetComponent<Projectile>(out var newProjComponent))
+			{
+				// newProjComponent.InitalizeSounds(explodeSFX, hitSFX);
+				newProjComponent.InitializeFromWeapon(this);
+			}
 
 
 
-    public override void Use()
-    {
-        if (projectile.TryGetComponent<Projectile>(out var proj))
-        {
-            proj.owner = owner;
-        }
-        if (launchPoint != null)
-        {
-            Launch(launchPoint.position, launchPoint.rotation);
-        }
-        else
-        {
-            Debug.Log($"[Weapon.Use] no launchPoint found.");
-            Launch(new(), Quaternion.identity);
-        }
+		}
 
-    }
-
-    public override void Use(Vector2 location, Quaternion rotation)
-    {
-        if (projectile.TryGetComponent<Projectile>(out var proj))
-        {
-            proj.owner = owner;
-        }
-
-
-        Launch(location, rotation);
-        Debug.Log($"[{itemName}] performed the action!");
-    }
-
-
-    protected virtual void Launch(Vector2 location, Quaternion rotation)
-    {
-        Quaternion variedRotation = rotation * Quaternion.AngleAxis(Random.Range(-angleVariance, angleVariance), Vector3.forward);
-        GameObject proj = Instantiate(projectile, location, variedRotation);
-        Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
-        projRB.linearVelocity = (proj.transform.right.normalized * defaultForce) / projRB.mass;
-    }
+	}
 
 
 }

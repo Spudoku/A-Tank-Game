@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a32c3021580112e418a813a4e02940b7, type: 3}
   m_Name: MG Sentry
   m_EditorClassIdentifier: 
-  maxHP: 500
-  startingHP: 500
+  maxHP: 800
+  startingHP: 800
   fovCone: 90
   sightRange: 50
-  requireLOS: 0
+  requireLOS: 1
   team: 1
-  primaryWeapon: {fileID: 11400000, guid: 7623b8b0607bf984ea89555284b02de8, type: 2}
+  primaryWeapon: {fileID: 11400000, guid: 900967141eb689442bcbef7fdf015598, type: 2}
   primaryAmmo: 0
   infintePrimaryAmmo: 1
   gravityScale: 0
