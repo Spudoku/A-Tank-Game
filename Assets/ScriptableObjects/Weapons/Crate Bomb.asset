@@ -10,19 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
-  m_Name: Debug Mortar
+  m_Name: Crate Bomb
   m_EditorClassIdentifier: 
-  itemName: Debug Mortar
-  useSpeed: 0.8
+  itemName: Crate Bomb
+  useSpeed: 1
   sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
-  projectile: {fileID: 6294404277495177885, guid: 3a35b7e46115cec44bd64100f96ced39, type: 3}
-  mass: 3
+  projectile: {fileID: 6294404277495177885, guid: 73bac9f5149b49e419f62edd6cdf3790, type: 3}
+  mass: 5
   projectileCount: 1
   defaultForce: 50
-  angleVariance: 3
+  angleVariance: 0
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
-  launchSFX: {fileID: 0}
+  Damage: 0
+  knockbackMultiplier: 1
+  blastRadius: 0
+  heals: 0
+  canDamageOwner: 0
+  explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
+  explosionDamage: 0
+  explosionForce: 0
+  launchSFX: {fileID: 8300000, guid: a132133f4aa1535459cbd5fabfb8e581, type: 3}
   hitSFX: {fileID: 0}
-  explodeSFX: {fileID: 0}
+  explodeSFX: {fileID: 8300000, guid: 453c5a81656452d4d94f1c5c278589d2, type: 3}

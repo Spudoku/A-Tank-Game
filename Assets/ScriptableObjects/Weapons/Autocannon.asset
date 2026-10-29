@@ -23,6 +23,14 @@ MonoBehaviour:
   angleVariance: 2
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
+  Damage: 0
+  knockbackMultiplier: 1
+  blastRadius: 0
+  heals: 0
+  canDamageOwner: 0
+  explosionPrefab: {fileID: 0}
+  explosionDamage: 0
+  explosionForce: 0
   launchSFX: {fileID: 8300000, guid: d51ae9977275ca5499520a83c33358bb, type: 3}
   hitSFX: {fileID: 0}
   explodeSFX: {fileID: 0}

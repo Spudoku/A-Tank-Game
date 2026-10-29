@@ -8,7 +8,7 @@ public class Explosion : MonoBehaviour
 
 	private GameObject owner;
 
-	private DamageableObject.Team team;
+	private readonly Team team;
 	private float blastRadius;
 	private float blastForce;
 	private float damage;

@@ -168,7 +168,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.19}
-  m_Radius: 1
+  m_Radius: 0.5
 --- !u!1 &2600459096647877020
 GameObject:
   m_ObjectHideFlags: 0
@@ -698,8 +698,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c67cb486e0e2b248bd5eb1ed605498b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseStats: {fileID: 11400000, guid: 2b480788cbfa0304ebc6839169f43b75, type: 2}
-  team: 0
+  BaseStats: {fileID: 11400000, guid: 2b480788cbfa0304ebc6839169f43b75, type: 2}
+  Team: 0
   MaxHealth: 1000
   CurHealth: 0
   HPRegen: 0

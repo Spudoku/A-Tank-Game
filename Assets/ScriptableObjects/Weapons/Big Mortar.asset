@@ -10,19 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
-  m_Name: minimortar
+  m_Name: Big Mortar
   m_EditorClassIdentifier: 
-  itemName: Mini Mortar
-  useSpeed: 0.8
+  itemName: Big Mortar
+  useSpeed: 2.8
   sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
-  projectile: {fileID: 6294404277495177885, guid: f533d7a34f53fa34e8ef74acbd6525ca, type: 3}
-  mass: 3
+  projectile: {fileID: 6294404277495177885, guid: 729123c0eb816464bb226aa2ff8955d9, type: 3}
+  mass: 10
   projectileCount: 1
-  defaultForce: 60
+  defaultForce: 150
   angleVariance: 3
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
-  launchSFX: {fileID: 8300000, guid: d7e58ebd7a1b0dd488dd15aaa4f86308, type: 3}
+  Damage: 0
+  knockbackMultiplier: 1
+  blastRadius: 0
+  heals: 0
+  canDamageOwner: 0
+  explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
+  explosionDamage: 0
+  explosionForce: 0
+  launchSFX: {fileID: 8300000, guid: 77258c8ca3fdce9478d9a8813344efbc, type: 3}
   hitSFX: {fileID: 0}
-  explodeSFX: {fileID: 8300000, guid: 370a42511f6a76d488485b8869236204, type: 3}
+  explodeSFX: {fileID: 8300000, guid: e529efb094f4c274783dfc78dc64e8d4, type: 3}

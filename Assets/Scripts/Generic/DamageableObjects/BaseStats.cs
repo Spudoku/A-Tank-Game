@@ -10,4 +10,7 @@ public class BaseStats : ScriptableObject
 
 	public float BaseHP = 100f;
 	public float BaseHPRegen = 0f;  // hp regenerated per second;
+
+	public Team team = Team.empty;
 }
+

@@ -2,24 +2,26 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+// TODO: add capability for more teams?
+public enum Team
+{
+	player,
+	enemy,
+	empty
+}
+
 public class DamageableObject : MonoBehaviour
 {
 	protected static float healthRegenTime = 0.2f;
 	protected static WaitForSeconds healthRegenWaiter = new(healthRegenTime);
+
 	[Header("Base Stats")]
-	public BaseStats baseStats;
-	public enum Team
-	{
-		player,
-		enemy,
-		empty
-	}
+	public BaseStats BaseStats;
 
-	public Team team = Team.empty;
-	public float MaxHealth = 1;
+	public Team Team;
+	public float MaxHealth;
 	public float CurHealth;
-	public float HPRegen = 0f;
-
+	public float HPRegen;
 	public Action<float> OnHealthChanged;
 	public Action<float> OnMaxHealthChanged;
 	public static event Action<GameObject> OnTrackGO;
@@ -27,7 +29,7 @@ public class DamageableObject : MonoBehaviour
 
 	void OnEnable()
 	{
-		if (baseStats)
+		if (BaseStats)
 		{
 			InitBaseStats();
 		}
@@ -128,10 +130,10 @@ public class DamageableObject : MonoBehaviour
 
 	protected void InitBaseStats()
 	{
-		MaxHealth = Mathf.Max(baseStats.BaseHP, 1f);
-		HPRegen = Mathf.Max(baseStats.BaseHPRegen, 0f);
+		MaxHealth = Mathf.Max(BaseStats.BaseHP, 1f);
+		HPRegen = Mathf.Max(BaseStats.BaseHPRegen, 0f);
 
-
+		Team = BaseStats.team;
 
 
 	}
@@ -140,6 +142,6 @@ public class DamageableObject : MonoBehaviour
 	{
 		MaxHealth = Mathf.Max(BaseStats.DEFAULT_HP, 1f);
 		HPRegen = Mathf.Max(BaseStats.DEFAULT_HP_REGEN, 0f);
-
+		Team = Team.empty;
 	}
 }

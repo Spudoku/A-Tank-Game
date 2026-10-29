@@ -9,7 +9,7 @@ public class TargetFinder : MonoBehaviour
 
 
 	public GameObject target;
-	[SerializeField] private DamageableObject.Team team;
+	[SerializeField] private Team team;
 
 	[SerializeField] private bool requireLOS = false;
 
@@ -33,7 +33,7 @@ public class TargetFinder : MonoBehaviour
 		target = GetNearestTarget();
 	}
 
-	public void Initialize(LineOfSight los, float sightRange, bool requireLOS, DamageableObject.Team team)
+	public void Initialize(LineOfSight los, float sightRange, bool requireLOS, Team team)
 	{
 		this.los = los;
 		this.sightRange = sightRange;
@@ -75,7 +75,7 @@ public class TargetFinder : MonoBehaviour
 
 
 			// if team changed
-			if ((go != null && DO != null && (DO.team == DamageableObject.Team.empty || DO.team == team)) || DO == null)
+			if ((go != null && DO != null && (DO.Team == Team.empty || DO.Team == team)) || DO == null)
 			{
 				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it is now on the same team as me");
 				targetsToRemove.Add(go);
@@ -106,7 +106,7 @@ public class TargetFinder : MonoBehaviour
 					continue;
 				}
 
-				if (DO != null && DO.team != team && DO.team != DamageableObject.Team.empty)
+				if (DO != null && DO.Team != team && DO.Team != Team.empty)
 				{
 					if ((requireLOS && los.CanSeeGO(go, sightRange)) || !requireLOS)
 					{

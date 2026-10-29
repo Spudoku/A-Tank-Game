@@ -208,8 +208,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseStats: {fileID: 11400000, guid: b3bcfe51152566b47931cb275b8c818c, type: 2}
-  team: 2
+  BaseStats: {fileID: 11400000, guid: b3bcfe51152566b47931cb275b8c818c, type: 2}
+  Team: 0
   MaxHealth: 1
   CurHealth: 0
   HPRegen: 0
