@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Scriptable Objects/Weapon")]
 public class Weapon : Item
 {
+	[Header("Launch Statistics")]
 	public GameObject projectile;
 	public float mass = 1f;
 	public int projectileCount = 1;
@@ -13,10 +14,21 @@ public class Weapon : Item
 	public Transform launchPoint;
 	public GameObject owner;
 
+	[Header("Weapon Statistics")]
+	public float Damage;
+	public float knockbackMultiplier = 1f;
+	public float blastRadius;
+	public bool heals = false;
+
+	public bool canDamageOwner = false;
+	public GameObject explosionPrefab;
+	public float explosionDamage = 0;
+	public float explosionForce = 0;
+
 	[Header("Sounds")]
-	[SerializeField] AudioClip launchSFX;
-	[SerializeField] AudioClip hitSFX;
-	[SerializeField] AudioClip explodeSFX;
+	public AudioClip launchSFX;
+	public AudioClip hitSFX;
+	public AudioClip explodeSFX;
 
 	public override void Use()
 	{
@@ -75,7 +87,8 @@ public class Weapon : Item
 			projRB.linearVelocity = (proj.transform.right.normalized * defaultForce * forceMult) / projRB.mass;
 			if (proj.TryGetComponent<Projectile>(out var newProjComponent))
 			{
-				newProjComponent.InitalizeSounds(explodeSFX, hitSFX);
+				// newProjComponent.InitalizeSounds(explodeSFX, hitSFX);
+				newProjComponent.InitializeFromWeapon(this);
 			}
 
 

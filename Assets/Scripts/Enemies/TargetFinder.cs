@@ -56,13 +56,14 @@ public class TargetFinder : MonoBehaviour
 			DamageableObject DO = go.GetComponentInParent<DamageableObject>();
 			if (DO == null)
 			{
+				Debug.Log($"[TargetFinder.UpdateTargets] removed target because it is null");
 				targetsToRemove.Add(go);
 			}
 
 			// if too far or null
 			if (go == null || Vector2.Distance(go.transform.position, transform.position) > sightRange)
 			{
-				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it was too far");
+				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it was too far (sightrange {sightRange})");
 				targetsToRemove.Add(go);
 
 			}
@@ -120,23 +121,7 @@ public class TargetFinder : MonoBehaviour
 
 
 		}
-		// Debug.Log($"[TargetFinder.UpdateTargets] target count: {possibleTargets.Count}");
-		// }
-		// else
-		// {
-		// 	possibleTargets.Clear();
-		// 	Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, sightRange);
-		// 	//  Debug.Log($"[TargetFinder.UpdateTargets] collider count: {colliders.Length}");
-		// 	foreach (Collider2D collider in colliders)
-		// 	{
-		// 		GameObject go = collider.gameObject;
-		// 		DamageableObject DO = go.GetComponentInParent<DamageableObject>();
-		// 		if (DO != null && DO.team != team && DO.team != DamageableObject.Team.empty)
-		// 		{
-		// 			possibleTargets.Add(go);
-		// 		}
-		// 	}
-		// }
+
 
 	}
 

@@ -159,4 +159,33 @@ public class Projectile : MonoBehaviour
 		this.hitSFX = hitClip;
 	}
 
+	public void InitializeWeapon(float damage = 1, float knockbackMult = 1, float blastRadius = 0, bool heals = false, bool canDamageOwner = false, GameObject explosionPrefab = null, float explosionDamage = 0, float explosionForce = 0)
+	{
+		this.Damage = damage;
+		this.knockbackMultiplier = knockbackMult;
+		this.blastRadius = blastRadius;
+		this.heals = heals;
+		this.canDamageOwner = canDamageOwner;
+		this.explosionPrefab = explosionPrefab;
+		this.explosionDamage = explosionDamage;
+		this.explosionForce = explosionForce;
+	}
+
+	public void InitializeFromWeapon(Weapon weapon)
+	{
+		// statistics
+		this.Damage = weapon.Damage;
+		this.knockbackMultiplier = weapon.knockbackMultiplier;
+		this.blastRadius = weapon.blastRadius;
+		this.heals = weapon.heals;
+		this.canDamageOwner = weapon.canDamageOwner;
+		this.explosionPrefab = weapon.explosionPrefab;
+		this.explosionDamage = weapon.explosionDamage;
+		this.explosionForce = weapon.explosionForce;
+
+		// sounds
+		this.explodeSFX = weapon.explodeSFX;
+		this.hitSFX = weapon.hitSFX;
+	}
+
 }

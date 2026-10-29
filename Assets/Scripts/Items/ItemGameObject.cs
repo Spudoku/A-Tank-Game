@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -5,7 +6,8 @@ using UnityEngine;
 // represents a gameObject that contains an Item;
 public class ItemGameObject : MonoBehaviour
 {
-
+	public static event Action<GameObject> OnTrackGO;
+	public static event Action<GameObject> OnUntrackGO;
 	public Item Item;
 	public int count;
 
@@ -50,7 +52,9 @@ public class ItemGameObject : MonoBehaviour
 	private IEnumerator DespawnSequence()
 	{
 		yield return null;
-		NPCManager.Instance.UnTrackGameObject(gameObject);
+		// NPCManager.Instance.UnTrackGameObject(gameObject);
+		OnUntrackGO?.Invoke(gameObject);
+
 		Destroy(gameObject);
 	}
 }

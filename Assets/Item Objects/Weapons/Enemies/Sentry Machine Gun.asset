@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Sentry Machine Gun
   m_EditorClassIdentifier: 
   itemName: Machine Gun
-  useSpeed: 0.2
+  useSpeed: 0.1
   sprite: {fileID: 3133944397198400543, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
-  projectile: {fileID: 6294404277495177885, guid: 7e13cc08393ebb242925a5d1fb96edf1, type: 3}
+  projectile: {fileID: 6294404277495177885, guid: 476dc2b24441e364ca202c6863dedb29, type: 3}
   mass: 0.25
   projectileCount: 1
   defaultForce: 10
-  angleVariance: 6
+  angleVariance: 3
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
   launchSFX: {fileID: 8300000, guid: 6482984fd44d54d4fb6d52e68897b674, type: 3}

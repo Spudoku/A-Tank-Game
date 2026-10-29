@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 [System.Serializable]
 public class WeaponInstruction
@@ -26,6 +27,9 @@ public class WeaponInstruction
 
 	private GameObject owner;
 
+	public static event Action<GameObject> OnTrackGO;
+	public static event Action<GameObject> OnUntrackGO;
+
 	public bool Execute()
 	{
 		Debug.Log($"[WeaponInstruction.Execute] instruction of type {type}. Position: {position}, rotation: {rotation}");
@@ -37,7 +41,10 @@ public class WeaponInstruction
 			}
 			// spawn object
 			GameObject newObj = GameObject.Instantiate(objectPrefab, position, rotation);
-			NPCManager.Instance.TrackGameObject(newObj);
+			// BroadcastMessage("TrackGameObject", newObj);
+			// NPCManager.Instance.TrackGameObject(newObj);
+			OnTrackGO?.Invoke(newObj);
+
 		}
 		else if (type == InstructionType.useItem)
 		{

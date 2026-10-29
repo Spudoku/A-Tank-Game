@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -26,7 +27,14 @@ public class Inventory : MonoBehaviour
 	[SerializeField] string activeItemName;
 	[SerializeField] int selectedIndexDebug;
 
-	public HUDmanager hUDmanager;
+	public static event Action<int> UpdateInventoryHUDAtIndex;
+
+	public static event Action<Inventory> InitInventoryHUD;
+
+	public static event Action<int> SelectHUDItemAtIndex;
+
+
+	// public HUDmanager hUDmanager;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 
 
@@ -38,29 +46,23 @@ public class Inventory : MonoBehaviour
 		{
 			inventoryList[i] = new ItemStack();
 		}
-		hUDmanager.InitInventoryHUD();
+		// hUDmanager.InitInventoryHUD();
+		InitInventoryHUD?.Invoke(this);
 
 		foreach (ItemStack item in startingItems)
 		{
 			AddItem(item);
 		}
-		hUDmanager.UpdateInventoryHUD();
-		hUDmanager.SelectItemAtIndex(0);
+
+
 
 	}
 
-	void Update()
+
+	public void UpdateInventory(float deltaIndex, bool useItem)
 	{
 		cooldown -= Time.deltaTime;
-		if (isTarget)
-		{
-			ChangeSelectedIndex(InputManager.MouseScrollInput);
-			if (InputManager.useWasPressed)
-			{
-				Debug.Log($"[Inventory.Update] trying to use an item!");
-				UseActiveItem();
-			}
-		}
+		ChangeSelectedIndex(deltaIndex);
 		if (activeItem == null)
 		{
 			activeItemName = "NULL";
@@ -70,8 +72,15 @@ public class Inventory : MonoBehaviour
 			activeItemName = activeItem.name;
 		}
 
+		if (useItem)
+		{
+			Debug.Log($"[Inventory.Update] trying to use an item!");
+			UseActiveItem();
+		}
+
 		selectedIndexDebug = selectedIndex;
 	}
+
 
 
 	public void SelectItemAtIndex(int index)
@@ -156,7 +165,8 @@ public class Inventory : MonoBehaviour
 			inventoryList[index].Add(count);
 			// Debug.Log($"[Inventory.AddItem] added {item.itemName} x {count} to inventory");
 		}
-		hUDmanager.UpdateInventoryHUDAtIndex(index);
+		// hUDmanager.UpdateInventoryHUDAtIndex(index);
+		UpdateInventoryHUDAtIndex?.Invoke(index);
 
 	}
 
@@ -166,14 +176,14 @@ public class Inventory : MonoBehaviour
 
 		if (index < 0)
 		{
-			Debug.Log($"[Inventory.RemoveItem] cannot remove {item.itemName}; none found in inventory");
+			// Debug.Log($"[Inventory.RemoveItem] cannot remove {item.itemName}; none found in inventory");
 			return;
 		}
 
 		ItemStack stack = inventoryList[index];
 		if (stack.Count < count)
 		{
-			Debug.Log($"[Inventory.RemoveItem] cannot remove {count} of {item.itemName} from inventory!");
+			// Debug.Log($"[Inventory.RemoveItem] cannot remove {count} of {item.itemName} from inventory!");
 
 			return;
 		}
@@ -184,7 +194,8 @@ public class Inventory : MonoBehaviour
 		{
 			inventoryList[index] = new ItemStack();
 			Debug.Log($"[Inventory.RemoveItem] cleared ");
-			hUDmanager.UpdateInventoryHUDAtIndex(index);
+			// hUDmanager.UpdateInventoryHUDAtIndex(index);
+			UpdateInventoryHUDAtIndex?.Invoke(index);
 			return;
 		}
 		else
@@ -193,7 +204,10 @@ public class Inventory : MonoBehaviour
 		}
 
 		// Debug.Log($"[Inventory.RemoveItem] removed item {item.itemName}x{count} from inventory");
-		hUDmanager.UpdateInventoryHUDAtIndex(index);
+		// hUDmanager.UpdateInventoryHUDAtIndex(index);
+
+
+		UpdateInventoryHUDAtIndex?.Invoke(index);
 	}
 
 	public int Size()
@@ -239,7 +253,10 @@ public class Inventory : MonoBehaviour
 		// Debug.Log($"[Inventory.ChangeSelectedIndex] trying to access index {selectedIndex}");
 		activeItem = inventoryList[selectedIndex].Item;
 
-		hUDmanager.SelectItemAtIndex(selectedIndex);
+		// hUDmanager.SelectItemAtIndex(selectedIndex);
+		// BroadcastMessage("SelectItemAtIndex", selectedIndex);
+
+		SelectHUDItemAtIndex?.Invoke(selectedIndex);
 	}
 
 	public bool HasCapacityForItem(Item item)

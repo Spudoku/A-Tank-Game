@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class DamageableObject : MonoBehaviour
 {
+	protected static float healthRegenTime = 0.2f;
+	protected static WaitForSeconds healthRegenWaiter = new(healthRegenTime);
+	[Header("Base Stats")]
+	public BaseStats baseStats;
 	public enum Team
 	{
 		player,
@@ -14,34 +18,34 @@ public class DamageableObject : MonoBehaviour
 	public Team team = Team.empty;
 	public float MaxHealth = 1;
 	public float CurHealth;
+	public float HPRegen = 0f;
 
 	public Action<float> OnHealthChanged;
 	public Action<float> OnMaxHealthChanged;
+	public static event Action<GameObject> OnTrackGO;
+	public static event Action<GameObject> OnUntrackGO;
 
 	void OnEnable()
 	{
+		if (baseStats)
+		{
+			InitBaseStats();
+		}
+		else
+		{
+			InitDefaultBaseStats();
+		}
+
+
 		if (MaxHealth < 1)
 		{
 			MaxHealth = 1;
 		}
 		CurHealth = MaxHealth;
 
-
-
+		StartCoroutine(HPRegenClock());
 	}
 
-
-	void Start()
-	{
-
-	}
-
-	void OnDisable()
-	{
-
-
-
-	}
 
 
 	public void Damage(float amount)
@@ -103,18 +107,39 @@ public class DamageableObject : MonoBehaviour
 	// no fancy effects
 	public void Despawn()
 	{
-		NPCManager.Instance.UnTrackGameObject(gameObject);
+
+		OnUntrackGO?.Invoke(gameObject);
+		StopAllCoroutines();
 		Destroy(gameObject);
 	}
 
-	private IEnumerator WaitForManagers()
+	protected IEnumerator HPRegenClock()
 	{
-		while (NPCManager.Instance == null && HealthBarManager.Instance == null)
+		while (true)
 		{
-			yield return null;
-		}
+			yield return healthRegenWaiter;
+			if (HPRegen > 0)
+			{
+				Heal(HPRegen / (1f / healthRegenTime));
+			}
 
-		NPCManager.Instance.TrackGameObject(gameObject);
-		HealthBarManager.Instance.EnableHealthBar(this);
+		}
+	}
+
+	protected void InitBaseStats()
+	{
+		MaxHealth = Mathf.Max(baseStats.BaseHP, 1f);
+		HPRegen = Mathf.Max(baseStats.BaseHPRegen, 0f);
+
+
+
+
+	}
+
+	protected void InitDefaultBaseStats()
+	{
+		MaxHealth = Mathf.Max(BaseStats.DEFAULT_HP, 1f);
+		HPRegen = Mathf.Max(BaseStats.DEFAULT_HP_REGEN, 0f);
+
 	}
 }

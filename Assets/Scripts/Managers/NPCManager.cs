@@ -8,6 +8,31 @@ public class NPCManager : MonoBehaviour
 
 	public List<GameObject> TrackedObjects = new();
 
+	void OnEnable()
+	{
+		// log actions
+		DamageableObject.OnTrackGO += TrackGameObject;
+		DamageableObject.OnUntrackGO += UnTrackGameObject;
+
+		ItemGameObject.OnTrackGO += TrackGameObject;
+		ItemGameObject.OnUntrackGO += UnTrackGameObject;
+
+		WeaponInstruction.OnTrackGO += TrackGameObject;
+		WeaponInstruction.OnUntrackGO += UnTrackGameObject;
+	}
+
+	void OnDisable()
+	{
+		DamageableObject.OnTrackGO -= TrackGameObject;
+		DamageableObject.OnUntrackGO -= UnTrackGameObject;
+
+		ItemGameObject.OnTrackGO -= TrackGameObject;
+		ItemGameObject.OnUntrackGO -= UnTrackGameObject;
+
+		WeaponInstruction.OnTrackGO -= TrackGameObject;
+		WeaponInstruction.OnUntrackGO -= UnTrackGameObject;
+	}
+
 	void Awake()
 	{
 		// 1. Check if an instance already exists
