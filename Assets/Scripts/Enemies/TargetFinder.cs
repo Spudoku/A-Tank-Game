@@ -56,14 +56,13 @@ public class TargetFinder : MonoBehaviour
 			DamageableObject DO = go.GetComponentInParent<DamageableObject>();
 			if (DO == null)
 			{
-				Debug.Log($"[TargetFinder.UpdateTargets] removed target because it is null");
 				targetsToRemove.Add(go);
 			}
 
 			// if too far or null
 			if (go == null || Vector2.Distance(go.transform.position, transform.position) > sightRange)
 			{
-				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it was too far (sightrange {sightRange})");
+				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it was too far");
 				targetsToRemove.Add(go);
 
 			}
