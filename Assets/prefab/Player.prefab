@@ -671,7 +671,7 @@ MonoBehaviour:
   inventoryList: []
   startingItems:
   - Item: {fileID: 11400000, guid: 7623b8b0607bf984ea89555284b02de8, type: 2}
-    Count: 100
+    Count: 1000
   - Item: {fileID: 11400000, guid: dd46c61ce27269b489759f2cc1274f81, type: 2}
     Count: 100
   - Item: {fileID: 11400000, guid: ddb9a4f0be338534d84285440185206c, type: 2}

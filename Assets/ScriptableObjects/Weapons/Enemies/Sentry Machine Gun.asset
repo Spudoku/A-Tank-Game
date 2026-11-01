@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
   m_Name: Sentry Machine Gun
   m_EditorClassIdentifier: 
-  itemName: Machine Gun
+  itemName: Sentry Machine Gun
   useSpeed: 0.1
   sprite: {fileID: 3133944397198400543, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
   isConsumable: 0
@@ -23,6 +23,14 @@ MonoBehaviour:
   angleVariance: 3
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
+  Damage: 8
+  knockbackMultiplier: 1
+  blastRadius: 0
+  explosionPrefab: {fileID: 0}
+  explosionDamage: 0
+  explosionForce: 0
+  heals: 0
+  canDamageOwner: 0
   launchSFX: {fileID: 8300000, guid: 6482984fd44d54d4fb6d52e68897b674, type: 3}
   hitSFX: {fileID: 0}
   explodeSFX: {fileID: 0}

@@ -8,22 +8,33 @@ public class Weapon : Item
 	public GameObject projectile;
 	public float mass = 1f;
 	public int projectileCount = 1;
-
+	[Tooltip("Velocity of launched projectile = defaultForce / mass")]
 	public float defaultForce;
 	public float angleVariance;
+
+
 	public Transform launchPoint;
 	public GameObject owner;
 
 	[Header("Weapon Statistics")]
+	[Tooltip("Damage dealt on direct hits")]
 	public float Damage;
+	[Tooltip("Force applied to hit objects is: mass of projectile * knockbackMultiplier * linearVelocity")]
 	public float knockbackMultiplier = 1f;
+	[Tooltip("Size of explosion in units")]
 	public float blastRadius;
+
+	public GameObject explosionPrefab;
+	[Tooltip("")]
+	public float explosionDamage = 0;
+	[Tooltip("")]
+	public float explosionForce = 0;
+	[Tooltip("")]
+
 	public bool heals = false;
 
 	public bool canDamageOwner = false;
-	public GameObject explosionPrefab;
-	public float explosionDamage = 0;
-	public float explosionForce = 0;
+	public float selfDamageMult = 0.8f;     // how much of the damage to self can be
 
 	[Header("Sounds")]
 	public AudioClip launchSFX;

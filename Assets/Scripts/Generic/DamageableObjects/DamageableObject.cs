@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 
 // TODO: add capability for more teams?
@@ -143,5 +144,55 @@ public class DamageableObject : MonoBehaviour
 		MaxHealth = Mathf.Max(BaseStats.DEFAULT_HP, 1f);
 		HPRegen = Mathf.Max(BaseStats.DEFAULT_HP_REGEN, 0f);
 		Team = Team.empty;
+	}
+
+	public static void DealConditionalDamage(GameObject owner, GameObject target, DamageableObject damageableObject, float damage, bool canDamageOwner, float selfDamageMult, bool heals)
+	{
+
+		bool dealDamage = false;
+		float damageToDeal = damage;
+
+
+		if (damageableObject != null)
+		{
+			if (owner != null)
+			{
+				Debug.Log($"[DamageableObject.DealConditionalDamage] damaging {target.name} with {damage} damage, candamageOwner = {canDamageOwner}, selfDamageMult = {selfDamageMult}, owner is {owner.name}");
+				// deal damage if the target is the owner and can damage itself
+				if (target == owner && canDamageOwner && target == owner)
+				{
+					dealDamage = true;
+					damageToDeal *= selfDamageMult;
+					Debug.Log($"[DamageableObject.DealConditionalDamage] multiplying damageToDeal by {selfDamageMult}, so now it should deal {damageToDeal} damage");
+
+				}
+				// deal damage if the target is the owner and can damage itself
+				if (target != owner)
+				{
+					dealDamage = true;
+				}
+			}
+			else
+			{
+				// always deal damage if no owner
+				dealDamage = true;
+			}
+
+
+			if (dealDamage)
+			{
+				if (heals)
+				{
+					damageableObject.Heal(damageToDeal);
+				}
+				else
+				{
+
+					damageableObject.Damage(damageToDeal);
+				}
+			}
+
+
+		}
 	}
 }

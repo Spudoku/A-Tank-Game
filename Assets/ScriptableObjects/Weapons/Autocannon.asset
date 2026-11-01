@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Autocannon
   m_EditorClassIdentifier: 
   itemName: Autocannon
-  useSpeed: 0.35
+  useSpeed: 0.3
   sprite: {fileID: 7108070515480892486, guid: ad7ce5e27f20ad940a40665aca29b69f, type: 3}
   isConsumable: 0
   projectile: {fileID: 6294404277495177885, guid: cf134d5eb3650bf4dac7f40fbac94792, type: 3}
@@ -23,14 +23,15 @@ MonoBehaviour:
   angleVariance: 2
   launchPoint: {fileID: 0}
   owner: {fileID: 0}
-  Damage: 0
-  knockbackMultiplier: 1
-  blastRadius: 0
+  Damage: 30
+  knockbackMultiplier: 3
+  blastRadius: 0.2
+  explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
+  explosionDamage: 20
+  explosionForce: 10
   heals: 0
   canDamageOwner: 0
-  explosionPrefab: {fileID: 0}
-  explosionDamage: 0
-  explosionForce: 0
+  selfDamageMult: 0.8
   launchSFX: {fileID: 8300000, guid: d51ae9977275ca5499520a83c33358bb, type: 3}
   hitSFX: {fileID: 0}
   explodeSFX: {fileID: 0}

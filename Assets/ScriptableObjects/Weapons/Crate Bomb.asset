@@ -26,11 +26,12 @@ MonoBehaviour:
   Damage: 0
   knockbackMultiplier: 1
   blastRadius: 0
-  heals: 0
-  canDamageOwner: 0
   explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
   explosionDamage: 0
   explosionForce: 0
+  heals: 0
+  canDamageOwner: 0
+  selfDamageMult: 0.8
   launchSFX: {fileID: 8300000, guid: a132133f4aa1535459cbd5fabfb8e581, type: 3}
   hitSFX: {fileID: 0}
   explodeSFX: {fileID: 8300000, guid: 453c5a81656452d4d94f1c5c278589d2, type: 3}

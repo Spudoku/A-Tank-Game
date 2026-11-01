@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SentryBaseStats
   m_EditorClassIdentifier: 
   BaseHP: 300
-  BaseHPRegen: 1
+  BaseHPRegen: 2
   team: 1

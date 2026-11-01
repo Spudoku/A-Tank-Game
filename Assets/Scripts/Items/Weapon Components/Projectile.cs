@@ -13,6 +13,7 @@ public class Projectile : MonoBehaviour
 	public bool heals = false;
 
 	public bool canDamageOwner = false;
+	public float selfDamageMult = 0f;
 	[SerializeField] private GameObject explosionPrefab;
 	[SerializeField] private float explosionDamage = 0;
 	[SerializeField] private float explosionForce = 0;
@@ -104,17 +105,15 @@ public class Projectile : MonoBehaviour
 			DamageableObject damageableObject = target.GetComponentInParent<DamageableObject>();
 
 			// determine which objects should take damage
-			if (!(owner != null && target == owner) && damageableObject != null)
+			if (owner != null && damageableObject != null)
 			{
-				if (heals)
-				{
-					damageableObject.Heal(Damage);
-				}
-				else
-				{
-					damageableObject.Damage(Damage);
-				}
+
+				DamageableObject.DealConditionalDamage(owner, damageableObject.gameObject, damageableObject, Damage, canDamageOwner, selfDamageMult, heals);
 			}
+
+
+
+
 		}
 
 
@@ -140,7 +139,7 @@ public class Projectile : MonoBehaviour
 		GameObject explosionGO = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
 		if (explosionGO.TryGetComponent<Explosion>(out var explosion))
 		{
-			explosion.Initiate(owner, blastRadius, explosionForce, explosionDamage, heals, canDamageOwner);
+			explosion.Initiate(owner, blastRadius, explosionForce, explosionDamage, heals, canDamageOwner, selfDamageMult);
 		}
 	}
 
@@ -182,6 +181,7 @@ public class Projectile : MonoBehaviour
 		this.explosionPrefab = weapon.explosionPrefab;
 		this.explosionDamage = weapon.explosionDamage;
 		this.explosionForce = weapon.explosionForce;
+		this.selfDamageMult = weapon.selfDamageMult;
 
 		// sounds
 		this.explodeSFX = weapon.explodeSFX;
