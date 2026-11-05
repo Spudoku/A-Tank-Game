@@ -322,7 +322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BaseStats: {fileID: 11400000, guid: b3bcfe51152566b47931cb275b8c818c, type: 2}
-  Team: 0
+  Team: 1
   MaxHealth: 1
   CurHealth: 0
   HPRegen: 0

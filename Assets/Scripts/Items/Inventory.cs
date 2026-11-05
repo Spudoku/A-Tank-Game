@@ -104,7 +104,7 @@ public class Inventory : MonoBehaviour
 			// deterome force mult
 			float power = CalcForceMult();
 			Debug.Log($"[Inventory.UseActiveItem] firing weapon with power mult {power}");
-			activeWeapon.Use(power);
+			activeWeapon.Use(gameObject, power);
 		}
 		else
 		{

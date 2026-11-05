@@ -92,7 +92,7 @@ public class Enemy : MonoBehaviour
 
 			Weapon primaryWeapon = stats.primaryWeapon;
 
-			primaryWeapon.Use(launchPoint.position, launchPoint.rotation);
+			primaryWeapon.Use(gameObject, launchPoint.position, launchPoint.rotation);
 		}
 	}
 }

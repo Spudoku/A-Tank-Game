@@ -81,4 +81,10 @@ public class NPCManager : MonoBehaviour
 			HealthBarManager.Instance.DisableHealthBar(damageableObject);
 		}
 	}
+
+	/*
+	TODO:
+	1. broadcast message when object is killed (so CampaignManager can pick up on it)
+	
+	*/
 }

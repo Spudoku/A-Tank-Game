@@ -170,7 +170,7 @@ public class Projectile : MonoBehaviour
 		this.explosionForce = explosionForce;
 	}
 
-	public void InitializeFromWeapon(Weapon weapon)
+	public void InitializeFromWeapon(Weapon weapon, GameObject owner)
 	{
 		// statistics
 		this.Damage = weapon.Damage;
@@ -186,6 +186,8 @@ public class Projectile : MonoBehaviour
 		// sounds
 		this.explodeSFX = weapon.explodeSFX;
 		this.hitSFX = weapon.hitSFX;
+
+		this.owner = owner;
 	}
 
 }

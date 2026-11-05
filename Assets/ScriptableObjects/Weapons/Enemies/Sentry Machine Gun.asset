@@ -31,6 +31,7 @@ MonoBehaviour:
   explosionForce: 0
   heals: 0
   canDamageOwner: 0
+  selfDamageMult: 0.8
   launchSFX: {fileID: 8300000, guid: 6482984fd44d54d4fb6d52e68897b674, type: 3}
   hitSFX: {fileID: 0}
   explodeSFX: {fileID: 0}

@@ -108,6 +108,7 @@ MonoBehaviour:
   blastRadius: 0
   heals: 0
   canDamageOwner: 0
+  selfDamageMult: 0
   explosionPrefab: {fileID: 0}
   explosionDamage: 0
   explosionForce: 0
