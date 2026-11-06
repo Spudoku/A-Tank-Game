@@ -19,6 +19,7 @@ public class HUDmanager : MonoBehaviour
 
 	void Awake()
 	{
+		InitInventoryHUD(targetInventory);
 	}
 
 	void OnEnable()
@@ -27,6 +28,8 @@ public class HUDmanager : MonoBehaviour
 		Inventory.UpdateInventoryHUDAtIndex += UpdateInventoryHUDAtIndex;
 		Inventory.InitInventoryHUD += InitInventoryHUD;
 		Inventory.SelectHUDItemAtIndex += SelectHUDItemAtIndex;
+
+
 	}
 
 	void OnDisable()
@@ -53,18 +56,20 @@ public class HUDmanager : MonoBehaviour
 
 	public void InitInventoryHUD(Inventory inventory)
 	{
-		if (targetInventory != inventory)
-		{
+		Debug.Log("[HUDManager.InitInventoryHUD]");
+		if (inventory != targetInventory)
 			return;
-		}
+
+		targetInventory.InitInventory();
 
 
+		Debug.Log($"[HUDManager.InitInventoryHUD] initializing {targetInventory.Size()} slots in total!");
 		for (int i = 0; i < targetInventory.Size(); i++)
 		{
 			GameObject newSlot = Instantiate(slotPrefab, InventoryHUD.transform);
 			inventorySlots.Add(newSlot);
 		}
-
+		UpdateInventoryHUD();
 
 	}
 

@@ -39,14 +39,17 @@ public class CampaignManager : MonoBehaviour
 		if (campaign == null)
 		{
 			Debug.LogError("[CampaignManager.LoadCampaign] error: campaign passed was null!");
+			return;
 		}
 
 		if (index < 0 || index >= campaign.levels.Length)
 		{
 			Debug.LogError($"[CampaignManager.LoadCampaign] error: index of campaign was null");
+			return;
 		}
 		currentCampaign = campaign;
 		currentLevelIndex = index;
+		currentCampaign.LoadLevel(currentLevelIndex);
 	}
 
 	/*

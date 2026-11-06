@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
 
 	[Header("Turret")]
 	[SerializeField] private TurretGeneric turret;
+	[SerializeField] private TrajectoryAimer trajectoryAimer;
 
 	[Header("")]
 	[SerializeField] private WeaponAimIndicator weaponAimIndicator;
@@ -48,7 +49,7 @@ public class PlayerController : MonoBehaviour
 		rb = GetComponent<Rigidbody2D>();
 		rb.gravityScale = stats.gravityScale;
 		inventory = GetComponent<Inventory>();
-
+		trajectoryAimer = GetComponent<TrajectoryAimer>();
 	}
 
 	void Update()
@@ -205,15 +206,41 @@ public class PlayerController : MonoBehaviour
 
 		if (current is Weapon weapon)
 		{
-			weaponAimIndicator.gameObject.SetActive(true);
 			float powerMult = inventory.CalcForceMult();
-			weaponAimIndicator.CalcLen(powerMult);
-			weaponAimIndicator.CalcHeight(weapon.angleVariance);
+
+			if (weaponAimIndicator)
+			{
+				weaponAimIndicator.gameObject.SetActive(true);
+
+				weaponAimIndicator.CalcLen(powerMult);
+				weaponAimIndicator.CalcHeight(weapon.angleVariance);
+			}
+
+
+			if (trajectoryAimer)
+			{
+				trajectoryAimer.isVisible = true;
+				// Debug.Log("[Enemy.Attack] attacking! using calc trajectory");
+				Transform launchPoint = inventory.launchPoint;
+				float force = weapon.defaultForce * powerMult;
+				float mass = weapon.projectile.GetComponent<Rigidbody2D>().mass;
+				Vector2 dir = inventory.launchPoint.right;
+				trajectoryAimer.CalcTrajectory(launchPoint.position, mass, force, dir);
+			}
 		}
 		else
 		{
-			weaponAimIndicator.gameObject.SetActive(false);
+			if (weaponAimIndicator)
+			{
+				weaponAimIndicator.gameObject.SetActive(false);
+			}
+			if (trajectoryAimer)
+			{
+				trajectoryAimer.isVisible = false;
+
+			}
 		}
+
 
 	}
 	#endregion

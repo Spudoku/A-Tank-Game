@@ -12,8 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56c84c4400d3a3e4192ade60ebcf3a16, type: 3}
   m_Name: Bleh
   m_EditorClassIdentifier: 
-  scene:
-    m_Handle: 0
+  LevelName: 
+  thumbnail: {fileID: 0}
+  sceneName: Sample 1
   objective: 0
   startingItems: []
   keepItemsFromPrevious: 0
+  objToDefeat: {fileID: 0}
+  survivalTime: 120
+  protectTime: 120
+  protectObj: {fileID: 0}
+  locationMarker: {fileID: 0}
+  radius: 1

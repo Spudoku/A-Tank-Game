@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbd38d3a478324a4b9a3927382b34bf9, type: 3}
   m_Name: Sample Campaign
   m_EditorClassIdentifier: 
-  levels: []
+  CampaignName: Poopbutt Galore
+  thumbnail: {fileID: 0}
+  levels:
+  - {fileID: 11400000, guid: d5fe5500506881d4ca5ee98a97609fbd, type: 2}

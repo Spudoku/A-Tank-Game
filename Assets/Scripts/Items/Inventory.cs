@@ -41,21 +41,36 @@ public class Inventory : MonoBehaviour
 	void Awake()
 	{
 
+
+
+		if (initialized == false)
+		{
+			Debug.Log("[Inventory.InitInventory] NOT INITIALIZED YET! initializing inventory!");
+			InitInventoryHUD?.Invoke(this);
+		}
+
+	}
+
+	public void InitInventory()
+	{
+		Debug.Log("[Inventory.InitInventory] initializing inventory!");
+		if (initialized == true)
+			return;
+
+
 		inventoryList = new ItemStack[inventorySize];
 		for (int i = 0; i < inventorySize; i++)
 		{
 			inventoryList[i] = new ItemStack();
 		}
 		// hUDmanager.InitInventoryHUD();
-		InitInventoryHUD?.Invoke(this);
+
 
 		foreach (ItemStack item in startingItems)
 		{
 			AddItem(item);
 		}
-
-
-
+		initialized = true;
 	}
 
 

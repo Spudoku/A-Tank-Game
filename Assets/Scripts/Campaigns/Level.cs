@@ -10,7 +10,12 @@ using UnityEngine.SceneManagement;
 [CreateAssetMenu(fileName = "Level", menuName = "Scriptable Objects/Campaigns/Level")]
 public class Level : ScriptableObject
 {
-	public Scene scene;
+	[Header("Cosmetic")]
+	public string LevelName;
+	public Sprite thumbnail;
+
+	[Header("The MEAT")]
+	public string sceneName;
 
 	// objectives?
 	public enum LevelObjective
@@ -22,6 +27,8 @@ public class Level : ScriptableObject
 	}
 
 	public LevelObjective objective = LevelObjective.defeatObject;
+
+
 
 	[Header("Items")]
 	public ItemStack[] startingItems;
@@ -44,7 +51,11 @@ public class Level : ScriptableObject
 	#endregion
 	public void LoadLevel()
 	{
-		SceneManager.LoadScene(scene.name);
+		if (!string.IsNullOrEmpty(sceneName))
+		{
+			SceneManager.LoadScene(sceneName);
+		}
+
 	}
 
 	public static bool VerifySceneName(string scene)
