@@ -14,7 +14,7 @@ public class Level : ScriptableObject
 	public string LevelName;
 	public Sprite thumbnail;
 
-	[Header("The MEAT")]
+	[Header("The Scene")]
 	public string sceneName;
 
 	// objectives?
@@ -26,7 +26,7 @@ public class Level : ScriptableObject
 		getToLocation = 3,
 	}
 
-	public LevelObjective objective = LevelObjective.defeatObject;
+
 
 
 
@@ -35,19 +35,24 @@ public class Level : ScriptableObject
 	public bool keepItemsFromPrevious = false;      // if true, save items from inventory in previous level, otherwise clear inventory before
 													// giving items
 	#region Level Objectives
+
+	public LevelObjective[] objective = new LevelObjective[0];
+	public float timeLimit = 300f;          // time given to complete objective
 	[Header("Type 0: Defeat Object")]
 	public DamageableObject objToDefeat;
 
 	[Header("Type 1: Survive For Time")]
-	public float survivalTime = 120f;               // time to survive in seconds
+
 
 	[Header("Type 2: Protect Object")]
-	public float protectTime = 120f;
+
 	public DamageableObject protectObj;
 
 	[Header("Type 3: getToLocation")]
 	public Transform locationMarker;
 	public float radius = 1f;                   // how close player needs to be from locationMarker
+
+
 	#endregion
 	public void LoadLevel()
 	{
