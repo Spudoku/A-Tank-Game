@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CampaignManager : MonoBehaviour
 {
@@ -6,7 +8,17 @@ public class CampaignManager : MonoBehaviour
 	[SerializeField] Campaign currentCampaign;
 	[SerializeField] int currentLevelIndex;
 
-	private Level currentLevel;
+	[Header("Data from Current Level")]
+	public float timer = 0f;
+
+
+	[SerializeField] private LevelData currentLevel;
+
+	// player related data
+	private PlayerController player;
+	private PlayerHealth playerHP;
+
+
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Awake()
 	{
@@ -20,6 +32,7 @@ public class CampaignManager : MonoBehaviour
 
 		// 2. Set this as the instance
 		Instance = this;
+		DontDestroyOnLoad(gameObject);
 	}
 
 	// Update is called once per frame
@@ -42,19 +55,97 @@ public class CampaignManager : MonoBehaviour
 			return;
 		}
 
-		if (index < 0 || index >= campaign.levels.Length)
+		if (index < 0 || index >= campaign.levelSceneNames.Length)
 		{
 			Debug.LogError($"[CampaignManager.LoadCampaign] error: index of campaign was null");
 			return;
 		}
 		currentCampaign = campaign;
 		currentLevelIndex = index;
-		currentCampaign.LoadLevel(currentLevelIndex);
+		StartCoroutine(LoadLevel(currentCampaign, currentLevelIndex));
 	}
+
+	public IEnumerator LoadLevel(Campaign campaign, int index)
+	{
+		AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(campaign.levelSceneNames[index]);
+		// may need code to check if scene is fully loaded
+
+		while (!asyncLoad.isDone)
+		{
+			yield return null;
+		}
+		SetCurrentLevelData();
+	}
+
+
+
+
+
+	private void SetCurrentLevelData()
+	{
+		currentLevel = FindFirstObjectByType<LevelData>();
+		player = FindFirstObjectByType<PlayerController>();
+		playerHP = FindFirstObjectByType<PlayerHealth>();
+
+		currentLevel.InitLevelData(); // just in case
+	}
+
 
 	/*
 		TODO:
 		1. work with NPC manager, and Player stuff to detect win conditions
 		2. figure out persistent data stuff
 	*/
+
+	public void CheckNPCDeathAgainstOBJ(DamageableObject npc)
+	{
+
+		for (int i = 0; i < currentLevel.objective.Length; i++)
+		{
+			LevelData.LevelObjective objective = currentLevel.objective[i];
+
+
+			switch (objective)
+			{
+				case LevelData.LevelObjective.defeatObject:
+					// indicate success
+
+					if (npc == currentLevel.objToDefeat)
+					{
+						Debug.Log($"Level has been won (defeated {currentLevel.objToDefeat.gameObject.name})");
+						OnCurrentLevelWon();
+					}
+					break;
+
+				case LevelData.LevelObjective.protectObject:
+					// indicate that a fail condition has ocurred
+					break;
+
+			}
+		}
+
+	}
+
+
+
+	private void OnPlayerDeath()
+	{
+		// indicate failure of currentLevel
+	}
+
+	private void OnCurrentLevelWon()
+	{
+		// make player invincible
+		playerHP.isInvincible = true;
+	}
+
+	private void OnCurrentLevelFailed()
+	{
+		// make player invincible (if still alive)
+	}
+
+	private void StopGame()
+	{
+
+	}
 }

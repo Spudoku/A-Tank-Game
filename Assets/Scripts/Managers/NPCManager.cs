@@ -79,7 +79,9 @@ public class NPCManager : MonoBehaviour
 		if (obj.TryGetComponent<DamageableObject>(out var damageableObject))
 		{
 			HealthBarManager.Instance.DisableHealthBar(damageableObject);
+			CampaignManager.Instance.CheckNPCDeathAgainstOBJ(damageableObject);
 		}
+
 	}
 
 	/*

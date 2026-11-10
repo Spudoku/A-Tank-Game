@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEditor;
 using NUnit.Framework;
-[CustomEditor(typeof(Level))]
-public class LevelEditor : Editor
+[CustomEditor(typeof(LevelData))]
+public class LevelDataEditor : Editor
 {
 	// Serialized Properties
 	SerializedProperty objective;

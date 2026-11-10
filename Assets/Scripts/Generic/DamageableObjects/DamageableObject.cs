@@ -28,6 +28,8 @@ public class DamageableObject : MonoBehaviour
 	public static event Action<GameObject> OnTrackGO;
 	public static event Action<GameObject> OnUntrackGO;
 
+	public bool isInvincible = false;
+
 	void OnEnable()
 	{
 		if (BaseStats)
@@ -53,6 +55,10 @@ public class DamageableObject : MonoBehaviour
 
 	public void Damage(float amount)
 	{
+		if (isInvincible)
+		{
+			return;
+		}
 		ChangeHp(-Mathf.Abs(amount));
 	}
 
@@ -63,6 +69,10 @@ public class DamageableObject : MonoBehaviour
 
 	protected void ChangeHp(float amount)
 	{
+		if (isInvincible && amount < 0)
+		{
+			return;
+		}
 		CurHealth += amount;
 		// Debug.Log($"[DamageableObject.ChangeHP] {gameObject} now has {CurHealth} HP!");
 		if (CurHealth > MaxHealth)
@@ -91,6 +101,7 @@ public class DamageableObject : MonoBehaviour
 
 	protected virtual IEnumerator Die()
 	{
+		// TODO: death animation
 		yield return null;
 
 		Component[] components = GetComponents<Component>();

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Sample Campaign
   m_EditorClassIdentifier: 
   CampaignName: Poopbutt Galore
+  description: 
   thumbnail: {fileID: 0}
-  levels:
-  - {fileID: 11400000, guid: d5fe5500506881d4ca5ee98a97609fbd, type: 2}
+  levelSceneNames:
+  - Sample 1

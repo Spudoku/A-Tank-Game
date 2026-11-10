@@ -326,6 +326,7 @@ MonoBehaviour:
   MaxHealth: 1
   CurHealth: 0
   HPRegen: 0
+  isInvincible: 0
 --- !u!114 &5189032168759663485
 MonoBehaviour:
   m_ObjectHideFlags: 0

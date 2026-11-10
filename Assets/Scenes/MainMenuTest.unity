@@ -635,7 +635,6 @@ Transform:
   - {fileID: 256687453}
   - {fileID: 246383369}
   - {fileID: 502265266}
-  - {fileID: 1436545027}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &707743924
@@ -1062,12 +1061,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1436545026}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.2009315, y: -0.880154, z: 0.049729913}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 686506181}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1436545028
 MonoBehaviour:
@@ -1083,6 +1082,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentCampaign: {fileID: 11400000, guid: 578f47925478ec2459618ef0979dff87, type: 2}
   currentLevelIndex: 0
+  timer: 0
 --- !u!1001 &1437457348
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1296,6 +1296,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 619394802}
   - {fileID: 519420032}
+  - {fileID: 1436545027}
   - {fileID: 686506181}
   - {fileID: 707743928}
   - {fileID: 1072828331}

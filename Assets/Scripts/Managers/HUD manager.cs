@@ -57,7 +57,7 @@ public class HUDmanager : MonoBehaviour
 	public void InitInventoryHUD(Inventory inventory)
 	{
 		Debug.Log("[HUDManager.InitInventoryHUD]");
-		if (inventory != targetInventory)
+		if (inventory != targetInventory || targetInventory == null)
 			return;
 
 		targetInventory.InitInventory();
