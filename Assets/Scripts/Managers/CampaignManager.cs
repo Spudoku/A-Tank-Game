@@ -87,6 +87,10 @@ public class CampaignManager : MonoBehaviour
 		player = FindFirstObjectByType<PlayerController>();
 		playerHP = FindFirstObjectByType<PlayerHealth>();
 
+		// initialize player
+		player.SetInputEnabled(true);
+
+		// initialize level
 		currentLevel.InitLevelData(); // just in case
 	}
 
@@ -126,17 +130,30 @@ public class CampaignManager : MonoBehaviour
 
 	}
 
-
+	private void OnLevelEnd(bool isWin)
+	{
+		player.SetInputEnabled(false);
+		playerHP.isInvincible = true;
+		if (isWin)
+		{
+			OnCurrentLevelWon();
+		}
+		else
+		{
+			OnCurrentLevelFailed();
+		}
+	}
 
 	private void OnPlayerDeath()
 	{
 		// indicate failure of currentLevel
+		OnCurrentLevelFailed();
 	}
 
 	private void OnCurrentLevelWon()
 	{
 		// make player invincible
-		playerHP.isInvincible = true;
+		HUDmanager.Instance.FindAndExecuteFailUI();
 	}
 
 	private void OnCurrentLevelFailed()

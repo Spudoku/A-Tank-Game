@@ -43,6 +43,8 @@ public class PlayerController : MonoBehaviour
 
 	private RaycastHit2D groundHit;
 
+	private bool inputEnabled = true;
+
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Awake()
 	{
@@ -60,15 +62,20 @@ public class PlayerController : MonoBehaviour
 		rectifyTimer -= Time.deltaTime;
 		// Debug input
 		// TODO: replace debug input
-		if (Input.GetKeyDown(KeyCode.Space) && rectifyTimer < 0)
+
+		if (inputEnabled)
 		{
-			StartCoroutine(Rectify());
+			if (Input.GetKeyDown(KeyCode.Space) && rectifyTimer < 0)
+			{
+				StartCoroutine(Rectify());
+			}
+
+			if (InputManager.useWasPressed || InputManager.useWasHeld)
+			{
+				inventory.UseActiveItem();
+			}
 		}
 
-		if (InputManager.useWasPressed || InputManager.useWasHeld)
-		{
-			inventory.UseActiveItem();
-		}
 
 		UpdateWeaponAimer();
 	}
@@ -244,4 +251,9 @@ public class PlayerController : MonoBehaviour
 
 	}
 	#endregion
+
+	public void SetInputEnabled(bool value)
+	{
+		inputEnabled = value;
+	}
 }

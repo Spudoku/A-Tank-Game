@@ -3,10 +3,14 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
+using Codice.CM.Common;
+using UnityEngine.SceneManagement;
 
 // this also doubles as an inventory manager
 public class HUDmanager : MonoBehaviour
 {
+
+	public static HUDmanager Instance;
 	[Header("Inventory HUD")]
 	[SerializeField] GameObject InventoryHUD;
 	[SerializeField] GameObject slotPrefab;
@@ -17,9 +21,25 @@ public class HUDmanager : MonoBehaviour
 	[SerializeField] private List<GameObject> inventorySlots = new List<GameObject>();
 	[SerializeField] private TMP_Text itemNameLabel;
 
+	[SerializeField] private LevelFailUI levelFailUI;
+	[SerializeField] private LevelWinUI levelWinUI;
+	[SerializeField] private CampaignEndUI campaignEndUI;
+
 	void Awake()
 	{
+		if (Instance != null && Instance != this)
+		{
+			// Destroy the entire duplicate GameObject, not just the script component
+			Destroy(gameObject);
+			return;
+		}
+
+		// 2. Set this as the instance
+		Instance = this;
+
 		InitInventoryHUD(targetInventory);
+
+		FindLevelUI();
 	}
 
 	void OnEnable()
@@ -29,7 +49,7 @@ public class HUDmanager : MonoBehaviour
 		Inventory.InitInventoryHUD += InitInventoryHUD;
 		Inventory.SelectHUDItemAtIndex += SelectHUDItemAtIndex;
 
-
+		SceneManager.sceneLoaded += FindLevelUI;
 	}
 
 	void OnDisable()
@@ -37,7 +57,11 @@ public class HUDmanager : MonoBehaviour
 		Inventory.UpdateInventoryHUDAtIndex -= UpdateInventoryHUDAtIndex;
 		Inventory.InitInventoryHUD -= InitInventoryHUD;
 		Inventory.SelectHUDItemAtIndex -= SelectHUDItemAtIndex;
+
+		SceneManager.sceneLoaded -= FindLevelUI;
 	}
+
+
 
 	void Update()
 	{
@@ -134,5 +158,63 @@ public class HUDmanager : MonoBehaviour
 	}
 
 	#endregion
+
+	#region Level End Event 
+
+	private void FindLevelUI(Scene scene, LoadSceneMode mode)
+	{
+		FindLevelUI();
+	}
+
+	private void FindLevelUI()
+	{
+		levelFailUI = FindFirstObjectByType<LevelFailUI>(FindObjectsInactive.Include);
+		if (!levelFailUI)
+		{
+			Debug.LogWarning("[HUDManager] warning: no FailUI found!");
+			return;
+		}
+		else
+		{
+			levelFailUI.gameObject.SetActive(false);
+		}
+
+
+		levelWinUI = FindFirstObjectByType<LevelWinUI>(FindObjectsInactive.Include);
+		if (!levelWinUI)
+		{
+			Debug.LogWarning("[HUDManager] warning: no levelWinUI found!");
+		}
+		else
+		{
+			levelWinUI.gameObject.SetActive(false);
+		}
+
+
+		campaignEndUI = FindFirstObjectByType<CampaignEndUI>(FindObjectsInactive.Include);
+		if (!campaignEndUI)
+		{
+			Debug.LogWarning("[HUDManager] warning: no campaignEndUI found!");
+			return;
+		}
+		else
+		{
+			campaignEndUI.gameObject.SetActive(false);
+		}
+
+	}
+	public void FindAndExecuteFailUI()
+	{
+
+		if (levelFailUI)
+		{
+			levelFailUI.ShowUI("bleh");
+		}
+	}
+
+
+	#endregion
+
+
 
 }

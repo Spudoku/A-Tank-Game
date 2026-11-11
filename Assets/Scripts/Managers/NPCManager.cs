@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// manager that tracks all DamageableObjects
 public class NPCManager : MonoBehaviour
 {
 	public static NPCManager Instance;
@@ -23,6 +24,7 @@ public class NPCManager : MonoBehaviour
 
 	void OnDisable()
 	{
+		// un-trach actions
 		DamageableObject.OnTrackGO -= TrackGameObject;
 		DamageableObject.OnUntrackGO -= UnTrackGameObject;
 
@@ -48,6 +50,8 @@ public class NPCManager : MonoBehaviour
 		StartCoroutine(FindAndTrackObjs());
 	}
 
+
+	// track all DamageableObjects
 	private IEnumerator FindAndTrackObjs()
 	{
 		yield return null;

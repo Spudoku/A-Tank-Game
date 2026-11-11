@@ -224,7 +224,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 6200000, guid: 9042001610c2e2a47aeb0c5e0ac8f595, type: 2}
+  m_Material: {fileID: 6200000, guid: 72d40cc4a0235a14b9cc5008abec527b, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -344,6 +344,7 @@ MonoBehaviour:
   MaxHealth: 100
   CurHealth: 0
   HPRegen: 0
+  isInvincible: 0
 --- !u!114 &-8144811931713442520
 MonoBehaviour:
   m_ObjectHideFlags: 0

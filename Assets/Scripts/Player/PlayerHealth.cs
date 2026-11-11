@@ -23,7 +23,7 @@ public class PlayerHealth : DamageableObject
 
 		// now can play death effects safely
 
-		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+		// SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 	}
 
 

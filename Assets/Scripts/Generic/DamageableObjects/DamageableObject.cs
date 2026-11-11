@@ -121,10 +121,15 @@ public class DamageableObject : MonoBehaviour
 	// no fancy effects
 	public void Despawn()
 	{
+		// this will call OnDestroy
+		Destroy(gameObject);
+	}
 
+	// just in case something else destroys this
+	void OnDestroy()
+	{
 		OnUntrackGO?.Invoke(gameObject);
 		StopAllCoroutines();
-		Destroy(gameObject);
 	}
 
 	protected IEnumerator HPRegenClock()

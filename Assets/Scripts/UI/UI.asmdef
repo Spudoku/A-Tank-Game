@@ -2,7 +2,8 @@
     "name": "UI",
     "rootNamespace": "",
     "references": [
-        "GUID:08e273f1a7b97b244bb6d18df7e6755c"
+        "GUID:08e273f1a7b97b244bb6d18df7e6755c",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
