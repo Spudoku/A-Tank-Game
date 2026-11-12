@@ -12,6 +12,8 @@ public class LevelWinUI : LevelFailUI
 	public void OnNextLevelPressed()
 	{
 		// ask CampaignManager to move to next level
+		StopAllCoroutines();
+		StartCoroutine(NextLevelAfterButtonSound());
 	}
 
 

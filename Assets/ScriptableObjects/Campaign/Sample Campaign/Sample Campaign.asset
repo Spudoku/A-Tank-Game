@@ -17,3 +17,5 @@ MonoBehaviour:
   thumbnail: {fileID: 0}
   levelSceneNames:
   - Sample 1
+  - Sample 2
+  - Sample 3

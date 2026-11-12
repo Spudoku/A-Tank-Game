@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using Codice.Client.BaseCommands;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,23 +7,27 @@ using UnityEngine.UI;
 
 public class LevelFailUI : MonoBehaviour
 {
+
 	[SerializeField] protected TMP_Text description;
-	protected const string debugDescription = "I am very sad that you failed.";
+	protected const string debugDescription = "I am very sad that you failed. PLASLEJIKHLKJSDHFLKJHASDFLKJHSF DLKJTGHSADLKJFHSLKDJHFKLJSDHFKJLSHDKFHKSJLDHFLKJSDH";
 
 	protected const float DEFAULT_WRITE_TIME = 1f;
 	protected const float TARGET_CHARACTER_RATE = 60;
 
 	[SerializeField] protected Button[] buttons;
 
-
+	public static event Action QuitToMenu;
+	public static event Action NextLevel;
+	public static event Action RestartLevel;
 
 	protected void Awake()
 	{
-		// gameObject.SetActive(false);
+
 	}
 
 	public void ShowUI(string description)
 	{
+		gameObject.SetActive(true);
 		StartCoroutine(WriteDescriptionText(debugDescription));
 
 	}
@@ -63,6 +67,7 @@ public class LevelFailUI : MonoBehaviour
 		StartCoroutine(QuitToMenuAfterButtonSound());
 	}
 
+
 	protected IEnumerator RestartAfterButtonSound()
 	{
 		// play sound
@@ -72,7 +77,7 @@ public class LevelFailUI : MonoBehaviour
 		yield return null;
 
 		// broadcast action that tells CampaignManager to trigger level restart
-
+		RestartLevel?.Invoke();
 
 	}
 
@@ -84,7 +89,19 @@ public class LevelFailUI : MonoBehaviour
 		yield return null;
 
 		// broadcast action that tells CampaignManager to go to main menu
+		QuitToMenu?.Invoke();
 
+	}
+
+	protected IEnumerator NextLevelAfterButtonSound()
+	{
+		// play sound
+
+		// wait for length of sound
+		yield return null;
+
+		// broadcast action that tells CampaignManager to go to main menu
+		NextLevel?.Invoke();
 
 	}
 
@@ -93,12 +110,17 @@ public class LevelFailUI : MonoBehaviour
 	{
 		int textLen = text.Length;
 
-		if ((float)textLen / DEFAULT_WRITE_TIME > TARGET_CHARACTER_RATE)
+		if ((float)textLen / TARGET_CHARACTER_RATE < DEFAULT_WRITE_TIME)
 		{
-			return (float)textLen / DEFAULT_WRITE_TIME;
+			Debug.Log($"[LevelFailUI.CalcCharacterInterval] returning the value {(float)textLen / DEFAULT_WRITE_TIME} using default write time");
+			return (float)DEFAULT_WRITE_TIME / textLen;
 		}
+		Debug.Log($"[LevelFailUI.CalcCharacterInterval] returning the value {(float)textLen / TARGET_CHARACTER_RATE} using target character rate");
+		// 60 / x = 1.9
 
-		return (float)textLen / TARGET_CHARACTER_RATE;
+		// 1 / (len / 60)
+		// len / 60;
+		return 1f / TARGET_CHARACTER_RATE;
 
 	}
 

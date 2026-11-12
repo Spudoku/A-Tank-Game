@@ -4,7 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class CampaignManager : MonoBehaviour
 {
+
 	public static CampaignManager Instance;
+	public string mainMenuSceneName = "";
 	[SerializeField] Campaign currentCampaign;
 	[SerializeField] int currentLevelIndex;
 
@@ -34,6 +36,23 @@ public class CampaignManager : MonoBehaviour
 		Instance = this;
 		DontDestroyOnLoad(gameObject);
 	}
+	void OnEnable()
+	{
+		LevelFailUI.QuitToMenu += BackToMainMenu;
+		LevelFailUI.NextLevel += NextLevel;
+		LevelFailUI.RestartLevel += RestartLevel;
+
+		PlayerHealth.PlayerDied += OnPlayerDeath;
+	}
+
+	void OnDisable()
+	{
+		LevelFailUI.QuitToMenu -= BackToMainMenu;
+		LevelFailUI.NextLevel -= NextLevel;
+		LevelFailUI.RestartLevel -= RestartLevel;
+		PlayerHealth.PlayerDied -= OnPlayerDeath;
+	}
+
 
 	// Update is called once per frame
 	void Update()
@@ -69,11 +88,14 @@ public class CampaignManager : MonoBehaviour
 	{
 		AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(campaign.levelSceneNames[index]);
 		// may need code to check if scene is fully loaded
+		currentCampaign = campaign;
 
+		currentLevelIndex = index;
 		while (!asyncLoad.isDone)
 		{
 			yield return null;
 		}
+		currentLevel = FindFirstObjectByType<LevelData>();
 		SetCurrentLevelData();
 	}
 
@@ -83,9 +105,10 @@ public class CampaignManager : MonoBehaviour
 
 	private void SetCurrentLevelData()
 	{
-		currentLevel = FindFirstObjectByType<LevelData>();
+
 		player = FindFirstObjectByType<PlayerController>();
 		playerHP = FindFirstObjectByType<PlayerHealth>();
+
 
 		// initialize player
 		player.SetInputEnabled(true);
@@ -130,6 +153,39 @@ public class CampaignManager : MonoBehaviour
 
 	}
 
+	public void BackToMainMenu()
+	{
+		if (Application.CanStreamedLevelBeLoaded(mainMenuSceneName))
+		{
+			SceneManager.LoadScene(mainMenuSceneName);
+			// HUDmanager.Instance.HideAllFailUI();
+			currentCampaign = null;
+			currentLevel = null;
+			currentLevelIndex = -1;
+		}
+
+	}
+
+	public void NextLevel()
+	{
+		// determine which the next level should be
+		string nextLevel = currentCampaign.levelSceneNames[currentLevelIndex + 1];
+		Debug.Log($"[CampaignManager.NextLevel] currentCampaign: {currentCampaign.CampaignName}; currentLevelIndex: {currentLevelIndex}");
+		Debug.Log($"[CampaignManager.NextLevel] trying to load level called {nextLevel}");
+
+		StartCoroutine(LoadLevel(currentCampaign, currentLevelIndex + 1));
+	}
+
+	public void RestartLevel()
+	{
+		string level = currentCampaign.levelSceneNames[currentLevelIndex];
+		if (Application.CanStreamedLevelBeLoaded(level))
+		{
+			SceneManager.LoadScene(level);
+			// HUDmanager.Instance.HideAllFailUI();
+		}
+	}
+
 	private void OnLevelEnd(bool isWin)
 	{
 		player.SetInputEnabled(false);
@@ -153,16 +209,35 @@ public class CampaignManager : MonoBehaviour
 	private void OnCurrentLevelWon()
 	{
 		// make player invincible
-		HUDmanager.Instance.FindAndExecuteFailUI();
+
+		if (IsLastInCampaign(currentLevelIndex))
+		{
+			HUDmanager.Instance.ExecuteCampaignWinUI();
+		}
+		else
+		{
+			HUDmanager.Instance.ExecuteWinUI();
+		}
+
+
+		// check if level is last in campaign
 	}
 
 	private void OnCurrentLevelFailed()
 	{
 		// make player invincible (if still alive)
+		HUDmanager.Instance.ExecuteFailUI();
 	}
 
 	private void StopGame()
 	{
 
+	}
+
+
+
+	private bool IsLastInCampaign(int index)
+	{
+		return currentLevelIndex == currentCampaign.levelSceneNames.Length - 1;
 	}
 }

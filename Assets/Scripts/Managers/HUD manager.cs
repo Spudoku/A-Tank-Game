@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
-using Codice.CM.Common;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 // this also doubles as an inventory manager
 public class HUDmanager : MonoBehaviour
@@ -39,7 +39,7 @@ public class HUDmanager : MonoBehaviour
 
 		InitInventoryHUD(targetInventory);
 
-		FindLevelUI();
+		StartCoroutine(FindLevelUI());
 	}
 
 	void OnEnable()
@@ -163,52 +163,102 @@ public class HUDmanager : MonoBehaviour
 
 	private void FindLevelUI(Scene scene, LoadSceneMode mode)
 	{
-		FindLevelUI();
+
+		StartCoroutine(FindLevelUI());
 	}
 
-	private void FindLevelUI()
+	private IEnumerator FindLevelUI()
 	{
-		levelFailUI = FindFirstObjectByType<LevelFailUI>(FindObjectsInactive.Include);
+		// wait two frames for things to finish loading
+		yield return null;
+		yield return null;
+
+		levelFailUI = null;
+		levelWinUI = null;
+		campaignEndUI = null;
+
+		LevelFailUI[] uis = FindObjectsByType<LevelFailUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+		foreach (LevelFailUI ui in uis)
+		{
+			if ((ui.GetType() == typeof(LevelFailUI)) && levelFailUI == null)
+			{
+				levelFailUI = ui;
+				levelFailUI.gameObject.SetActive(false);
+			}
+			if ((ui.GetType() == typeof(LevelWinUI)) && levelWinUI == null)
+			{
+				levelWinUI = (LevelWinUI)ui;
+				levelWinUI.gameObject.SetActive(false);
+			}
+			if ((ui.GetType() == typeof(CampaignEndUI)) && campaignEndUI == null)
+			{
+				campaignEndUI = (CampaignEndUI)ui;
+				campaignEndUI.gameObject.SetActive(false);
+			}
+		}
+
+
 		if (!levelFailUI)
 		{
 			Debug.LogWarning("[HUDManager] warning: no FailUI found!");
-			return;
+			// yield return null;
 		}
-		else
-		{
-			levelFailUI.gameObject.SetActive(false);
-		}
-
-
-		levelWinUI = FindFirstObjectByType<LevelWinUI>(FindObjectsInactive.Include);
 		if (!levelWinUI)
 		{
 			Debug.LogWarning("[HUDManager] warning: no levelWinUI found!");
-		}
-		else
-		{
-			levelWinUI.gameObject.SetActive(false);
+			// yield return null;
 		}
 
-
-		campaignEndUI = FindFirstObjectByType<CampaignEndUI>(FindObjectsInactive.Include);
+		// campaignEndUI = FindFirstObjectByType<CampaignEndUI>(FindObjectsInactive.Include);
 		if (!campaignEndUI)
 		{
 			Debug.LogWarning("[HUDManager] warning: no campaignEndUI found!");
-			return;
-		}
-		else
-		{
-			campaignEndUI.gameObject.SetActive(false);
+			// yield return null;
 		}
 
+
 	}
-	public void FindAndExecuteFailUI()
+	public void ExecuteFailUI()
 	{
 
 		if (levelFailUI)
 		{
 			levelFailUI.ShowUI("bleh");
+		}
+	}
+
+	public void ExecuteWinUI()
+	{
+
+		if (levelWinUI)
+		{
+			levelWinUI.ShowUI("bleh");
+		}
+	}
+
+	public void ExecuteCampaignWinUI()
+	{
+
+		if (campaignEndUI)
+		{
+			campaignEndUI.ShowUI("bleh");
+		}
+	}
+
+	public void HideAllFailUI()
+	{
+		if (campaignEndUI)
+		{
+			campaignEndUI.gameObject.SetActive(false);
+		}
+		if (levelWinUI)
+		{
+			levelWinUI.gameObject.SetActive(false);
+		}
+		if (levelFailUI)
+		{
+			levelFailUI.gameObject.SetActive(false);
 		}
 	}
 
