@@ -122,13 +122,21 @@ public class DamageableObject : MonoBehaviour
 	public void Despawn()
 	{
 		// this will call OnDestroy
-		Destroy(gameObject);
+		if (gameObject)
+		{
+			Destroy(gameObject);
+		}
+
 	}
 
 	// just in case something else destroys this
 	void OnDestroy()
 	{
-		OnUntrackGO?.Invoke(gameObject);
+		if (gameObject)
+		{
+			OnUntrackGO?.Invoke(gameObject);
+		}
+
 		StopAllCoroutines();
 	}
 

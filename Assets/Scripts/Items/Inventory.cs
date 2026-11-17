@@ -296,4 +296,12 @@ public class Inventory : MonoBehaviour
 
 		return power;
 	}
+
+	public void AddItems(ItemStack[] items)
+	{
+		foreach (ItemStack item in items)
+		{
+			AddItem(item);
+		}
+	}
 }

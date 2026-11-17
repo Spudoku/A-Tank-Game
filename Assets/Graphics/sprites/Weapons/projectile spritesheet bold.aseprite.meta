@@ -420,7 +420,7 @@ ScriptedImporter:
     uvTransform: {x: 0, y: 0}
   - name: projectile spritesheet bold_13
     originalName: 
-    pivot: {x: 0.5, y: 0.61452526}
+    pivot: {x: 0.5, y: 0.6253915}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -441,7 +441,7 @@ ScriptedImporter:
     uvTransform: {x: 0, y: 0}
   - name: projectile spritesheet bold_14
     originalName: 
-    pivot: {x: 0.4945464, y: 0.61997885}
+    pivot: {x: 0.50541306, y: 0.64171195}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 

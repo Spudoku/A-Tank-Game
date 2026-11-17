@@ -157,6 +157,15 @@ public class HUDmanager : MonoBehaviour
 
 	}
 
+	public void GivePlayerItems(ItemStack[] items)
+	{
+		if (targetInventory)
+		{
+			Debug.Log("Giving players items...?");
+			targetInventory.AddItems(items);
+		}
+	}
+
 	#endregion
 
 	#region Level End Event 

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9219095742049713041}
   - component: {fileID: 8725032416423741315}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Tracks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62,11 +62,11 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.08}
+  m_Offset: {x: 0, y: -0.12}
   m_Size: {x: 0.8, y: 0.2}
   m_Direction: 1
 --- !u!1 &1379069557120437734
@@ -116,7 +116,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4771220500081854622
 Transform:
   m_ObjectHideFlags: 0
@@ -167,7 +167,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.19}
-  m_Radius: 0.5
+  m_Radius: 0.38
 --- !u!1 &3538256326045091938
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,7 +184,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2667544035307038634
 Transform:
   m_ObjectHideFlags: 0
@@ -488,10 +488,16 @@ PrefabInstance:
       addedObject: {fileID: 6420113247349729744}
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: d926c46a94439314c8f4bcd8f63758d2, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 4381565367480739209}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: d926c46a94439314c8f4bcd8f63758d2, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 566109458708389610}
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: d926c46a94439314c8f4bcd8f63758d2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4381565367480739209}
+      addedObject: {fileID: 850950300029034570}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: d926c46a94439314c8f4bcd8f63758d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7428169045444325581}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: d926c46a94439314c8f4bcd8f63758d2, type: 3}
 --- !u!4 &2815467123354208921 stripped
 Transform:
@@ -607,6 +613,22 @@ MonoBehaviour:
   CurHealth: 0
   HPRegen: 0
   isInvincible: 0
+--- !u!114 &4381565367480739209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3098325777697350396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61146848239e6b140a1e2384a3facf10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pointer: {fileID: 7347637233010960085, guid: 297117c2a2132704e85b455a43bce663, type: 3}
+  steps: 20
+  interval: 0.2
+  isVisible: 0
 --- !u!58 &566109458708389610
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -637,25 +659,83 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.01
---- !u!114 &4381565367480739209
-MonoBehaviour:
+--- !u!70 &850950300029034570
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3098325777697350396}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61146848239e6b140a1e2384a3facf10, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pointer: {fileID: 7347637233010960085, guid: 297117c2a2132704e85b455a43bce663, type: 3}
-  steps: 20
-  interval: 0.2
-  isVisible: 0
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.05}
+  m_Size: {x: 0.9, y: 0.25}
+  m_Direction: 1
+--- !u!70 &7428169045444325581
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3098325777697350396}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.08}
+  m_Size: {x: 0.8, y: 0.2}
+  m_Direction: 1
