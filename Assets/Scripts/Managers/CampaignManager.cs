@@ -1,4 +1,5 @@
 using System.Collections;
+using Codice.Client.Common.GameUI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -19,6 +20,9 @@ public class CampaignManager : MonoBehaviour
 	// player related data
 	private PlayerController player;
 	private PlayerHealth playerHP;
+
+	private WaitForSeconds oneSecond = new(1f);
+	private WaitForEndOfFrame waitForEndOfFrame = new();
 
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -97,6 +101,7 @@ public class CampaignManager : MonoBehaviour
 		}
 		currentLevel = FindFirstObjectByType<LevelData>();
 		SetCurrentLevelData();
+		StartCoroutine(RunLevelTimer(currentLevel.timeLimit));
 	}
 
 
@@ -190,6 +195,7 @@ public class CampaignManager : MonoBehaviour
 
 	private void OnLevelEnd(bool isWin)
 	{
+		StopAllCoroutines();
 		player.SetInputEnabled(false);
 		playerHP.isInvincible = true;
 		if (isWin)
@@ -205,7 +211,7 @@ public class CampaignManager : MonoBehaviour
 	private void OnPlayerDeath()
 	{
 		// indicate failure of currentLevel
-		OnCurrentLevelFailed();
+		OnLevelEnd(false);
 	}
 
 	private void OnCurrentLevelWon()
@@ -227,13 +233,14 @@ public class CampaignManager : MonoBehaviour
 
 	private void OnCurrentLevelFailed()
 	{
+		StopAllCoroutines();
 		// make player invincible (if still alive)
 		HUDmanager.Instance.ExecuteFailUI();
 	}
 
 	private void StopGame()
 	{
-
+		StopAllCoroutines();
 	}
 
 
@@ -242,4 +249,35 @@ public class CampaignManager : MonoBehaviour
 	{
 		return currentLevelIndex == currentCampaign.levelSceneNames.Length - 1;
 	}
+
+	#region Timer
+	private void StartTimer()
+	{
+
+	}
+
+	private IEnumerator RunLevelTimer(float startTime)
+	{
+		float curTime = startTime;
+		HUDmanager.Instance.SetLevelTimer(curTime);
+		while (curTime > 10f)
+		{
+			HUDmanager.Instance.SetLevelTimer(curTime);
+			curTime--;
+			Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
+			yield return oneSecond;
+		}
+
+		while (curTime > 0f)
+		{
+			HUDmanager.Instance.SetLevelTimer(curTime);
+			curTime -= Time.deltaTime;
+			Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
+			yield return waitForEndOfFrame;
+		}
+
+		// if timer runs out, level ends
+		OnLevelEnd(false);
+	}
+	#endregion
 }

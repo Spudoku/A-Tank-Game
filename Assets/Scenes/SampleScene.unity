@@ -515,6 +515,9 @@ MonoBehaviour:
   selectedColor: {r: 0.2264151, g: 0.2264151, b: 0.2264151, a: 1}
   inventorySlots: []
   itemNameLabel: {fileID: 1768540872}
+  levelFailUI: {fileID: 0}
+  levelWinUI: {fileID: 0}
+  campaignEndUI: {fileID: 0}
 --- !u!1 &256687452
 GameObject:
   m_ObjectHideFlags: 0
@@ -1742,6 +1745,7 @@ MonoBehaviour:
   MaxHealth: 1
   CurHealth: 0
   HPRegen: 0
+  isInvincible: 0
 --- !u!114 &619803324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3683,6 +3687,7 @@ MonoBehaviour:
   MaxHealth: 1
   CurHealth: 0
   HPRegen: 0
+  isInvincible: 0
 --- !u!212 &1567332770
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9696,6 +9701,38 @@ PrefabInstance:
     - target: {fileID: 1254372226426147811, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
       propertyPath: m_Name
       value: MainHUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

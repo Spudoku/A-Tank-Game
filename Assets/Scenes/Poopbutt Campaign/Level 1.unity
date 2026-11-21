@@ -173,6 +173,7 @@ MonoBehaviour:
   levelFailUI: {fileID: 0}
   levelWinUI: {fileID: 0}
   campaignEndUI: {fileID: 0}
+  levelTimer: {fileID: 0}
 --- !u!1 &256687452
 GameObject:
   m_ObjectHideFlags: 0
@@ -582,6 +583,10 @@ PrefabInstance:
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: LevelName
       value: Dig Bick Gaming
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: timeLimit
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: objToDefeat
@@ -63049,6 +63054,30 @@ PrefabInstance:
     - target: {fileID: 1254372226426147811, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
       propertyPath: m_Name
       value: MainHUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011905747043099762, guid: 4d3dcffe5e0c7ea42b29be7c71f7f804, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

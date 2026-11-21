@@ -23,7 +23,11 @@ public class HUDmanager : MonoBehaviour
 
 	[SerializeField] private LevelFailUI levelFailUI;
 	[SerializeField] private LevelWinUI levelWinUI;
-	[SerializeField] private CampaignEndUI campaignEndUI;
+	[SerializeField]
+	private CampaignEndUI campaignEndUI;
+
+	[Header("Timer")]
+	[SerializeField] private LevelTimer levelTimer;
 
 	void Awake()
 	{
@@ -40,6 +44,8 @@ public class HUDmanager : MonoBehaviour
 		InitInventoryHUD(targetInventory);
 
 		StartCoroutine(FindLevelUI());
+
+		StartCoroutine(FindLevelTimer());
 	}
 
 	void OnEnable()
@@ -274,6 +280,32 @@ public class HUDmanager : MonoBehaviour
 
 	#endregion
 
+	#region Level Timer
+	private IEnumerator FindLevelTimer()
+	{
+		// wait 2 frames 
+		yield return null;
+		yield return null;
 
+		levelTimer = FindFirstObjectByType<LevelTimer>();
+
+		if (!levelTimer)
+		{
+			Debug.LogError("[HUDManager.FindLevelTimer] No level timer found!");
+		}
+	}
+
+	public void SetLevelTimer(float value)
+	{
+		if (levelTimer)
+		{
+			levelTimer.SetTime(value);
+		}
+		else
+		{
+			Debug.LogError("[HUDManager.SetLevelTimer] No level timer assigned to HUDManager!");
+		}
+	}
+	#endregion
 
 }
