@@ -86,6 +86,7 @@
   <Project Path="Unity.Behavior.Editor.csproj" />
   <Project Path="Player.csproj" />
   <Project Path="Unity.2D.Common.Runtime.csproj" />
+  <Project Path="StateMachine.csproj" />
   <Project Path="Unity.Behavior.Serialization.Editor.csproj" />
   <Project Path="Unity.2D.PixelPerfect.csproj" />
   <Project Path="Unity.Rendering.LightTransport.Editor.csproj" />
