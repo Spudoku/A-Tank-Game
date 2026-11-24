@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(DamageableObject))]
 // [RequireComponent(typeof(TargetFinder))]
 // [RequireComponent(typeof(LineOfSight))]
-public class Enemy : MonoBehaviour
+public class EnemyAI : MonoBehaviour
 {
 	[Header("Basics")]
 	[SerializeField] protected EnemyStats stats;
@@ -20,8 +20,28 @@ public class Enemy : MonoBehaviour
 	[SerializeField] protected int currentPrimaryAmmo;
 	[SerializeField] protected float primaryUseTimer;
 
+	[Header("Physics")]
+	[SerializeField] protected Collider2D footColl;     // probably can remove and only include for mobile enemies such as tanks
+	protected Rigidbody2D rb;
+	protected Vector2 moveVel;
+
+	[SerializeField] protected bool isGrounded;
+
 	[Header("Debug Tools")]
 	[SerializeField] protected TrajectoryAimer trajectoryAimer;
+	[SerializeField] protected float rectifyTimer;
+
+
+	[SerializeField] protected Vector2 velocity;
+	[SerializeField] protected float rotationVelocity;
+	[SerializeField] protected float speed;
+
+	[SerializeField] protected Vector2 targetVelocity;
+	[SerializeField] protected float targetSpeed;
+
+
+	[SerializeField] protected Vector2 forward;
+	[SerializeField] protected float forwardMag;
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	protected virtual void Awake()
@@ -42,7 +62,7 @@ public class Enemy : MonoBehaviour
 		currentPrimaryAmmo = stats.primaryAmmo;
 		if (stats.infintePrimaryAmmo)
 		{
-			currentPrimaryAmmo = 10000000;
+			currentPrimaryAmmo = 2147483646;
 		}
 
 	}
@@ -56,6 +76,7 @@ public class Enemy : MonoBehaviour
 		}
 
 		primaryUseTimer -= Time.deltaTime;
+		rectifyTimer -= Time.deltaTime;
 	}
 
 	protected virtual void FixedUpdate()
@@ -70,6 +91,14 @@ public class Enemy : MonoBehaviour
 			Vector2 dir = launchPoint.right;
 			trajectoryAimer.CalcTrajectory(launchPoint.position, mass, force, dir);
 		}
+
+		// Currently just debug info
+		velocity = rb.linearVelocity;
+		speed = velocity.magnitude;
+		forward = transform.right;
+		forwardMag = forward.magnitude;
+		rotationVelocity = rb.angularVelocity;
+		CheckIfGrounded();
 	}
 
 	protected virtual void Move()
@@ -83,16 +112,29 @@ public class Enemy : MonoBehaviour
 		{
 			if (launchPoint == null)
 			{
-				Debug.Log("[Enemy.Attack] Error: no launch point set to this enemy!");
+				Debug.LogError("[Enemy.Attack] Error: no launch point set to this enemy!");
 				return;
 			}
 			primaryUseTimer = stats.primaryWeapon.useSpeed;
-			currentPrimaryAmmo--;
+			if (!stats.infintePrimaryAmmo)
+			{
+				currentPrimaryAmmo--;
+			}
+
 
 
 			Weapon primaryWeapon = stats.primaryWeapon;
 
 			primaryWeapon.Use(gameObject, launchPoint.position, launchPoint.rotation);
 		}
+	}
+
+
+
+
+
+	protected virtual void CheckIfGrounded()
+	{
+		isGrounded = footColl.IsTouchingLayers(stats.GroundLayer);
 	}
 }

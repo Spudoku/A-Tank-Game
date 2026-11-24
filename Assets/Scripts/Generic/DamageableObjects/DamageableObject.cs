@@ -38,7 +38,7 @@ public class DamageableObject : MonoBehaviour
 		}
 		else
 		{
-			InitDefaultBaseStats();
+			// InitDefaultBaseStats();
 		}
 
 
@@ -161,6 +161,13 @@ public class DamageableObject : MonoBehaviour
 		Team = BaseStats.team;
 
 
+	}
+
+	public void InitBaseStats(BaseStats stats)
+	{
+		MaxHealth = Mathf.Max(stats.BaseHP, 1f);
+		HPRegen = Mathf.Max(stats.BaseHPRegen, 0f);
+		Team = stats.team;
 	}
 
 	protected void InitDefaultBaseStats()

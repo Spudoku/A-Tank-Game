@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Sentries are defined as stationary turrets that fire at the nearest target.
-public class Sentry : Enemy
+public class Sentry : EnemyAI
 {
 
 	[Header("Turret")]

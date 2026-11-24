@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95d9ad7d0de2b1141bc6269fd7d1c94a, type: 3}
   m_Name: PlayerStats
   m_EditorClassIdentifier: 
+  BaseHP: 500
+  BaseHPRegen: 5
+  team: 0
   gravityScale: 1
   rectifyCooldown: 1
   rectifyTime: 2
