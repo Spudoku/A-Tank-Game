@@ -27,9 +27,9 @@ public class Enemy : MonoBehaviour
 	protected virtual void Awake()
 	{
 		damageableObject = GetComponent<DamageableObject>();
-		damageableObject.MaxHealth = stats.maxHP;
-		damageableObject.CurHealth = stats.startingHP;
-		damageableObject.team = stats.team;
+		// damageableObject.MaxHealth = stats.maxHP;
+		// damageableObject.CurHealth = stats.startingHP;
+		// damageableObject.team = stats.team;
 
 		// los = GetComponent<LineOfSight>();
 		// targetFinder = GetComponent<TargetFinder>();
@@ -92,7 +92,7 @@ public class Enemy : MonoBehaviour
 
 			Weapon primaryWeapon = stats.primaryWeapon;
 
-			primaryWeapon.Use(launchPoint.position, launchPoint.rotation);
+			primaryWeapon.Use(gameObject, launchPoint.position, launchPoint.rotation);
 		}
 	}
 }

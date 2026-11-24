@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 8150029527742512748, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
+  m_Sprite: {fileID: -3238218921119895504, guid: b4490e8c8da331b4eb8a2d84a4c64c00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -104,10 +104,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 0
-  knockbackMultiplier: 5
+  knockbackMultiplier: 20
   blastRadius: 1
   heals: 0
   canDamageOwner: 0
+  selfDamageMult: 0
   explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
   explosionDamage: 0
   explosionForce: 0
@@ -178,7 +179,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.1
+  m_Radius: 0.2
 --- !u!82 &7170563487659533243
 AudioSource:
   m_ObjectHideFlags: 0

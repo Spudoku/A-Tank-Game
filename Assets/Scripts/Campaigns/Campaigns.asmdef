@@ -1,0 +1,17 @@
+{
+    "name": "Campaigns",
+    "rootNamespace": "",
+    "references": [
+        "GUID:8594bcad31fe64240a56a002d46b1b2f",
+        "GUID:08e273f1a7b97b244bb6d18df7e6755c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

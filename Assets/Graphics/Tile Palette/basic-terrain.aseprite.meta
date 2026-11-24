@@ -179,8 +179,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 36
-      y: 84
+      x: 4
+      y: 68
       width: 16
       height: 16
     spriteID: b047e2c85bcaf3140a9a3e0aabe17160
@@ -189,9 +189,8 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 8, y: -1}
-      - {x: 6, y: -2}
-      - {x: -6, y: -8}
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -206,8 +205,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 52
-      y: 84
+      x: 36
+      y: 36
       width: 16
       height: 16
     spriteID: 1babd0e228a0a1a47a6c5192495e5278
@@ -216,8 +215,7 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 8, y: 0}
-      - {x: -8, y: 0}
+      - {x: 8, y: 8}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -232,8 +230,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 68
-      y: 84
+      x: 52
+      y: 36
       width: 16
       height: 16
     spriteID: e016724c7e8d1e54f89043c1cc26a6b1
@@ -242,9 +240,8 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 6, y: -8}
-      - {x: -6, y: -2}
-      - {x: -8, y: -1}
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -259,15 +256,19 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 68
+      x: 68
+      y: 36
       width: 16
       height: 16
     spriteID: 589472c75f9c4894a8ac530d1907c322
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -280,15 +281,19 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 36
-      y: 68
+      x: 20
+      y: 20
       width: 16
       height: 16
     spriteID: a502520ffb9d4ad4f8c6e6905d802379
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -301,8 +306,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 68
-      y: 68
+      x: 36
+      y: 20
       width: 16
       height: 16
     spriteID: 4ff301a3b38bc5e4a87d00a020b044c1
@@ -322,8 +327,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 36
-      y: 36
+      x: 68
+      y: 20
       width: 16
       height: 16
     spriteID: 3a0b7a24c98d02944b5529097258f8fa
@@ -332,9 +337,8 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 8, y: 7}
-      - {x: 8, y: 7}
-      - {x: -7, y: -8}
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -349,8 +353,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 52
-      y: 36
+      x: 84
+      y: 20
       width: 16
       height: 16
     spriteID: b44dbbba8f6b99c408918b4f313a6e9a
@@ -359,10 +363,7 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 8, y: 7}
-      - {x: 7, y: 8}
-      - {x: -7, y: 8}
-      - {x: -8, y: 7}
+      - {x: -8, y: 8}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -377,8 +378,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 68
-      y: 36
+      x: 148
+      y: 20
       width: 16
       height: 16
     spriteID: 26b73928dc2ef5a4c90fbd65fe2b9bbd
@@ -387,9 +388,7 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 7, y: -8}
-      - {x: -8, y: 7}
-      - {x: -8, y: 7}
+      - {x: 8, y: 0}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -404,7 +403,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 20
+      x: 164
       y: 20
       width: 16
       height: 16
@@ -415,8 +414,7 @@ ScriptedImporter:
     spritePhysicsOutline:
     - outline:
       - {x: 8, y: 7}
-      - {x: 8, y: 7}
-      - {x: -7, y: -8}
+      - {x: -8, y: 0}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -431,7 +429,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 36
+      x: 180
       y: 20
       width: 16
       height: 16
@@ -441,9 +439,7 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 8, y: 8}
-      - {x: -7, y: 8}
-      - {x: -7, y: 8}
+      - {x: 8, y: 0}
       - {x: -8, y: 7}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
@@ -459,7 +455,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 68
+      x: 196
       y: 20
       width: 16
       height: 16
@@ -469,10 +465,8 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 8, y: 7.147003}
-      - {x: 8, y: 7}
-      - {x: 7.028, y: 8}
-      - {x: -8, y: 8}
+      - {x: 8, y: 0}
+      - {x: -8, y: 0}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -487,7 +481,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 84
+      x: 212
       y: 20
       width: 16
       height: 16
@@ -497,9 +491,7 @@ ScriptedImporter:
     vertices: []
     spritePhysicsOutline:
     - outline:
-      - {x: 7, y: -8}
-      - {x: -7, y: 6}
-      - {x: -8, y: 7}
+      - {x: -8, y: 0}
       - {x: -8, y: -8}
       - {x: 8, y: -8}
     indices: 
@@ -522,7 +514,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -543,7 +540,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -564,7 +566,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -585,7 +592,64 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: basic-terrain_18
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 148
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 00f23069f0fa3cb40b27e1fe3a2d32e1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  - name: basic-terrain_19
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 212
+      y: 4
+      width: 16
+      height: 16
+    spriteID: 2c2721930e860524f9c8fe62266b1d06
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: 8, y: 8}
+      - {x: -8, y: 8}
+      - {x: -8, y: -8}
+      - {x: 8, y: -8}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -608,8 +672,8 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 0
-        y: 32
-        width: 112
+        y: 160
+        width: 224
         height: 96
       spriteId: c7d12d7603b5f4e449f2da348aa988e7
     linkedCells: []
@@ -666,5 +730,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 192, y: 128}
-  previousTextureSize: {x: 128, y: 128}
+  canvasSize: {x: 256, y: 256}
+  previousTextureSize: {x: 256, y: 128}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32c3021580112e418a813a4e02940b7, type: 3}
+  m_Name: BossMGSentry
+  m_EditorClassIdentifier: 
+  maxHP: 800
+  startingHP: 800
+  fovCone: 90
+  sightRange: 50
+  requireLOS: 1
+  team: 1
+  primaryWeapon: {fileID: 11400000, guid: f79b7df38d311ad4f9bb46538aad3c52, type: 2}
+  primaryAmmo: 0
+  infintePrimaryAmmo: 1
+  gravityScale: 0
+  groundAcceleration: 0.1
+  groundDeceleration: 0.1
+  airAcceleration: 0.1
+  airDeceleration: 0.1
+  maxSpeed: 1
+  maxAirRotation: 0
+  airRotationAcceleration: 0
+  airRotationDamp: 0
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  GroundDetectionRayLength: 0.02
+  HeadDetectionRayLength: 0.02
+  rectifyCooldown: 1
+  rectifyTime: 2

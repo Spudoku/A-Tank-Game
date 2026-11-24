@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68dc4625890fc704198a92426fb63b33, type: 3}
+  m_Name: Big Mortar
+  m_EditorClassIdentifier: 
+  itemName: Big Mortar
+  useSpeed: 2.8
+  sprite: {fileID: -17681842491954282, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
+  isConsumable: 0
+  projectile: {fileID: 6294404277495177885, guid: 729123c0eb816464bb226aa2ff8955d9, type: 3}
+  mass: 10
+  projectileCount: 1
+  defaultForce: 150
+  angleVariance: 3
+  launchPoint: {fileID: 0}
+  owner: {fileID: 0}
+  Damage: 200
+  knockbackMultiplier: 2
+  blastRadius: 3
+  explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
+  explosionDamage: 150
+  explosionForce: 100
+  heals: 0
+  canDamageOwner: 1
+  selfDamageMult: 0.8
+  launchSFX: {fileID: 8300000, guid: 77258c8ca3fdce9478d9a8813344efbc, type: 3}
+  hitSFX: {fileID: 0}
+  explodeSFX: {fileID: 8300000, guid: e529efb094f4c274783dfc78dc64e8d4, type: 3}

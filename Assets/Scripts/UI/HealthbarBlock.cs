@@ -45,7 +45,7 @@ public class HealthbarBlock : MonoBehaviour
 
 		hpAmount = amount;
 
-		Debug.Log($"[HealthbarBlock.SetSprite] sprite index: {newSprite}");
+		// Debug.Log($"[HealthbarBlock.SetSprite] sprite index: {newSprite}");
 
 		spriteRenderer.sprite = barFrames.sprites[newSprite];
 	}

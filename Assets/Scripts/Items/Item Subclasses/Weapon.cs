@@ -8,35 +8,46 @@ public class Weapon : Item
 	public GameObject projectile;
 	public float mass = 1f;
 	public int projectileCount = 1;
-
+	[Tooltip("Velocity of launched projectile = defaultForce / mass")]
 	public float defaultForce;
 	public float angleVariance;
+
+
 	public Transform launchPoint;
 	public GameObject owner;
 
 	[Header("Weapon Statistics")]
+	[Tooltip("Damage dealt on direct hits")]
 	public float Damage;
+	[Tooltip("Force applied to hit objects is: mass of projectile * knockbackMultiplier * linearVelocity")]
 	public float knockbackMultiplier = 1f;
+	[Tooltip("Size of explosion in units")]
 	public float blastRadius;
+
+	public GameObject explosionPrefab;
+	[Tooltip("")]
+	public float explosionDamage = 0;
+	[Tooltip("")]
+	public float explosionForce = 0;
+	[Tooltip("")]
+
 	public bool heals = false;
 
 	public bool canDamageOwner = false;
-	public GameObject explosionPrefab;
-	public float explosionDamage = 0;
-	public float explosionForce = 0;
+	public float selfDamageMult = 0.8f;     // how much of the damage to self can be
 
 	[Header("Sounds")]
 	public AudioClip launchSFX;
 	public AudioClip hitSFX;
 	public AudioClip explodeSFX;
 
-	public override void Use()
+	public override void Use(GameObject user)
 	{
-		Use(1.0f);
+		Use(user, 1.0f);
 
 	}
 
-	public void Use(float forceMult)
+	public void Use(GameObject user, float forceMult)
 	{
 		if (projectile.TryGetComponent<Projectile>(out var proj))
 		{
@@ -44,16 +55,16 @@ public class Weapon : Item
 		}
 		if (launchPoint != null)
 		{
-			Launch(launchPoint.position, launchPoint.rotation, forceMult);
+			Launch(user, launchPoint.position, launchPoint.rotation, forceMult);
 		}
 		else
 		{
 			Debug.Log($"[Weapon.Use] no launchPoint found.");
-			Launch(new(), Quaternion.identity, forceMult);
+			Launch(user, new(), Quaternion.identity, forceMult);
 		}
 	}
 
-	public override void Use(Vector2 location, Quaternion rotation)
+	public override void Use(GameObject user, Vector2 location, Quaternion rotation)
 	{
 		if (projectile.TryGetComponent<Projectile>(out var proj))
 		{
@@ -61,12 +72,12 @@ public class Weapon : Item
 		}
 
 
-		Launch(location, rotation, 1.0f);
+		Launch(user, location, rotation, 1.0f);
 		// Debug.Log($"[{itemName}] performed the action!");
 	}
 
 
-	protected virtual void Launch(Vector2 location, Quaternion rotation, float forceMult)
+	protected virtual void Launch(GameObject owner, Vector2 location, Quaternion rotation, float forceMult)
 	{
 
 
@@ -88,7 +99,7 @@ public class Weapon : Item
 			if (proj.TryGetComponent<Projectile>(out var newProjComponent))
 			{
 				// newProjComponent.InitalizeSounds(explodeSFX, hitSFX);
-				newProjComponent.InitializeFromWeapon(this);
+				newProjComponent.InitializeFromWeapon(this, owner);
 			}
 
 

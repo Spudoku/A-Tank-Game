@@ -12,7 +12,7 @@ public class Cluster : Weapon
 		base.Use();
 
 	}
-	protected override void Launch(Vector2 location, Quaternion rotation, float forceMult)
+	protected override void Launch(GameObject user, Vector2 location, Quaternion rotation, float forceMult)
 	{
 		if (projCount < 1)
 		{
@@ -24,6 +24,11 @@ public class Cluster : Weapon
 			GameObject proj = Instantiate(projectile, location, variedRotation);
 			Rigidbody2D projRB = proj.GetComponent<Rigidbody2D>();
 			projRB.linearVelocity = (proj.transform.right.normalized * defaultForce * forceMult) / projRB.mass;
+			if (proj.TryGetComponent<Projectile>(out var newProjComponent))
+			{
+				// newProjComponent.InitalizeSounds(explodeSFX, hitSFX);
+				newProjComponent.InitializeFromWeapon(this, user);
+			}
 		}
 
 		// projRB.AddForce(launchPoint.transform.right.normalized * defaultForce, ForceMode2D.Impulse);

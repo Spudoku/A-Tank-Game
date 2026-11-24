@@ -12,6 +12,11 @@ public class LineOfSight : MonoBehaviour
 	public bool enableLaser = true;
 
 	private LineRenderer lineRenderer;
+
+	// pre-allocating raycast hits
+
+
+
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
@@ -46,14 +51,41 @@ public class LineOfSight : MonoBehaviour
 
 	public bool CanSeeGO(GameObject go, float range)
 	{
-		RaycastHit2D hit = Physics2D.Raycast(transform.position, go.transform.position - transform.position, range, layerMask);
+		// RaycastHit2D hit = Physics2D.Raycast(transform.position, go.transform.position - transform.position, range, layerMask);
 		// Debug.DrawLine(transform.position, hit.point, Color.red, 5f);
-		// Debug.Log($"[LineOfSight.CanSeeGO] trying to look at {go} at range {range}; hit.position is {hit.point}");
-		if (hit.collider != null && (hit.collider.gameObject.Equals(go) || hit.collider.gameObject.GetComponentInParent<DamageableObject>()))
+		Debug.Log($"[LineOfSight.CanSeeGO] trying to look at {go.name} at range {range}; hit.position is ");
+		// // (hit.collider != null && (hit.collider.transform.parent.gameObject.Equals(go) || hit.collider.gameObject.GetComponentInParent<DamageableObject>()))
+		// if (hit.collider != null && hit.collider.transform.parent.gameObject.Equals(go))
+		// {
+		// 	Debug.Log("[LineOfSight.CanSeeGO] found an object!");
+		// 	return true;
+		// }
+		Vector2 dir = go.transform.position - transform.position;
+		RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, dir.normalized, range, layerMask);
+		Debug.DrawLine(transform.position, go.transform.position, Color.red, 5f);
+
+		foreach (RaycastHit2D hit in hits)
 		{
-			// Debug.Log("[LineOfSight.CanSeeGO] found an object!");
-			return true;
+			Debug.DrawLine(transform.position, go.transform.position, Color.green, 5f);
+			// "Ignore" cases
+			if (hit.collider == null || hit.collider.gameObject == gameObject || hit.collider == gameObject.transform.parent.gameObject)
+			{
+				Debug.Log($"[LineOfSight.CanSeeGO] ignoring gameobject {hit.collider.gameObject.name}; either null or belongs to caster");
+				continue;
+			}
+			else if (hit.collider.gameObject != go)
+			{
+				Debug.Log($"[LineOfSight.CanSeeGO] rejecting LOS check; gameobject {hit.collider.gameObject.name} is not the target");
+				return false;
+			}
+			else
+			{
+				Debug.Log($"[LineOfSight.CanSeeGO] accepting LOS check; gameobject {hit.collider.gameObject.name} is the target");
+				return true;
+			}
 		}
+
+
 		return false;
 	}
 

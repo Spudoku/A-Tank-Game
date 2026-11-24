@@ -66,7 +66,7 @@ public class Sentry : Enemy
 
 				if (primaryUseTimer < 0)
 				{
-					Debug.Log($"[Sentry.ControlTurret] attacking target at location {target.transform.position}; target name: {target.gameObject.name}");
+					// Debug.Log($"[Sentry.ControlTurret] attacking target at location {target.transform.position}; target name: {target.gameObject.name}");
 					Attack();
 				}
 
