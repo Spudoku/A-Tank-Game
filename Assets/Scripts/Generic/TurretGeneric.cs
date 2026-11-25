@@ -11,7 +11,7 @@ public class TurretGeneric : MonoBehaviour
 {
 	// [SerializeField] Transform parent;
 
-	private enum RelativeTo
+	public enum RelativeTo
 	{
 		parentTransformUP,
 		parentTransformRight,
@@ -26,6 +26,7 @@ public class TurretGeneric : MonoBehaviour
 
 
 	[SerializeField] float maxRelativeRotation = 90f;
+	float rotationSpeed;
 
 
 	[SerializeField] float targetAngle;
@@ -64,9 +65,30 @@ public class TurretGeneric : MonoBehaviour
 
 	}
 
+	public void RotateTowardsDir(Vector2 dir)
+	{
+		// get current angle of turret
+		Vector2 currentDir = transform.right;
 
 
+		float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
+		float delta = Vector2.SignedAngle(relative, Vector2.right);
+		Debug.Log($"[TurretGeneric.RotateTowardsDir] currentDir: {currentDir}; target dir: {dir}; angle: {angle}; delta: {delta}");
+		float clampedAngle = Mathf.Clamp(angle + delta, -maxRelativeRotation, maxRelativeRotation);
+		Quaternion targetRotation = Quaternion.Euler(new Vector3(0, 0, clampedAngle));
+
+		transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Mathf.Deg2Rad * rotationSpeed * Time.deltaTime);
+
+	}
+
+
+	public void InitializeStats(float maxRelativeRotation, float rotationSpeed, RelativeTo rotateRelative)
+	{
+		this.maxRelativeRotation = maxRelativeRotation;
+		this.rotateRelative = rotateRelative;
+		this.rotationSpeed = rotationSpeed;
+	}
 
 
 

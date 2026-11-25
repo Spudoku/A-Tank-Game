@@ -27,9 +27,13 @@ public class SentryAttackState : IState
 	public void Update()
 	{
 		// rotate between bounds
-		if (sentryAI.HasTarget())
+		if (!sentryAI.HasTarget())
 		{
-			sentryAI.stateMachine.ChangeState(sentryAI.attackState);
+			sentryAI.stateMachine.ChangeState(sentryAI.patrolState);
+		}
+		else
+		{
+			sentryAI.EngageCurrentTarget();
 		}
 	}
 }

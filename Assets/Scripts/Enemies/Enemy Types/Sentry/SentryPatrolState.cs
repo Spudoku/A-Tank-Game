@@ -32,6 +32,10 @@ public class SentryPatrolState : IState
 		{
 			sentryAI.stateMachine.ChangeState(sentryAI.attackState);
 		}
+		else
+		{
+			sentryAI.IdleRotation();
+		}
 
 	}
 }

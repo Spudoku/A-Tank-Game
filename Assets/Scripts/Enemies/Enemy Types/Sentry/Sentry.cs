@@ -1,4 +1,5 @@
 using NUnit.Framework.Constraints;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.Animations;
 
@@ -8,7 +9,7 @@ public class Sentry : EnemyAI
 
 	[Header("Turret")]
 	[SerializeField] private TurretGeneric turret;
-	[SerializeField] RelativeTo rotateRelative;
+
 
 	[Header("States")]
 	[SerializeField] public SentryPatrolState patrolState;
@@ -45,7 +46,21 @@ public class Sentry : EnemyAI
 		stateMachine = new();
 
 		patrolState = new(this);
+		attackState = new(this);
 
+		// default starting state
+		stateMachine.Initialize(patrolState);
+
+		if (stats is SentryStats sentryStats)
+		{
+
+			turret.InitializeStats(sentryStats.maxRelativeRotation, sentryStats.rotationSpeed, sentryStats.rotateRelative);
+		}
+		else
+		{
+			turret.InitializeStats(SentryStats.DEFAULT_MAX_RELATIVE_ROTATION, SentryStats.DEFAULT_ROTATION_SPEED, SentryStats.DEFAULT_ROTATION_STYLE);
+
+		}
 	}
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,7 +73,7 @@ public class Sentry : EnemyAI
 
 		if (target != null)
 		{
-			ControlTurret();
+			// ControlTurret();
 		}
 
 
@@ -72,7 +87,7 @@ public class Sentry : EnemyAI
 	#region state methods 
 	public bool HasTarget()
 	{
-		return false;
+		return target != null;
 	}
 
 	public void TryToAttackTarget()
@@ -84,7 +99,22 @@ public class Sentry : EnemyAI
 	#endregion
 
 	#region Turret
+	public void EngageCurrentTarget()
+	{
+		// rotate turret so that it can attack
+		if (turret)
+		{
+			Vector2? targetVector = WeaponAimer.GetTrajectory(launchPoint.position, target.transform.position, stats.primaryWeapon, aimHigh);
+			if (targetVector.HasValue)
+			{
+				trajectory = targetVector.Value;
+				turret.RotateTowardsDir(trajectory);
+			}
 
+		}
+
+
+	}
 
 
 	private void ControlTurret()
@@ -132,6 +162,12 @@ public class Sentry : EnemyAI
 		transform.right = rotation * relative;
 
 
+
+	}
+
+
+	public void IdleRotation()
+	{
 
 	}
 	#endregion

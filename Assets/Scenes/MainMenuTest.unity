@@ -173,6 +173,7 @@ MonoBehaviour:
   levelFailUI: {fileID: 0}
   levelWinUI: {fileID: 0}
   campaignEndUI: {fileID: 0}
+  levelTimer: {fileID: 0}
 --- !u!1 &256687452
 GameObject:
   m_ObjectHideFlags: 0
