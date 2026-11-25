@@ -120,7 +120,7 @@ public class CampaignManager : MonoBehaviour
 
 		// initialize level
 		currentLevel.InitLevelData(); // just in case
-
+		Debug.Log("[CampaignManager.SetCurrentLevelData] trying to give player items from level data!");
 		HUDmanager.Instance.GivePlayerItems(currentLevel.startingItems);
 	}
 

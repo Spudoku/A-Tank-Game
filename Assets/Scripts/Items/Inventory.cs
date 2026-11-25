@@ -155,7 +155,7 @@ public class Inventory : MonoBehaviour
 	private void AddItem(Item item, int count)
 	{
 		int index = IndexOf(item);
-		// Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
+		Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
 		// inventory currently does not contain item
 		if (index < 0)
 		{
@@ -301,6 +301,7 @@ public class Inventory : MonoBehaviour
 	{
 		foreach (ItemStack item in items)
 		{
+			Debug.Log($"[Inventory.AddItems] attempting to add item {item.Item.itemName}");
 			AddItem(item);
 		}
 	}
