@@ -20,14 +20,17 @@ public class EnemyAI : MonoBehaviour
 	[SerializeField] protected int currentPrimaryAmmo;
 	[SerializeField] protected float primaryUseTimer;
 
+	public StateMachine stateMachine;
+
 	[Header("Physics")]
-	[SerializeField] protected Collider2D footColl;     // probably can remove and only include for mobile enemies such as tanks
+	// [SerializeField] protected Collider2D footColl;     // probably can remove and only include for mobile enemies such as tanks
 	protected Rigidbody2D rb;
 	protected Vector2 moveVel;
 
 	[SerializeField] protected bool isGrounded;
 
 	[Header("Debug Tools")]
+	public string currentState;
 	[SerializeField] protected TrajectoryAimer trajectoryAimer;
 	[SerializeField] protected float rectifyTimer;
 
@@ -43,10 +46,14 @@ public class EnemyAI : MonoBehaviour
 	[SerializeField] protected Vector2 forward;
 	[SerializeField] protected float forwardMag;
 
+
+
+
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	protected virtual void Awake()
 	{
 		damageableObject = GetComponent<DamageableObject>();
+		rb = GetComponent<Rigidbody2D>();
 		// damageableObject.MaxHealth = stats.maxHP;
 		// damageableObject.CurHealth = stats.startingHP;
 		// damageableObject.team = stats.team;
@@ -77,6 +84,10 @@ public class EnemyAI : MonoBehaviour
 
 		primaryUseTimer -= Time.deltaTime;
 		rectifyTimer -= Time.deltaTime;
+
+		stateMachine.Update();
+
+		currentState = stateMachine.CurrentState?.GetType().Name;
 	}
 
 	protected virtual void FixedUpdate()
@@ -98,7 +109,9 @@ public class EnemyAI : MonoBehaviour
 		forward = transform.right;
 		forwardMag = forward.magnitude;
 		rotationVelocity = rb.angularVelocity;
-		CheckIfGrounded();
+
+
+		stateMachine.FixedUpdate();
 	}
 
 	protected virtual void Move()
@@ -133,8 +146,8 @@ public class EnemyAI : MonoBehaviour
 
 
 
-	protected virtual void CheckIfGrounded()
-	{
-		isGrounded = footColl.IsTouchingLayers(stats.GroundLayer);
-	}
+	// protected virtual void CheckIfGrounded()
+	// {
+	// 	isGrounded = footColl.IsTouchingLayers(stats.GroundLayer);
+	// }
 }

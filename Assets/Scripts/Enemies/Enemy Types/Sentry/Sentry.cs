@@ -1,4 +1,6 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
+using UnityEngine.Animations;
 
 // Sentries are defined as stationary turrets that fire at the nearest target.
 public class Sentry : EnemyAI
@@ -8,9 +10,14 @@ public class Sentry : EnemyAI
 	[SerializeField] private TurretGeneric turret;
 	[SerializeField] RelativeTo rotateRelative;
 
+	[Header("States")]
+	[SerializeField] public SentryPatrolState patrolState;
+	[SerializeField] public SentryAttackState attackState;
+
 	[Header("Debug")]
 
 	[SerializeField] Vector3 relative;
+
 
 
 	[SerializeField] float maxRelativeRotation = 90f;
@@ -31,11 +38,18 @@ public class Sentry : EnemyAI
 
 	Vector2 trajectory;
 
-	// Start is called once before the first execution of Update after the MonoBehaviour is created
-	void Start()
+	protected override void Awake()
 	{
+		base.Awake();
+
+		stateMachine = new();
+
+		patrolState = new(this);
 
 	}
+
+	// Start is called once before the first execution of Update after the MonoBehaviour is created
+
 
 	// Update is called once per frame
 	protected override void Update()
@@ -46,9 +60,33 @@ public class Sentry : EnemyAI
 		{
 			ControlTurret();
 		}
+
+
 	}
 
+	protected override void FixedUpdate()
+	{
+		base.FixedUpdate();
+	}
+
+	#region state methods 
+	public bool HasTarget()
+	{
+		return false;
+	}
+
+	public void TryToAttackTarget()
+	{
+		// rotate towards target
+
+		// fire weapon
+	}
+	#endregion
+
 	#region Turret
+
+
+
 	private void ControlTurret()
 	{
 		// Control Turret

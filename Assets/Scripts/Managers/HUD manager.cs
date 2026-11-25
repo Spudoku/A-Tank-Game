@@ -116,7 +116,7 @@ public class HUDmanager : MonoBehaviour
 	{
 		// Debug.Log($"[UpdateInventoryHUDAtIndex] targetInventoryExists? {targetInventory != null}");
 		// Debug.Log($"[UpdateInventoryHUDAtIndex] stack is supposed to be {targetInventory.ItemAtIndex(index).Item.itemName}");
-		Debug.Log($"[HudManager.UpdateInventoryHUDAtIndex] index: {index}");
+		// Debug.Log($"[HudManager.UpdateInventoryHUDAtIndex] index: {index}");
 		ItemStack stack = targetInventory.ItemAtIndex(index);
 		InventorySlot slot = inventorySlots[index].GetComponent<InventorySlot>();
 		if (stack == null)
@@ -291,7 +291,7 @@ public class HUDmanager : MonoBehaviour
 
 		if (!levelTimer)
 		{
-			Debug.LogError("[HUDManager.FindLevelTimer] No level timer found!");
+			Debug.LogWarning("[HUDManager.FindLevelTimer] No level timer found!");
 		}
 	}
 
@@ -303,7 +303,7 @@ public class HUDmanager : MonoBehaviour
 		}
 		else
 		{
-			Debug.LogError("[HUDManager.SetLevelTimer] No level timer assigned to HUDManager!");
+			Debug.LogWarning("[HUDManager.SetLevelTimer] No level timer assigned to HUDManager!");
 		}
 	}
 	#endregion

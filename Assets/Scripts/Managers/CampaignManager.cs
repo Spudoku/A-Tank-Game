@@ -264,7 +264,7 @@ public class CampaignManager : MonoBehaviour
 		{
 			HUDmanager.Instance.SetLevelTimer(curTime);
 			curTime--;
-			Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
+			// Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
 			yield return oneSecond;
 		}
 
@@ -272,7 +272,7 @@ public class CampaignManager : MonoBehaviour
 		{
 			HUDmanager.Instance.SetLevelTimer(curTime);
 			curTime -= Time.deltaTime;
-			Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
+			// Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
 			yield return waitForEndOfFrame;
 		}
 

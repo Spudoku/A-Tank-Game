@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class HealthBarManager : MonoBehaviour
 {
@@ -12,6 +13,16 @@ public class HealthBarManager : MonoBehaviour
 
 	public bool isReady = false;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
+	void OnEnable()
+	{
+		DamageableObject.OnStatsChanged += UpdateHealthBar;
+	}
+	void OnDisable()
+	{
+		DamageableObject.OnStatsChanged -= UpdateHealthBar;
+
+	}
+
 	void Awake()
 	{
 		// 1. Check if an instance already exists
@@ -37,6 +48,13 @@ public class HealthBarManager : MonoBehaviour
 	public void AddNewHealthBar(DamageableObject target)
 	{
 		// instantiate new prefab instance
+		if (healthBars.ContainsKey(target))
+		{
+			Debug.Log($"[HealthbarManager.AddNewHealthBar] target {target.gameObject.name} already has a healthbar!");
+			return;
+		}
+
+		Debug.Log($"[HealthbarManager.AddNewHealthBar] adding a healthbar for target {target.gameObject.name}");
 		GameObject newHealthbar = Instantiate(HealthbarPrefab, UIParent);
 		if (newHealthbar.TryGetComponent<HealthBar>(out var healthBar))
 		{
@@ -62,5 +80,24 @@ public class HealthBarManager : MonoBehaviour
 			healthBars[target].SetActive(true);
 		}
 
+	}
+
+	private void UpdateHealthBar(DamageableObject target)
+	{
+
+		if (healthBars.ContainsKey(target))
+		{
+			Debug.Log($"[HealthbarManager.UpdateHealthBar] Updating health bar of target {target.gameObject.name}");
+			if (healthBars[target].TryGetComponent<HealthBar>(out var healthBar))
+			{
+				healthBar.UpdateMaxHP(target.BaseStats.BaseHP);
+			}
+
+		}
+		else
+		{
+			Debug.Log($"[HealthbarManager.UpdateHealthBar] creating new health bar for target {target.gameObject.name}");
+			AddNewHealthBar(target);
+		}
 	}
 }
