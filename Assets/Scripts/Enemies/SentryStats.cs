@@ -8,6 +8,8 @@ public class SentryStats : EnemyStats
 
 	public static TurretGeneric.RelativeTo DEFAULT_ROTATION_STYLE = TurretGeneric.RelativeTo.parentTransformUP;
 
+	public static float DEFAULT_AIM_TOLERANCE = 5f;
+
 
 	[Header("Sentry-specific stats")]
 	public float rotationSpeed = DEFAULT_ROTATION_SPEED;   // in degrees/second
@@ -15,5 +17,7 @@ public class SentryStats : EnemyStats
 
 	public TurretGeneric.RelativeTo rotateRelative = DEFAULT_ROTATION_STYLE;
 
+	public float aimTolerance = DEFAULT_AIM_TOLERANCE;     // how close the rotation of the turret needs to be to the "optimal" rotation
+														   // in order to begin firing
 
 }

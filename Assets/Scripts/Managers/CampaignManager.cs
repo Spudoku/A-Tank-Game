@@ -24,6 +24,8 @@ public class CampaignManager : MonoBehaviour
 	private WaitForSeconds oneSecond = new(1f);
 	private WaitForEndOfFrame waitForEndOfFrame = new();
 
+	private IEnumerator levelTimerCoroutine;
+
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Awake()
@@ -90,6 +92,11 @@ public class CampaignManager : MonoBehaviour
 
 	public IEnumerator LoadLevel(Campaign campaign, int index)
 	{
+		if (levelTimerCoroutine != null)
+		{
+			StopCoroutine(levelTimerCoroutine);
+		}
+
 		AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(campaign.levelSceneNames[index]);
 		// may need code to check if scene is fully loaded
 		currentCampaign = campaign;
@@ -101,7 +108,8 @@ public class CampaignManager : MonoBehaviour
 		}
 		currentLevel = FindFirstObjectByType<LevelData>();
 		SetCurrentLevelData();
-		StartCoroutine(RunLevelTimer(currentLevel.timeLimit));
+		levelTimerCoroutine = RunLevelTimer(currentLevel.timeLimit);
+		StartCoroutine(levelTimerCoroutine);
 	}
 
 
@@ -185,12 +193,7 @@ public class CampaignManager : MonoBehaviour
 
 	public void RestartLevel()
 	{
-		string level = currentCampaign.levelSceneNames[currentLevelIndex];
-		if (Application.CanStreamedLevelBeLoaded(level))
-		{
-			SceneManager.LoadScene(level);
-			// HUDmanager.Instance.HideAllFailUI();
-		}
+		StartCoroutine(LoadLevel(currentCampaign, currentLevelIndex));
 	}
 
 	private void OnLevelEnd(bool isWin)

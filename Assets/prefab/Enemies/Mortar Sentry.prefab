@@ -226,7 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c169113c1a17cf341bc232c0c69a938f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stats: {fileID: 11400000, guid: e4d5a01558cf346409faab0d0adeba68, type: 2}
+  stats: {fileID: 11400000, guid: 2403d11320338e8429d8c3eae778ffed, type: 2}
   los: {fileID: 7004317251366367183}
   targetFinder: {fileID: 7692481859692715794}
   damageableObject: {fileID: 6366657575281122086}
@@ -251,6 +251,7 @@ MonoBehaviour:
   targetAngle: 0
   actualAngle: 0
   aimHigh: 1
+  aimTolerance: 5
 --- !u!1 &1754254937714377428
 GameObject:
   m_ObjectHideFlags: 0

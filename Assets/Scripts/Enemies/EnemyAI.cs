@@ -72,6 +72,8 @@ public class EnemyAI : MonoBehaviour
 			currentPrimaryAmmo = 2147483646;
 		}
 
+		damageableObject.InitBaseStats(stats);
+
 	}
 
 	// Update is called once per frame

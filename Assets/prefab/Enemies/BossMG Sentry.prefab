@@ -321,7 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BaseStats: {fileID: 11400000, guid: 6624d8f28330ab64ea0098edafcac849, type: 2}
+  BaseStats: {fileID: 0}
   Team: 1
   MaxHealth: 1
   CurHealth: 0
@@ -339,7 +339,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c169113c1a17cf341bc232c0c69a938f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stats: {fileID: 11400000, guid: 5a6eaed13d804a240968007ea224bc34, type: 2}
+  stats: {fileID: 11400000, guid: 65cd82965afd5b4498205143fdc79a1d, type: 2}
   los: {fileID: 3804525214277550289}
   targetFinder: {fileID: 1631509162818582406}
   damageableObject: {fileID: 8706499466349905345}
@@ -347,14 +347,24 @@ MonoBehaviour:
   target: {fileID: 0}
   currentPrimaryAmmo: 0
   primaryUseTimer: 0
+  isGrounded: 0
+  currentState: 
   trajectoryAimer: {fileID: 6205718808830703418}
+  rectifyTimer: 0
+  velocity: {x: 0, y: 0}
+  rotationVelocity: 0
+  speed: 0
+  targetVelocity: {x: 0, y: 0}
+  targetSpeed: 0
+  forward: {x: 0, y: 0}
+  forwardMag: 0
   turret: {fileID: 9089987084531761060}
-  rotateRelative: 0
   relative: {x: 0, y: 0, z: 0}
   maxRelativeRotation: 90
   targetAngle: 0
   actualAngle: 0
   aimHigh: 0
+  aimTolerance: 5
 --- !u!1 &8348271529345147549
 GameObject:
   m_ObjectHideFlags: 0

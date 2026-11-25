@@ -1,6 +1,6 @@
 
 using System;
-
+using System.Diagnostics.CodeAnalysis;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -65,21 +65,29 @@ public class TurretGeneric : MonoBehaviour
 
 	}
 
-	public void RotateTowardsDir(Vector2 dir)
+	public float RotateTowardsDir(Vector2 dir)
 	{
 		// get current angle of turret
 		Vector2 currentDir = transform.right;
 
-
+		// get angle of dir vector
 		float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
+		// compare "relative" vector (usually transform.parent.up)
 		float delta = Vector2.SignedAngle(relative, Vector2.right);
-		Debug.Log($"[TurretGeneric.RotateTowardsDir] currentDir: {currentDir}; target dir: {dir}; angle: {angle}; delta: {delta}");
-		float clampedAngle = Mathf.Clamp(angle + delta, -maxRelativeRotation, maxRelativeRotation);
+
+
+		// Debug.Log($"[TurretGeneric.RotateTowardsDir] currentDir: {currentDir}; target dir: {dir}; angle: {angle}; delta: {delta}");
+		// clamp
+		float clampedAngle = Mathf.Clamp(angle, -maxRelativeRotation - delta, maxRelativeRotation - delta);
+
 		Quaternion targetRotation = Quaternion.Euler(new Vector3(0, 0, clampedAngle));
 
 		transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Mathf.Deg2Rad * rotationSpeed * Time.deltaTime);
 
+		float curAngle = Mathf.Atan2(transform.right.y, transform.right.x) * Mathf.Rad2Deg;
+		// Debug.Log($"[TurretGeneric.RotateTowardsDir] new angle: {curAngle}; relative to relativeRotation: {curAngle + delta}; angle was {angle}");
+		return Mathf.Abs(curAngle - angle);
 	}
 
 
