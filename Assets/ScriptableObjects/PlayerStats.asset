@@ -18,16 +18,16 @@ MonoBehaviour:
   gravityScale: 1
   rectifyCooldown: 1
   rectifyTime: 2
-  groundAcceleration: 1
-  groundDeceleration: 10
-  airAcceleration: 0.1
-  airDeceleration: 6
+  groundAcceleration: 1.5
+  groundDeceleration: 20
+  airAcceleration: 0.5
+  airDeceleration: 30
   maxSpeed: 3
-  maxAirRotation: 360
-  airRotationAcceleration: 60
-  airRotationDamp: 180
+  maxAirRotation: 5
+  airRotationAcceleration: 1
+  airRotationDamp: 0
   GroundLayer:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 8
   GroundDetectionRayLength: 0.02
   HeadDetectionRayLength: 0.02

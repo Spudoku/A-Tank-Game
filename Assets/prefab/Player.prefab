@@ -548,9 +548,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 866eee64b19f994489743cc31ed8b20d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stats: {fileID: 11400000, guid: e3758ade27439ea40bad5635d2003558, type: 2}
+  stats: {fileID: 11400000, guid: 7b65357c0256af24f95ab6fe4894a44b, type: 2}
   tracksColl: {fileID: 8725032416423741315}
   damageableObject: {fileID: 0}
+  rb: {fileID: 0}
   isGrounded: 0
   inventory: {fileID: 8626886700296122572}
   turret: {fileID: 3581187937531070176}

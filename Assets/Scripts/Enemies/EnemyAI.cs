@@ -87,9 +87,9 @@ public class EnemyAI : MonoBehaviour
 		primaryUseTimer -= Time.deltaTime;
 		rectifyTimer -= Time.deltaTime;
 
-		stateMachine.Update();
+		stateMachine?.Update();
 
-		currentState = stateMachine.CurrentState?.GetType().Name;
+		currentState = stateMachine?.CurrentState?.GetType().Name;
 	}
 
 	protected virtual void FixedUpdate()
@@ -113,7 +113,7 @@ public class EnemyAI : MonoBehaviour
 		rotationVelocity = rb.angularVelocity;
 
 
-		stateMachine.FixedUpdate();
+		stateMachine?.FixedUpdate();
 	}
 
 	protected virtual void Move()

@@ -9,7 +9,7 @@ public class LevelFailUI : MonoBehaviour
 {
 
 	[SerializeField] protected TMP_Text description;
-	protected const string debugDescription = "I am very sad that you failed. PLASLEJIKHLKJSDHFLKJHASDFLKJHSF DLKJTGHSADLKJFHSLKDJHFKLJSDHFKJLSHDKFHKSJLDHFLKJSDH";
+	protected const string debugDescription = "Level Failed";
 
 	protected const float DEFAULT_WRITE_TIME = 1f;
 	protected const float TARGET_CHARACTER_RATE = 60;

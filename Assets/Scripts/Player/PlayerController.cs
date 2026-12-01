@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
 
 	[SerializeField] private DamageableObject damageableObject;
 
-	private Rigidbody2D rb;
+	[SerializeField] private Rigidbody2D rb;
 	private Vector2 moveVel;
 
 	[SerializeField] private bool isGrounded;
