@@ -37,4 +37,7 @@ MonoBehaviour:
   HeadDetectionRayLength: 0.02
   rectifyCooldown: 1
   rectifyTime: 2
-  targetFloatHeight: 3.5
+  targetFloatHeight: 4
+  airborneDetectionLayers:
+    serializedVersion: 2
+    m_Bits: 73

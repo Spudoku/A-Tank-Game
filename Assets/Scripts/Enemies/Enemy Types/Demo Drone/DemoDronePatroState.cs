@@ -13,11 +13,13 @@ public class DemoDronePatrolState : IState
 	public void Enter()
 	{
 		// 
+		Debug.Log("[DemoDronePatrolState] entering Patrol State");
 	}
 
 	public void Exit()
 	{
 		// 
+		Debug.Log("[DemoDronePatrolState] leaving Patrol State");
 	}
 
 	public void FixedUpdate()
@@ -36,5 +38,6 @@ public class DemoDronePatrolState : IState
 
 		}
 
+		droneAI.MaintainHeight();
 	}
 }

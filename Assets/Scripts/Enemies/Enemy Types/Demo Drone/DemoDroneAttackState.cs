@@ -11,12 +11,12 @@ public class DemoDroneAttackState : IState
 	}
 	public void Enter()
 	{
-
+		Debug.Log("[DemoDroneAttackState] entering Attack State");
 	}
 
 	public void Exit()
 	{
-
+		Debug.Log("[DemoDroneAttackState] leaving Attack State");
 	}
 
 	public void FixedUpdate()
@@ -28,11 +28,14 @@ public class DemoDroneAttackState : IState
 	{
 		if (!droneAI.HasTarget())
 		{
-			droneAI.stateMachine.ChangeState(droneAI.attackState);
+			// begin to "engage" the target
+			droneAI.stateMachine.ChangeState(droneAI.patrolState);
 		}
 		else
 		{
 
 		}
+
+		droneAI.MaintainHeight();
 	}
 }
