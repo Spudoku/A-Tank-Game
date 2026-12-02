@@ -25,7 +25,7 @@ public class EnemyAI : MonoBehaviour
 	[Header("Physics")]
 	// [SerializeField] protected Collider2D footColl;     // probably can remove and only include for mobile enemies such as tanks
 	protected Rigidbody2D rb;
-	protected Vector2 moveVel;
+	[SerializeField] protected Vector2 moveVel;
 
 	[SerializeField] protected bool isGrounded;
 
@@ -145,7 +145,15 @@ public class EnemyAI : MonoBehaviour
 	}
 
 
+	public Transform GetTargetLocation()
+	{
+		if (!target)
+		{
+			return null;
+		}
 
+		return target.transform;
+	}
 
 
 	// protected virtual void CheckIfGrounded()

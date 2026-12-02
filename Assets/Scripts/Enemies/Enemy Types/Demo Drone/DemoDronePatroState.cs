@@ -35,7 +35,7 @@ public class DemoDronePatrolState : IState
 		}
 		else
 		{
-
+			droneAI.StopMovingHoriz();
 		}
 
 		droneAI.MaintainHeight();

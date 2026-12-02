@@ -33,7 +33,7 @@ public class DemoDroneAttackState : IState
 		}
 		else
 		{
-
+			droneAI.MoveTowardsPoint(droneAI.GetTargetLocation().position);
 		}
 
 		droneAI.MaintainHeight();
