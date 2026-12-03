@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 [RequireComponent(typeof(Collider2D))]
 public class DemoDroneAI : EnemyAI
 {
+	private const float STOP_TOLERANCE = 0.1f;
 	private static readonly int HasTargetHash = Animator.StringToHash("HasTarget");
 	[Header("States")]
 	public DemoDronePatrolState patrolState;
@@ -10,7 +12,7 @@ public class DemoDroneAI : EnemyAI
 
 	[SerializeField] Animator animator;
 
-	private DemoDroneStats demoDroneStats;
+	public DemoDroneStats demoDroneStats;
 
 	private Vector2 groundDetectOffset;
 
@@ -57,7 +59,7 @@ public class DemoDroneAI : EnemyAI
 		Vector2 newVel = rb.linearVelocity;
 
 
-		float dampingFactor = stats.airDeceleration * Time.deltaTime;
+		float dampingFactor = stats.airDeceleration * Time.fixedDeltaTime;
 		// decelerate
 
 		if (!isMovingHoriz)
@@ -102,49 +104,78 @@ public class DemoDroneAI : EnemyAI
 
 	}
 
+	// code revised by AI 
 	public void MaintainHeight()
 	{
 		float curHeight = GetDroneHeight();
-		Debug.Log($"[DemoDroneAI.MaintainHeight] curHeight: {curHeight}");
+		float vy = rb.linearVelocityY;
 
-		if (curHeight < demoDroneStats.targetFloatHeight)
+		// Debug.Log($"[DemoDroneAI.MaintainHeight] curHeight: {curHeight}");
+
+
+		float targetHeight = demoDroneStats.targetFloatHeight;
+
+		// predict where the drone would end if it stopped accelerating
+		float stopDistance = vy / stats.airDeceleration;
+		float predictedHeight = curHeight + stopDistance;
+		float difference = predictedHeight - targetHeight;          // difference in predicted height and target
+
+		if (Mathf.Abs(difference) <= STOP_TOLERANCE)
 		{
-			// move upd
-			isMovingVert = true;
-			moveVel.y = Mathf.Lerp(moveVel.y, stats.maxSpeed, stats.airAcceleration * Time.deltaTime);
-		}
-		else if (Mathf.Approximately(curHeight, DemoDroneStats.GROUND_DETECT_RAY_LEN))
-		{
-			// move down?
-			moveVel.y = Mathf.Lerp(moveVel.y, -stats.maxSpeed, (stats.airAcceleration + Physics2D.gravity.y) * Time.deltaTime);
-			isMovingVert = true;
+			// cut off movement
+			isMovingVert = false;
+			moveVel.y = 0f;
 		}
 		else
 		{
-			// stop moving vertically
-			isMovingVert = false;
+			isMovingVert = true;
+			// go in the desired direction
+			float desiredVy = predictedHeight < targetHeight ? stats.maxSpeed : -stats.maxSpeed;
+			// lerp moveVel.y in desired direction
+			moveVel.y = Mathf.Lerp(moveVel.y, desiredVy, stats.airAcceleration * Time.fixedDeltaTime);
 		}
+
+
 	}
 
+	// currently redundant to pass a height value, no?
 	public void MoveTowardsPoint(Vector2 point)
 	{
+		float curX = transform.position.x;
+		float targetX = point.x;
+		float vx = rb.linearVelocityX;
+		float stopDistance = vx / stats.airDeceleration;
+		float predictedX = curX + stopDistance;
+		float difference = Mathf.Abs(predictedX - targetX);          // difference in predicted height and target
 
-		Vector2 dir = point - (Vector2)transform.position;
-		float xDist = Mathf.Abs(dir.x);
-		float dirSign = Mathf.Sign(dir.x);
-
-
-
-		if (xDist > 1f)
+		if (difference <= STOP_TOLERANCE)
 		{
-			isMovingHoriz = true;
-			moveVel.x = Mathf.Lerp(moveVel.x, stats.maxSpeed * dirSign, stats.airAcceleration * Time.deltaTime);
+			isMovingHoriz = false;
+			moveVel.x = 0;
 		}
 		else
 		{
-			isMovingHoriz = false;
+			isMovingHoriz = true;
+			float desiredVX = predictedX < targetX ? stats.maxSpeed : -stats.maxSpeed;
+			moveVel.x = Mathf.Lerp(moveVel.x, desiredVX, stats.airAcceleration * Time.fixedDeltaTime);
 		}
-		Debug.Log($"[DemoDroneAI.MoveTowardsPoint] dir: {dir}, xDist: {xDist}; dirSign: {dirSign}");
+
+		// Vector2 dir = point - (Vector2)transform.position;
+		// float xDist = Mathf.Abs(dir.x);
+		// float dirSign = Mathf.Sign(dir.x);
+
+
+
+		// if (xDist > 1f)
+		// {
+		// 	isMovingHoriz = true;
+		// 	moveVel.x = Mathf.Lerp(moveVel.x, stats.maxSpeed * dirSign, stats.airAcceleration * Time.fixedDeltaTime);
+		// }
+		// else
+		// {
+		// 	isMovingHoriz = false;
+		// }
+		// Debug.Log($"[DemoDroneAI.MoveTowardsPoint] dir: {dir}, xDist: {xDist}; dirSign: {dirSign}");
 	}
 
 	public void StopMovingHoriz()
@@ -152,5 +183,14 @@ public class DemoDroneAI : EnemyAI
 		isMovingHoriz = false;
 	}
 
+	public float GetPatrolRadius()
+	{
+		if (demoDroneStats)
+		{
+			return demoDroneStats.patrolRadius;
+		}
+
+		return DemoDroneStats.DEFAULT_PATROL_RADIUS;
+	}
 
 }

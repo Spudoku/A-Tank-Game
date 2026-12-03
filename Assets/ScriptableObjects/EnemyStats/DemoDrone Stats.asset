@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: DemoDrone Stats
   m_EditorClassIdentifier: 
   BaseHP: 100
-  BaseHPRegen: 0
+  BaseHPRegen: 0.25
   team: 1
   fovCone: 360
-  sightRange: 30
+  sightRange: 10
   requireLOS: 0
   primaryWeapon: {fileID: 0}
   primaryAmmo: 0
@@ -24,8 +24,8 @@ MonoBehaviour:
   gravityScale: 0
   groundAcceleration: 0.1
   groundDeceleration: 0.1
-  airAcceleration: 3.68
-  airDeceleration: 20
+  airAcceleration: 3.06
+  airDeceleration: 4
   maxSpeed: 10
   maxAirRotation: 0
   airRotationAcceleration: 0
@@ -37,7 +37,8 @@ MonoBehaviour:
   HeadDetectionRayLength: 0.02
   rectifyCooldown: 1
   rectifyTime: 2
-  targetFloatHeight: 4
+  targetFloatHeight: 5
   airborneDetectionLayers:
     serializedVersion: 2
     m_Bits: 73
+  patrolRadius: 10
