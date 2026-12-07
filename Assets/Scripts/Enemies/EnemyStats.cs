@@ -9,6 +9,8 @@ public class EnemyStats : BaseStats
 	public float sightRange = 20f;
 	public bool requireLOS = false;
 
+	public Team[] targetTeams;
+
 	[Header("Weapons")]
 	public Weapon primaryWeapon;
 	public int primaryAmmo;

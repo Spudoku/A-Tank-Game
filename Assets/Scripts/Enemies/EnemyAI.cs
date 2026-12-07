@@ -62,7 +62,7 @@ public class EnemyAI : MonoBehaviour
 		// targetFinder = GetComponent<TargetFinder>();
 		if (targetFinder != null)
 		{
-			targetFinder.Initialize(los, stats.sightRange, stats.requireLOS, stats.team);
+			targetFinder.Initialize(los, stats.sightRange, stats.requireLOS, stats.team, stats.targetTeams);
 		}
 
 

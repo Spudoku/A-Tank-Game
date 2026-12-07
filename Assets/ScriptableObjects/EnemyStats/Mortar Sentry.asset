@@ -18,6 +18,7 @@ MonoBehaviour:
   fovCone: 90
   sightRange: 100
   requireLOS: 0
+  targetTeams: 00000000
   primaryWeapon: {fileID: 11400000, guid: 52e73649de5ab3a4d90a75990214c413, type: 2}
   primaryAmmo: 0
   infintePrimaryAmmo: 1

@@ -32,6 +32,13 @@ public class DamageableObject : MonoBehaviour
 
 	public bool isInvincible = false;
 
+	private bool _isQuitting;
+
+	private void OnApplicationQuit()
+	{
+		_isQuitting = true;
+	}
+
 
 
 	void OnEnable()
@@ -133,7 +140,10 @@ public class DamageableObject : MonoBehaviour
 	// just in case something else destroys this
 	void OnDestroy()
 	{
-
+		if (_isQuitting || !gameObject.scene.isLoaded)
+		{
+			return;
+		}
 		OnUntrackGO?.Invoke(gameObject);
 		StopAllCoroutines();
 	}

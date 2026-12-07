@@ -18,6 +18,7 @@ MonoBehaviour:
   fovCone: 90
   sightRange: 20
   requireLOS: 0
+  targetTeams: 00000000
   primaryWeapon: {fileID: 0}
   primaryAmmo: 0
   infintePrimaryAmmo: 1
@@ -38,3 +39,7 @@ MonoBehaviour:
   rectifyCooldown: 1
   rectifyTime: 2
   targetFloatHeight: 5
+  airborneDetectionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  patrolRadius: 10

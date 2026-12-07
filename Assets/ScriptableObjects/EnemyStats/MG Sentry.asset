@@ -18,6 +18,7 @@ MonoBehaviour:
   fovCone: 90
   sightRange: 100
   requireLOS: 1
+  targetTeams: 00000000
   primaryWeapon: {fileID: 11400000, guid: 900967141eb689442bcbef7fdf015598, type: 2}
   primaryAmmo: 0
   infintePrimaryAmmo: 1
@@ -38,6 +39,6 @@ MonoBehaviour:
   rectifyCooldown: 1
   rectifyTime: 2
   rotationSpeed: 60
-  maxRelativeRotation: 110
+  maxRelativeRotation: 180
   rotateRelative: 0
   aimTolerance: 8

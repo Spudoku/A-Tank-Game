@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,6 +11,8 @@ public class TargetFinder : MonoBehaviour
 
 	public GameObject target;
 	[SerializeField] private Team team;
+
+	[SerializeField] private Team[] targetTeams;         // if empty, will target all objects with a different team
 
 	[SerializeField] private bool requireLOS = false;
 
@@ -33,13 +36,14 @@ public class TargetFinder : MonoBehaviour
 		target = GetNearestTarget();
 	}
 
-	public void Initialize(LineOfSight los, float sightRange, bool requireLOS, Team team)
+	public void Initialize(LineOfSight los, float sightRange, bool requireLOS, Team team, Team[] targetTeams)
 	{
 		this.los = los;
 		this.sightRange = sightRange;
 		this.team = team;
 		this.requireLOS = requireLOS;
 		los.sightRange = this.sightRange;
+		this.targetTeams = targetTeams;
 	}
 
 	private void UpdateTargets()
@@ -51,35 +55,44 @@ public class TargetFinder : MonoBehaviour
 		// cull invalid targets
 		foreach (GameObject go in possibleTargets)
 		{
+			// if too far or null
+			if (go == null || Vector2.Distance(go.transform.position, transform.position) > sightRange)
+			{
+				Debug.Log($"[TargetFinder.UpdateTargets] removed target because it was too far or was null");
+				targetsToRemove.Add(go);
+				continue;
 
+			}
 
 			DamageableObject DO = go.GetComponentInParent<DamageableObject>();
 			if (DO == null)
 			{
 				targetsToRemove.Add(go);
+				continue;
 			}
 
-			// if too far or null
-			if (go == null || Vector2.Distance(go.transform.position, transform.position) > sightRange)
-			{
-				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it was too far");
-				targetsToRemove.Add(go);
 
-			}
 			// if can't 'see' target
-			if (go != null && requireLOS && !los.CanSeeGO(go, sightRange))
+			if (requireLOS && !los.CanSeeGO(go, sightRange))
 			{
 				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because there is no line of sight");
 				targetsToRemove.Add(go);
+				continue;
 			}
 
 
-			// if team changed
-			if ((go != null && DO != null && (DO.Team == Team.empty || DO.Team == team)) || DO == null)
+			// at this point, go is not null and DO is not null, and go is visible
+
+
+			// check team affiliation
+			if (((targetTeams == null || targetTeams.Length > 0) && !targetTeams.Contains(DO.Team)) || DO.Team == team)
 			{
-				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it is now on the same team as me");
 				targetsToRemove.Add(go);
+				Debug.Log($"[TargetFinder.UpdateTargets] removed target {go.name} because it is now on the same team as me");
 			}
+
+
+
 
 
 
@@ -97,21 +110,43 @@ public class TargetFinder : MonoBehaviour
 		foreach (Collider2D collider in colliders)
 		{
 			GameObject go = collider.gameObject;
-
+			if (possibleTargets.Contains(go))
+			{
+				Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it is already in possibleTargets");
+				continue;
+			}
 
 			if (go.TryGetComponent<DamageableObject>(out var DO))
 			{
-				if (possibleTargets.Contains(go))
+				/*
+					1. has a DO component
+					2. is A. in the Target Teams list (if not null/empty), and B. on a different team
+					3. is in line of sight (if required)
+				*/
+				bool isGoodTarget = true;
+
+				if (DO == null)
 				{
-					continue;
+					Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it ");
+					isGoodTarget = false;
+				}
+				else if (DO.Team == team || (targetTeams != null && targetTeams.Length > 0 && !targetTeams.Contains(DO.Team)))
+				{
+					Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it is on an invalid team:  DO.team: {DO.Team}");
+					isGoodTarget = false;
+				}
+				else if (requireLOS && !los.CanSeeGO(go, sightRange))
+				{
+					Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it can't be seen ");
+					isGoodTarget = false;
 				}
 
-				if (DO != null && DO.Team != team && DO.Team != Team.empty)
+
+
+
+				if (isGoodTarget)
 				{
-					if ((requireLOS && los.CanSeeGO(go, sightRange)) || !requireLOS)
-					{
-						possibleTargets.Add(go);
-					}
+					possibleTargets.Add(go);
 				}
 			}
 

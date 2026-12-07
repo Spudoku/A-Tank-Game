@@ -67,27 +67,38 @@ public class TurretGeneric : MonoBehaviour
 
 	public float RotateTowardsDir(Vector2 dir)
 	{
-		// get current angle of turret
-		Vector2 currentDir = transform.right;
-
-		// get angle of dir vector
-		float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-
-		// compare "relative" vector (usually transform.parent.up)
-		float delta = Vector2.SignedAngle(relative, Vector2.right);
+		if (dir.sqrMagnitude < 0.0001f || relative.sqrMagnitude < 0.0001f)
+		{
+			return 0f;
+		}
 
 
-		// Debug.Log($"[TurretGeneric.RotateTowardsDir] currentDir: {currentDir}; target dir: {dir}; angle: {angle}; delta: {delta}");
-		// clamp
-		float clampedAngle = Mathf.Clamp(angle, -maxRelativeRotation - delta, maxRelativeRotation - delta);
 
-		Quaternion targetRotation = Quaternion.Euler(new Vector3(0, 0, clampedAngle));
+		Vector2 normalizedDir = dir.normalized;
+		Vector2 baseDir = ((Vector2)relative).normalized;
 
-		transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Mathf.Deg2Rad * rotationSpeed * Time.deltaTime);
+		// Angle from the `relative` baseline to `dir`, clamped symmetrically around `relative`
+		float angle = Vector2.SignedAngle(baseDir, normalizedDir);
+		float clampedAngle = Mathf.Clamp(angle, -maxRelativeRotation, maxRelativeRotation);
 
-		float curAngle = Mathf.Atan2(transform.right.y, transform.right.x) * Mathf.Rad2Deg;
-		// Debug.Log($"[TurretGeneric.RotateTowardsDir] new angle: {curAngle}; relative to relativeRotation: {curAngle + delta}; angle was {angle}");
-		return Mathf.Abs(curAngle - angle);
+
+		// Convert the clamped relative angle into a world-space target direction
+		Vector2 clampedTargetDir = (Quaternion.Euler(0f, 0f, clampedAngle) * baseDir).normalized;
+
+		// Rotate `transform.right` toward `clampedTargetDir`
+		float angleToTarget = Vector2.SignedAngle(transform.right, clampedTargetDir);
+		float maxStep = rotationSpeed * Time.deltaTime;
+		float step = Mathf.Sign(angleToTarget) * Mathf.Min(Mathf.Abs(angleToTarget), maxStep);
+
+
+		transform.Rotate(0f, 0f, step);
+
+		targetAngle = angle;
+		actualAngle = Vector2.SignedAngle(baseDir, transform.right);
+
+		// return difference between angleToTarget and the amount rotated (?)
+		return Mathf.Abs(angleToTarget - step);
+
 	}
 
 

@@ -112,7 +112,7 @@ public class Sentry : EnemyAI
 			if (targetVector.HasValue)
 			{
 				trajectory = targetVector.Value;
-				float deltaRotation = turret.RotateTowardsDir(trajectory);               // difference between required angle and current
+				float deltaRotation = turret.RotateTowardsDir(trajectory.normalized);               // difference between required angle and current
 				if (deltaRotation < aimTolerance)
 				{
 					if (primaryUseTimer < 0)
@@ -129,53 +129,7 @@ public class Sentry : EnemyAI
 	}
 
 
-	// private void ControlTurret()
-	// {
-	// 	// Control Turret
-	// 	if (turret != null)
-	// 	{
-	// 		Vector2? vector = WeaponAimer.GetTrajectory(launchPoint.position, target.transform.position, stats.primaryWeapon, aimHigh);
-	// 		if (vector.HasValue)
-	// 		{
-	// 			trajectory = vector.Value;
-	// 			// turret.LookAtPoint((Vector3)trajectory + turret.transform.position);
 
-
-
-	// 			turret.LookAtPoint(trajectory + (Vector2)transform.position);
-
-	// 			if (primaryUseTimer < 0)
-	// 			{
-	// 				// Debug.Log($"[Sentry.ControlTurret] attacking target at location {target.transform.position}; target name: {target.gameObject.name}");
-	// 				Attack();
-	// 			}
-
-
-	// 		}
-	// 		else
-	// 		{
-	// 			trajectory = Vector2.zero;
-	// 		}
-
-
-
-
-
-	// 	}
-	// }
-
-	// public void LookAtPoint(Vector2 point)
-	// {
-	// 	Debug.DrawLine(transform.position, point, Color.blue, 2f);
-	// 	Vector2 target = (point - (Vector2)transform.position).normalized;
-	// 	float targetAngle = Vector2.SignedAngle(relative, target);
-
-	// 	Quaternion rotation = Quaternion.Euler(0, 0, targetAngle);
-	// 	transform.right = rotation * relative;
-
-
-
-	// }
 
 
 	public void IdleRotation()
