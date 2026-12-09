@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: objective_indicator
       objectReference: {fileID: 0}
+    - target: {fileID: -2253911629886400664, guid: 27895fa26702e5b44b4fdad7faeae5ae, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 27895fa26702e5b44b4fdad7faeae5ae, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 27895fa26702e5b44b4fdad7faeae5ae, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -617224907
+      objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 27895fa26702e5b44b4fdad7faeae5ae, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -93,4 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba87d215c556086419791a559dfb5ee9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxDistance: 750
   target: {fileID: 0}
+  offset: {x: 0, y: 0}
+  OffscreenOffset: {x: 16, y: 16}
+  targetIsOnScreen: 0
