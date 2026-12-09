@@ -9,7 +9,7 @@ public class HealthBar : MonoBehaviour
 
 	public const string HITBOX_TAG = "mainHitbox";
 
-	public const float VERTICAL_OFFSET_CONST = 1.2f;
+	public const float VERTICAL_OFFSET_CONST = 1f;
 	[SerializeField] Transform trackedObject;
 	private float maxHP;                // maximum amount of hp to represent
 	private float curHP;
@@ -218,7 +218,7 @@ public class HealthBar : MonoBehaviour
 
 		if (obj.TryGetComponent<Collider2D>(out var collider))
 		{
-			return collider.bounds.size.y;
+			return collider.bounds.size.y / 2;
 		}
 		return 0.0f;
 	}

@@ -57,10 +57,6 @@ public class NPCManager : MonoBehaviour
 	{
 
 		yield return null;
-
-
-
-
 		DamageableObject[] damageableObjects = FindObjectsByType<DamageableObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 		Debug.Log($"[NPCManager] Found {damageableObjects.Length} unique DamageableObjects!");
 		foreach (DamageableObject damageableObject in damageableObjects)
@@ -104,7 +100,7 @@ public class NPCManager : MonoBehaviour
 			HealthBarManager.Instance.DisableHealthBar(damageableObject);
 			CampaignManager.Instance.CheckNPCDeathAgainstOBJ(damageableObject);
 		}
-
+		// obj.SetActive(false);
 	}
 
 	/*
@@ -112,4 +108,9 @@ public class NPCManager : MonoBehaviour
 	1. broadcast message when object is killed (so CampaignManager can pick up on it)
 	
 	*/
+
+	public bool IsTrackingObject(GameObject obj)
+	{
+		return TrackedObjects.Contains(obj);
+	}
 }

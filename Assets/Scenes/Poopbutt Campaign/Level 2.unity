@@ -371,6 +371,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9d00883042e3554dbfe24bbfd320c7b, type: 3}
+--- !u!1 &279117855 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5040273504128647289, guid: b9d00883042e3554dbfe24bbfd320c7b, type: 3}
+  m_PrefabInstance: {fileID: 279117854}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &346294671 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 127196369240367047, guid: 812e42b3fdc8d7444bd8ebb3dfb9b833, type: 3}
@@ -777,9 +782,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: objectives.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: objectives.Array.data[0].target
+      value: 
+      objectReference: {fileID: 279117855}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.data[0].Item
       value: 
@@ -811,7 +824,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8706499466349905345, guid: b9d00883042e3554dbfe24bbfd320c7b, type: 3}
   m_PrefabInstance: {fileID: 279117854}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 279117855}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}

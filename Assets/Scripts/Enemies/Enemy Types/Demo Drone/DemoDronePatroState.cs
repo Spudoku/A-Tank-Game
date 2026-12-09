@@ -15,7 +15,7 @@ public class DemoDronePatrolState : IState
 	public void Enter()
 	{
 		// 
-		Debug.Log("[DemoDronePatrolState] entering Patrol State");
+		//Debug.Log("[DemoDronePatrolState] entering Patrol State");
 		start = droneAI.transform.position.x;
 		ComputeBounds();
 
@@ -26,7 +26,7 @@ public class DemoDronePatrolState : IState
 	public void Exit()
 	{
 		// 
-		Debug.Log("[DemoDronePatrolState] leaving Patrol State");
+		//Debug.Log("[DemoDronePatrolState] leaving Patrol State");
 	}
 
 	public void FixedUpdate()
@@ -63,21 +63,21 @@ public class DemoDronePatrolState : IState
 
 	private void CheckIfChangeDestination(float curX)
 	{
-		Debug.Log($"[DemoDronePatrolState] curX: {curX}; left: {leftBound}; right {rightBound} ");
+		// //Debug.Log($"[DemoDronePatrolState] curX: {curX}; left: {leftBound}; right {rightBound} ");
 		if (Mathf.Abs(curX - leftBound) < 1f)
 		{
 			// go right
 			SetDestinationX(rightBound);
-			Debug.Log($"[DemoDronePatrolState] setting destination to right");
+			//Debug.Log($"[DemoDronePatrolState] setting destination to right");
 		}
 		else if (Mathf.Abs(curX - rightBound) < 1f)
 		{
 			SetDestinationX(leftBound);
-			Debug.Log($"[DemoDronePatrolState] setting destination to left");
+			//Debug.Log($"[DemoDronePatrolState] setting destination to left");
 		}
 		else
 		{
-			// Debug.Log("");
+			// //Debug.Log("");
 		}
 	}
 }

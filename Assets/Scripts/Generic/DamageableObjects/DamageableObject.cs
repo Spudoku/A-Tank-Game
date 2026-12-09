@@ -134,6 +134,11 @@ public class DamageableObject : MonoBehaviour
 	{
 		// this will call OnDestroy
 
+		// 
+
+		OnUntrackGO?.Invoke(gameObject);
+		StopAllCoroutines();
+
 		Destroy(gameObject);
 	}
 
@@ -144,7 +149,7 @@ public class DamageableObject : MonoBehaviour
 		{
 			return;
 		}
-		OnUntrackGO?.Invoke(gameObject);
+		// OnUntrackGO?.Invoke(gameObject);
 		StopAllCoroutines();
 	}
 

@@ -1125,8 +1125,11 @@ MonoBehaviour:
   mainMenuSceneName: MainMenuTest
   currentCampaign: {fileID: 11400000, guid: 578f47925478ec2459618ef0979dff87, type: 2}
   currentLevelIndex: 0
+  UIObjectiveTrackerPrefab: {fileID: 4443717866925145803, guid: 4b81bebf121ccbb4282cce76e5e22a41, type: 3}
   timer: 0
   currentLevel: {fileID: 0}
+  objectivesToComplete: 1
+  objectivesCompleted: 0
 --- !u!1001 &1437457348
 PrefabInstance:
   m_ObjectHideFlags: 0
