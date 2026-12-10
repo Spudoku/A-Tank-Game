@@ -78,6 +78,7 @@ MonoBehaviour:
   target: {fileID: 0}
   currentPrimaryAmmo: 0
   primaryUseTimer: 0
+  moveVel: {x: 0, y: 0}
   isGrounded: 0
   currentState: 
   trajectoryAimer: {fileID: 0}
@@ -90,6 +91,9 @@ MonoBehaviour:
   forward: {x: 0, y: 0}
   forwardMag: 0
   animator: {fileID: 4231823291542957622}
+  demoDroneStats: {fileID: 0}
+  isMovingHoriz: 0
+  isMovingVert: 0
 --- !u!120 &6532111105790219735
 LineRenderer:
   serializedVersion: 2
@@ -98,7 +102,7 @@ LineRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4797502802384222434}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -229,6 +233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   team: 1
+  targetTeams: 
   requireLOS: 0
   possibleTargets: []
   los: {fileID: 0}
