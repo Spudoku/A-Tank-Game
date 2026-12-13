@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StateMachine : MonoBehaviour
+public class StateMachine
 {
 
 	public IState CurrentState { get; private set; }
@@ -10,14 +10,14 @@ public class StateMachine : MonoBehaviour
 
 	}
 
-	protected virtual void Initialize(IState startingState)
+	public virtual void Initialize(IState startingState)
 	{
 		CurrentState = startingState;
 		CurrentState?.Enter();
 
 	}
 
-	protected virtual void ChangeState(IState newState)
+	public virtual void ChangeState(IState newState)
 	{
 		CurrentState?.Exit();
 		CurrentState = newState;
@@ -25,8 +25,13 @@ public class StateMachine : MonoBehaviour
 	}
 
 	// Update is called once per frame
-	protected virtual void Update()
+	public virtual void Update()
 	{
-		CurrentState.Update();
+		CurrentState?.Update();
+	}
+
+	public virtual void FixedUpdate()
+	{
+		CurrentState?.FixedUpdate();
 	}
 }

@@ -53,7 +53,7 @@ public class LineOfSight : MonoBehaviour
 	{
 		// RaycastHit2D hit = Physics2D.Raycast(transform.position, go.transform.position - transform.position, range, layerMask);
 		// Debug.DrawLine(transform.position, hit.point, Color.red, 5f);
-		Debug.Log($"[LineOfSight.CanSeeGO] trying to look at {go.name} at range {range}; hit.position is ");
+		Debug.Log($"[LineOfSight.CanSeeGO] trying to look at {go.name} at range {range};");
 		// // (hit.collider != null && (hit.collider.transform.parent.gameObject.Equals(go) || hit.collider.gameObject.GetComponentInParent<DamageableObject>()))
 		// if (hit.collider != null && hit.collider.transform.parent.gameObject.Equals(go))
 		// {
@@ -63,24 +63,30 @@ public class LineOfSight : MonoBehaviour
 		Vector2 dir = go.transform.position - transform.position;
 		RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, dir.normalized, range, layerMask);
 		Debug.DrawLine(transform.position, go.transform.position, Color.red, 5f);
-
+		GameObject parentGO = transform.parent != null ? transform.parent.gameObject : null;
 		foreach (RaycastHit2D hit in hits)
 		{
 			Debug.DrawLine(transform.position, go.transform.position, Color.green, 5f);
-			// "Ignore" cases
-			if (hit.collider == null || hit.collider.gameObject == gameObject || hit.collider == gameObject.transform.parent.gameObject)
+			if (hit.collider == null)
 			{
-				Debug.Log($"[LineOfSight.CanSeeGO] ignoring gameobject {hit.collider.gameObject.name}; either null or belongs to caster");
 				continue;
 			}
-			else if (hit.collider.gameObject != go)
+
+			GameObject hitGo = hit.collider.gameObject;
+			// "Ignore" cases
+			if (hitGo == null || (hitGo != parentGO))
 			{
-				Debug.Log($"[LineOfSight.CanSeeGO] rejecting LOS check; gameobject {hit.collider.gameObject.name} is not the target");
+				Debug.Log($"[LineOfSight.CanSeeGO] ignoring gameobject; either null or belongs to caster");
+				continue;
+			}
+			else if (hitGo != go)
+			{
+				Debug.Log($"[LineOfSight.CanSeeGO] rejecting LOS check; gameobject {hitGo.name} is not the target");
 				return false;
 			}
 			else
 			{
-				Debug.Log($"[LineOfSight.CanSeeGO] accepting LOS check; gameobject {hit.collider.gameObject.name} is the target");
+				Debug.Log($"[LineOfSight.CanSeeGO] accepting LOS check; gameobject {hitGo.name} is the target");
 				return true;
 			}
 		}

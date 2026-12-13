@@ -28,7 +28,18 @@ public class DamageableObject : MonoBehaviour
 	public static event Action<GameObject> OnTrackGO;
 	public static event Action<GameObject> OnUntrackGO;
 
+	public static event Action<DamageableObject> OnStatsChanged;
+
 	public bool isInvincible = false;
+
+	private bool _isQuitting;
+
+	private void OnApplicationQuit()
+	{
+		_isQuitting = true;
+	}
+
+
 
 	void OnEnable()
 	{
@@ -38,7 +49,7 @@ public class DamageableObject : MonoBehaviour
 		}
 		else
 		{
-			InitDefaultBaseStats();
+			// InitDefaultBaseStats();
 		}
 
 
@@ -83,7 +94,7 @@ public class DamageableObject : MonoBehaviour
 		{
 			StartCoroutine(Die());
 		}
-
+		Debug.Log("[DamageableObject.ChangeMaxHP] Invoking event OnHealthChanged");
 		OnHealthChanged?.Invoke(CurHealth);
 	}
 
@@ -95,7 +106,7 @@ public class DamageableObject : MonoBehaviour
 		{
 			MaxHealth = 1.0f;
 		}
-
+		Debug.Log("[DamageableObject.ChangeMaxHP] Invoking event OnMaxHealthChanged");
 		OnMaxHealthChanged?.Invoke(MaxHealth);
 	}
 
@@ -122,21 +133,23 @@ public class DamageableObject : MonoBehaviour
 	public void Despawn()
 	{
 		// this will call OnDestroy
-		if (gameObject)
-		{
-			Destroy(gameObject);
-		}
 
+		// 
+
+		OnUntrackGO?.Invoke(gameObject);
+		StopAllCoroutines();
+
+		Destroy(gameObject);
 	}
 
 	// just in case something else destroys this
 	void OnDestroy()
 	{
-		if (gameObject)
+		if (_isQuitting || !gameObject.scene.isLoaded)
 		{
-			OnUntrackGO?.Invoke(gameObject);
+			return;
 		}
-
+		// OnUntrackGO?.Invoke(gameObject);
 		StopAllCoroutines();
 	}
 
@@ -157,17 +170,31 @@ public class DamageableObject : MonoBehaviour
 	{
 		MaxHealth = Mathf.Max(BaseStats.BaseHP, 1f);
 		HPRegen = Mathf.Max(BaseStats.BaseHPRegen, 0f);
-
+		CurHealth = MaxHealth;
 		Team = BaseStats.team;
 
+		OnStatsChanged?.Invoke(this);
+		Debug.Log("[DamageableObject.ChangeMaxHP] Invoking event OnStatsChanged");
+	}
 
+	public void InitBaseStats(BaseStats stats)
+	{
+		MaxHealth = Mathf.Max(stats.BaseHP, 1f);
+		HPRegen = Mathf.Max(stats.BaseHPRegen, 0f);
+		Team = stats.team;
+		CurHealth = MaxHealth;
+		OnStatsChanged?.Invoke(this);
+		Debug.Log("[DamageableObject.ChangeMaxHP] Invoking event OnStatsChanged");
 	}
 
 	protected void InitDefaultBaseStats()
 	{
 		MaxHealth = Mathf.Max(BaseStats.DEFAULT_HP, 1f);
 		HPRegen = Mathf.Max(BaseStats.DEFAULT_HP_REGEN, 0f);
+		CurHealth = MaxHealth;
 		Team = Team.empty;
+		OnStatsChanged?.Invoke(this);
+		Debug.Log("[DamageableObject.ChangeMaxHP] Invoking event OnStatsChanged");
 	}
 
 	public static void DealConditionalDamage(GameObject owner, GameObject target, DamageableObject damageableObject, float damage, bool canDamageOwner, float selfDamageMult, bool heals)

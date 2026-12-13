@@ -3,6 +3,7 @@ using UnityEngine;
 public class MainMenu : MonoBehaviour
 {
 	[SerializeField] Campaign sampleCampaign;
+	[SerializeField] Campaign DemoDroneDemoCampaign;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
@@ -18,5 +19,10 @@ public class MainMenu : MonoBehaviour
 	public void OnTestButtonPressed()
 	{
 		CampaignManager.Instance.LoadCampaignFromBeginning(sampleCampaign);
+	}
+
+	public void OnDemoDroneDemoPRessed()
+	{
+		CampaignManager.Instance.LoadCampaignFromBeginning(DemoDroneDemoCampaign);
 	}
 }

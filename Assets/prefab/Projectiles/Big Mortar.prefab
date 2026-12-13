@@ -112,6 +112,9 @@ MonoBehaviour:
   explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
   explosionDamage: 250
   explosionForce: 50
+  audioSource: {fileID: 7170563487659533243}
+  hitSFX: {fileID: 0}
+  explodeSFX: {fileID: 0}
   onHitInstructions: []
   owner: {fileID: 0}
 --- !u!50 &8661940476216011126

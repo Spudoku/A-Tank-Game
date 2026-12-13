@@ -24,9 +24,9 @@ public class Projectile : MonoBehaviour
 
 
 	[Header("Sounds")]
-	AudioSource audioSource;
-	AudioClip hitSFX;
-	AudioClip explodeSFX;
+	[SerializeField] AudioSource audioSource;
+	[SerializeField] AudioClip hitSFX;
+	[SerializeField] AudioClip explodeSFX;
 
 	[Header("Other")]
 	public WeaponInstruction[] onHitInstructions;

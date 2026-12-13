@@ -45,7 +45,7 @@ public class Inventory : MonoBehaviour
 
 		if (initialized == false)
 		{
-			Debug.Log("[Inventory.InitInventory] NOT INITIALIZED YET! initializing inventory!");
+			// Debug.Log("[Inventory.InitInventory] NOT INITIALIZED YET! initializing inventory!");
 			InitInventoryHUD?.Invoke(this);
 		}
 
@@ -53,7 +53,7 @@ public class Inventory : MonoBehaviour
 
 	public void InitInventory()
 	{
-		Debug.Log("[Inventory.InitInventory] initializing inventory!");
+		// Debug.Log("[Inventory.InitInventory] initializing inventory!");
 		if (initialized == true)
 			return;
 
@@ -89,7 +89,7 @@ public class Inventory : MonoBehaviour
 
 		if (useItem)
 		{
-			Debug.Log($"[Inventory.Update] trying to use an item!");
+			// Debug.Log($"[Inventory.Update] trying to use an item!");
 			UseActiveItem();
 		}
 
@@ -118,7 +118,7 @@ public class Inventory : MonoBehaviour
 			activeWeapon.owner = gameObject;
 			// deterome force mult
 			float power = CalcForceMult();
-			Debug.Log($"[Inventory.UseActiveItem] firing weapon with power mult {power}");
+			// Debug.Log($"[Inventory.UseActiveItem] firing weapon with power mult {power}");
 			activeWeapon.Use(gameObject, power);
 		}
 		else
@@ -155,7 +155,7 @@ public class Inventory : MonoBehaviour
 	private void AddItem(Item item, int count)
 	{
 		int index = IndexOf(item);
-		// Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
+		Debug.Log($"[Inventory.AddItem] index of {item.itemName}: {index}");
 		// inventory currently does not contain item
 		if (index < 0)
 		{
@@ -208,7 +208,7 @@ public class Inventory : MonoBehaviour
 		if (stack.Count == count)
 		{
 			inventoryList[index] = new ItemStack();
-			Debug.Log($"[Inventory.RemoveItem] cleared ");
+			// Debug.Log($"[Inventory.RemoveItem] cleared ");
 			// hUDmanager.UpdateInventoryHUDAtIndex(index);
 			UpdateInventoryHUDAtIndex?.Invoke(index);
 			return;
@@ -301,6 +301,7 @@ public class Inventory : MonoBehaviour
 	{
 		foreach (ItemStack item in items)
 		{
+			Debug.Log($"[Inventory.AddItems] attempting to add item {item.Item.itemName}");
 			AddItem(item);
 		}
 	}

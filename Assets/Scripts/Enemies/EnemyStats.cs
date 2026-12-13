@@ -1,17 +1,15 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "EnemyStats", menuName = "Scriptable Objects/EnemyStats")]
-public class EnemyStats : ScriptableObject
+[CreateAssetMenu(fileName = "EnemyStats", menuName = "Scriptable Objects/Object Stats/EnemyStats")]
+public class EnemyStats : BaseStats
 {
-	[Header("Health and Defense")]
-	public float maxHP = 100;
-	public float startingHP = 100;
 
 	[Header("AI")]
 	public float fovCone = 90f;
 	public float sightRange = 20f;
 	public bool requireLOS = false;
-	public Team team = Team.enemy;
+
+	public Team[] targetTeams;
 
 	[Header("Weapons")]
 	public Weapon primaryWeapon;

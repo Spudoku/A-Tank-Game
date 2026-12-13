@@ -8,13 +8,7 @@ public class LevelData : MonoBehaviour
 	public Sprite thumbnail;
 
 	// objectives?
-	public enum LevelObjective
-	{
-		defeatObject = 0,
-		surviveForTime = 1,
-		protectObject = 2,
-		getToLocation = 3,
-	}
+
 
 
 
@@ -26,21 +20,21 @@ public class LevelData : MonoBehaviour
 													// giving items
 	#region Level Objectives
 
-	public LevelObjective[] objective = new LevelObjective[0];
+	public LevelObjective[] objectives = new LevelObjective[0];
 	public float timeLimit = 300f;          // time given to complete objective
-	[Header("Type 0: Defeat Object")]
-	public DamageableObject objToDefeat;
+											// [Header("Type 0: Defeat Object")]
+											// public DamageableObject objToDefeat;
 
-	[Header("Type 1: Survive For Time")]
-	// default is just survive for whatever value is in timeLimit
+	// [Header("Type 1: Survive For Time")]
+	// // default is just survive for whatever value is in timeLimit
 
-	[Header("Type 2: Protect Object")]
+	// [Header("Type 2: Protect Object")]
 
-	public DamageableObject protectObj;
+	// public DamageableObject protectObj;
 
-	[Header("Type 3: getToLocation")]
-	public Transform locationMarker;
-	public float radius = 1f;                   // how close player needs to be from locationMarker
+	// [Header("Type 3: getToLocation")]
+	// public Transform locationMarker;
+	// public float radius = 1f;                   // how close player needs to be from locationMarker
 
 
 	#endregion

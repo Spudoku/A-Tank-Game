@@ -11,6 +11,8 @@ public class CampaignManager : MonoBehaviour
 	[SerializeField] Campaign currentCampaign;
 	[SerializeField] int currentLevelIndex;
 
+	[SerializeField] GameObject UIObjectiveTrackerPrefab;
+
 	[Header("Data from Current Level")]
 	public float timer = 0f;
 
@@ -23,6 +25,11 @@ public class CampaignManager : MonoBehaviour
 
 	private WaitForSeconds oneSecond = new(1f);
 	private WaitForEndOfFrame waitForEndOfFrame = new();
+
+	private IEnumerator levelTimerCoroutine;
+
+	[SerializeField] private int objectivesToComplete = 1;
+	[SerializeField] private int objectivesCompleted = 0;
 
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -39,6 +46,8 @@ public class CampaignManager : MonoBehaviour
 		// 2. Set this as the instance
 		Instance = this;
 		DontDestroyOnLoad(gameObject);
+
+		objectivesToComplete = 1;
 	}
 	void OnEnable()
 	{
@@ -61,6 +70,7 @@ public class CampaignManager : MonoBehaviour
 	// Update is called once per frame
 	void Update()
 	{
+
 
 	}
 
@@ -90,6 +100,11 @@ public class CampaignManager : MonoBehaviour
 
 	public IEnumerator LoadLevel(Campaign campaign, int index)
 	{
+		if (levelTimerCoroutine != null)
+		{
+			StopCoroutine(levelTimerCoroutine);
+		}
+
 		AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(campaign.levelSceneNames[index]);
 		// may need code to check if scene is fully loaded
 		currentCampaign = campaign;
@@ -101,7 +116,10 @@ public class CampaignManager : MonoBehaviour
 		}
 		currentLevel = FindFirstObjectByType<LevelData>();
 		SetCurrentLevelData();
-		StartCoroutine(RunLevelTimer(currentLevel.timeLimit));
+		levelTimerCoroutine = RunLevelTimer(currentLevel.timeLimit);
+		StartCoroutine(levelTimerCoroutine);
+
+
 	}
 
 
@@ -120,8 +138,20 @@ public class CampaignManager : MonoBehaviour
 
 		// initialize level
 		currentLevel.InitLevelData(); // just in case
-
+		Debug.Log("[CampaignManager.SetCurrentLevelData] trying to give player items from level data!");
 		HUDmanager.Instance.GivePlayerItems(currentLevel.startingItems);
+
+		objectivesToComplete = 0;
+		objectivesCompleted = 0;
+
+		foreach (LevelObjective objective in currentLevel.objectives)
+		{
+			StartCoroutine(TryTrackObjectiveGO(20, objective));
+			if (objective.type == LevelObjectiveType.defeatObj)
+			{
+				objectivesToComplete++;
+			}
+		}
 	}
 
 
@@ -134,28 +164,35 @@ public class CampaignManager : MonoBehaviour
 	public void CheckNPCDeathAgainstOBJ(DamageableObject npc)
 	{
 
-		for (int i = 0; i < currentLevel.objective.Length; i++)
+		for (int i = 0; i < currentLevel.objectives.Length; i++)
 		{
-			LevelData.LevelObjective objective = currentLevel.objective[i];
+			LevelObjective objective = currentLevel.objectives[i];
 
-
-			switch (objective)
+			if (objective.type == LevelObjectiveType.defeatObj)
 			{
-				case LevelData.LevelObjective.defeatObject:
-					// indicate success
-
-					if (npc == currentLevel.objToDefeat)
-					{
-						Debug.Log($"Level has been won (defeated {currentLevel.objToDefeat.gameObject.name})");
-						OnCurrentLevelWon();
-					}
-					break;
-
-				case LevelData.LevelObjective.protectObject:
-					// indicate that a fail condition has ocurred
-					break;
+				if (npc.gameObject == objective.target)
+				{
+					Debug.Log($"Level has been won (defeated {objective.target.gameObject.name})");
+					objectivesCompleted++;
+					CheckIfLevelEnds();
+				}
 
 			}
+			else if (objective.type == LevelObjectiveType.protectObj)
+			{
+				// indicate that a fail condition has ocurred
+				if (npc.gameObject == objective.target)
+				{
+					// Debug.Log($"Level has been failed (failed to protect {currentLevel.protectObj.gameObject.name})");
+					OnCurrentLevelFailed();
+				}
+			}
+			else
+			{
+
+			}
+
+
 		}
 
 	}
@@ -185,12 +222,7 @@ public class CampaignManager : MonoBehaviour
 
 	public void RestartLevel()
 	{
-		string level = currentCampaign.levelSceneNames[currentLevelIndex];
-		if (Application.CanStreamedLevelBeLoaded(level))
-		{
-			SceneManager.LoadScene(level);
-			// HUDmanager.Instance.HideAllFailUI();
-		}
+		StartCoroutine(LoadLevel(currentCampaign, currentLevelIndex));
 	}
 
 	private void OnLevelEnd(bool isWin)
@@ -264,7 +296,7 @@ public class CampaignManager : MonoBehaviour
 		{
 			HUDmanager.Instance.SetLevelTimer(curTime);
 			curTime--;
-			Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
+			// Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
 			yield return oneSecond;
 		}
 
@@ -272,7 +304,7 @@ public class CampaignManager : MonoBehaviour
 		{
 			HUDmanager.Instance.SetLevelTimer(curTime);
 			curTime -= Time.deltaTime;
-			Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
+			// Debug.Log($"[CampaignManager.RunLevelTimer] current time is {curTime}");
 			yield return waitForEndOfFrame;
 		}
 
@@ -280,4 +312,81 @@ public class CampaignManager : MonoBehaviour
 		OnLevelEnd(false);
 	}
 	#endregion
+
+	#region Objective Tracking
+	private IEnumerator TryTrackObjectiveGO(int maxFrames, LevelObjective objective)
+	{
+		GameObject target;
+
+		if (objective.type == LevelObjectiveType.defeatObj || objective.type == LevelObjectiveType.protectObj)
+		{
+			target = objective.target;
+
+		}
+		else
+		{
+			yield break;
+		}
+
+
+		for (int i = 0; i < maxFrames; i++)
+		{
+			if (NPCManager.Instance.IsTrackingObject(target))
+			{
+				// call method to instantiate objective tracking object
+				CreateObjectiveTracker(target, objective);
+				yield break;
+			}
+			yield return null;
+		}
+
+		Debug.Log($"[CampaignManager.TryTrackeObjectiveGO] attempt to track {target.name} failed after {maxFrames} frames");
+
+	}
+
+	private void CreateObjectiveTracker(GameObject target, LevelObjective objective)
+	{
+		// TODO: create and initialze a component
+		GameObject objectiveTracker = Instantiate(UIObjectiveTrackerPrefab);
+		if (objectiveTracker == null)
+		{
+			Debug.LogError("[CampaignManager.CreateObjectiveTracker] error: UIObjectiveTrackerPrefab is null!");
+		}
+		else if (objectiveTracker.TryGetComponent<ObjectiveTracker>(out var objectiveTrackerComponent))
+		{
+			ObjectiveTracker.ObjectiveTrackerType type = ObjectiveTracker.ObjectiveTrackerType.objToKill;
+
+			if (objective.type == LevelObjectiveType.defeatObj)
+			{
+				if (target == objective.target)
+				{
+					type = ObjectiveTracker.ObjectiveTrackerType.objToKill;
+				}
+
+			}
+			else if (objective.type == LevelObjectiveType.protectObj)
+			{
+				if (target == objective.target)
+				{
+					type = ObjectiveTracker.ObjectiveTrackerType.objToProtect;
+				}
+			}
+
+
+			objectiveTrackerComponent.InitializeObjectiveTracker(type, target);
+		}
+		else
+		{
+			Debug.LogError("[CampaignManager.CreateObjectiveTracker] error: UIObjectiveTrackerPrefab has no ObjectiveTracker component");
+		}
+	}
+	#endregion
+
+	private void CheckIfLevelEnds()
+	{
+		if (objectivesCompleted >= objectivesToComplete)
+		{
+			OnLevelEnd(true);
+		}
+	}
 }

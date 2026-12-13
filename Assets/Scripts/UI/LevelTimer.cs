@@ -6,7 +6,7 @@ public class LevelTimer : MonoBehaviour
 
 	public void SetTime(float value)
 	{
-		Debug.Log($"[LevelTimer.SetTime] recieved value is  {value}");
+		// Debug.Log($"[LevelTimer.SetTime] recieved value is  {value}");
 		if (value < 10f)
 		{
 			time_text.SetText("{0:0.000}", value);

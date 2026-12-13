@@ -1,14 +1,20 @@
 using System.Collections;
 
 using UnityEngine;
+[RequireComponent(typeof(DamageableObject))]
 
+[RequireComponent(typeof(TrajectoryAimer))]
+[RequireComponent(typeof(Inventory))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
 	[SerializeField] private PlayerStats stats;
 
 	[SerializeField] private Collider2D tracksColl;
 
-	private Rigidbody2D rb;
+	[SerializeField] private DamageableObject damageableObject;
+
+	[SerializeField] private Rigidbody2D rb;
 	private Vector2 moveVel;
 
 	[SerializeField] private bool isGrounded;
@@ -52,6 +58,10 @@ public class PlayerController : MonoBehaviour
 		rb.gravityScale = stats.gravityScale;
 		inventory = GetComponent<Inventory>();
 		trajectoryAimer = GetComponent<TrajectoryAimer>();
+
+		damageableObject = GetComponent<DamageableObject>();
+
+		damageableObject.InitBaseStats(stats);
 	}
 
 	void Update()
