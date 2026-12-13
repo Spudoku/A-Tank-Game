@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7bf9c1c71f64f44d9dab15e349bf26a, type: 3}
+  m_Name: EnemyStats
+  m_EditorClassIdentifier: 
+  BaseHP: 100
+  BaseHPRegen: 0
+  team: 0
+  fovCone: 90
+  sightRange: 20
+  requireLOS: 0
+  targetTeams: 00000000
+  primaryWeapon: {fileID: 0}
+  primaryAmmo: 0
+  infintePrimaryAmmo: 1
+  gravityScale: 0
+  groundAcceleration: 0.1
+  groundDeceleration: 0.1
+  airAcceleration: 5.08
+  airDeceleration: 50
+  maxSpeed: 10
+  maxAirRotation: 0
+  airRotationAcceleration: 0
+  airRotationDamp: 0
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  GroundDetectionRayLength: 0.02
+  HeadDetectionRayLength: 0.02
+  rectifyCooldown: 1
+  rectifyTime: 2
+  targetFloatHeight: 5
+  airborneDetectionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  patrolRadius: 10

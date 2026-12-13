@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_Name
-      value: Crate
+      value: Box
       objectReference: {fileID: 0}
     - target: {fileID: -2253911629886400664, guid: 2165c8ddee9202642af4d6fa93f9d89c, type: 3}
       propertyPath: m_Layer
@@ -130,7 +130,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 6200000, guid: 9042001610c2e2a47aeb0c5e0ac8f595, type: 2}
+  m_Material: {fileID: 6200000, guid: 72d40cc4a0235a14b9cc5008abec527b, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -153,9 +153,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  team: 2
-  MaxHealth: 250
+  BaseStats: {fileID: 0}
+  Team: 2
+  MaxHealth: 300
   CurHealth: 0
+  HPRegen: 0
+  isInvincible: 0
 --- !u!61 &3095233864508321398
 BoxCollider2D:
   m_ObjectHideFlags: 0

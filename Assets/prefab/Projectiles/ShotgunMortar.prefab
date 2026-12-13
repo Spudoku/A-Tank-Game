@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 8150029527742512748, guid: dbcf5e91b0a231b4db0ad3e059b2494e, type: 3}
+  m_Sprite: {fileID: -1386433624263373403, guid: c89e6ece9ba710848863079d90f6b191, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -108,6 +108,7 @@ MonoBehaviour:
   blastRadius: 0.35
   heals: 0
   canDamageOwner: 0
+  selfDamageMult: 0
   explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
   explosionDamage: 10
   explosionForce: 10

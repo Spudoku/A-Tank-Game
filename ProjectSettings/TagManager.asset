@@ -41,8 +41,23 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Sky
+    uniqueID: 2237630453
+    locked: 0
+  - name: Far Background
+    uniqueID: 2777963925
+    locked: 0
+  - name: Near Background
+    uniqueID: 1473193363
+    locked: 0
+  - name: Main
+    uniqueID: 102615177
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Foreground
+    uniqueID: 3677742389
     locked: 0
   m_RenderingLayers:
   - Default

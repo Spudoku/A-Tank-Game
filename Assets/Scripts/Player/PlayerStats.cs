@@ -1,8 +1,8 @@
 using Unity.Profiling;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PlayerStats", menuName = "Scriptable Objects/PlayerStats")]
-public class PlayerStats : ScriptableObject
+[CreateAssetMenu(fileName = "PlayerStats", menuName = "Scriptable Objects/Object Stats/PlayerStats")]
+public class PlayerStats : BaseStats
 {
 
 

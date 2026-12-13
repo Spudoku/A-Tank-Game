@@ -4,25 +4,36 @@ using UnityEngine;
 
 public class Explosion : MonoBehaviour
 {
-	[SerializeField] private ParticleSystem particles;
+
 
 	private GameObject owner;
 
-	private DamageableObject.Team team;
+	private readonly Team team;
 	private float blastRadius;
 	private float blastForce;
 	private float damage;
 
 	private bool heals;
 	private bool canDamageOwner;
+	public float selfDamageMult = 0f;
 
 	private bool hasExploded = false;
 
 	[SerializeField] private float upwardsModifer = 3f;
 	[SerializeField] float lifeTime = 0.25f;
 
+	[Header("'Poof' effect")]
+	[SerializeField] Color startColor = Color.white;
+	[SerializeField] Color endColor;
+	private Material mat;
 
-	public void Initiate(GameObject owner, float blastRadius, float blastForce, float damage, bool heals, bool canDamageOwner)
+	[Header("Particles")]
+	[SerializeField] private ParticleSystem particles;
+	private static int particleDensity = 55;    // particles per unit squared
+
+
+
+	public void Initiate(GameObject owner, float blastRadius, float blastForce, float damage, bool heals, bool canDamageOwner, float selfDamageMult)
 	{
 		this.owner = owner;
 		this.blastRadius = blastRadius;
@@ -30,21 +41,28 @@ public class Explosion : MonoBehaviour
 		this.damage = damage;
 		this.heals = heals;
 		this.canDamageOwner = canDamageOwner;
-		CalculateParticleSpeed();
+		this.selfDamageMult = selfDamageMult;
+
 		if (hasExploded)
 		{
 			return;
 		}
 		hasExploded = true;
-		// Debug.Log("[Explosion.Initiate] explosion initiated!");
+
+		mat = gameObject.GetComponent<Renderer>().material;
+
+
+
+		HandleParticles();
 		StartCoroutine(Explode());
 	}
 
 	private IEnumerator Explode()
 	{
-		// Debug.Log("[Explosion.Explode] explosion coroutine has begun!");
-		particles.Play();
 
+
+
+		// Start hit detection
 		Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, blastRadius);
 
 		HashSet<Rigidbody2D> usedRBs = new();
@@ -53,39 +71,15 @@ public class Explosion : MonoBehaviour
 		foreach (Collider2D collider in colliders)
 		{
 			DamageableObject damageableObject = collider.GetComponentInParent<DamageableObject>();
+			GameObject target = collider.gameObject;
 
 			// determine which objects should take damage
-			if (damageableObject != null)
+			if (damageableObject != null && !usedDOs.Contains(damageableObject))
 			{
-				// only damage the owner if canDamageOwner == true
-				if (owner != null && owner == collider.gameObject && canDamageOwner && !usedDOs.Contains(damageableObject))
-				{
-					usedDOs.Add(damageableObject);
-					if (heals)
-					{
-						damageableObject.Heal(damage);
-					}
-					else
-					{
-						damageableObject.Damage(damage);
-					}
-				}
-				else
-				{
-					if (!usedDOs.Contains(damageableObject))
-					{
-						usedDOs.Add(damageableObject);
-						if (heals)
-						{
-							damageableObject.Heal(damage);
-						}
-						else
-						{
-							damageableObject.Damage(damage);
-						}
-					}
+				usedDOs.Add(damageableObject);
 
-				}
+				DamageableObject.DealConditionalDamage(owner, damageableObject.gameObject, damageableObject, damage, canDamageOwner, selfDamageMult, heals);
+
 			}
 
 			Rigidbody2D collisionRB = collider.gameObject.GetComponentInParent<Rigidbody2D>();
@@ -100,18 +94,30 @@ public class Explosion : MonoBehaviour
 
 		}
 
+
+		// end hit detection
 		// Debug.Log($"[Explosion.Explode] waiting for particles to dissapate!");
-		yield return new WaitForSeconds(lifeTime);
+
+		// poof effect
+		transform.localScale = new Vector2(blastRadius, blastRadius) * 2f;               // this is because diameter of circle is 1, but radius is 1/2 diameter
+		Color currentColor = startColor;
+		for (float t = 0f; t < lifeTime; t += Time.deltaTime)
+		{
+			float normalizedTime = t / lifeTime;
+			//right here, you can now use normalizedTime as the third parameter in any Lerp from start to end
+			currentColor = Color.Lerp(currentColor, endColor, normalizedTime);
+			mat.color = currentColor;
+			yield return null;
+		}
+
+
+
+
 		// Debug.Log($"[Explosion.Explode] destroying explosion object!");
 		Destroy(gameObject);
 	}
 
-	private void CalculateParticleSpeed()
-	{
-		var main = particles.main;
-		main.startLifetime = new ParticleSystem.MinMaxCurve(0, lifeTime);
-		main.startSpeed = new ParticleSystem.MinMaxCurve(0, blastRadius / lifeTime);
-	}
+
 
 	// code from:
 	// https://stackoverflow.com/questions/34250868/unity-addexplosionforce-to-2d
@@ -136,5 +142,23 @@ public class Explosion : MonoBehaviour
 		rigidBody.AddForce(force * explosionDir, mode);
 	}
 
+	private void HandleParticles()
+	{
 
+
+
+		var particleShape = particles.shape;
+		particleShape.radius = blastRadius;
+
+		// calculate area
+		float area = Mathf.PI * blastRadius * blastRadius;
+
+		var main = particles.main;
+		main.maxParticles = Mathf.RoundToInt(area * particleDensity);
+
+		main.startLifetime = new ParticleSystem.MinMaxCurve(0, lifeTime);
+		main.startSpeed = new ParticleSystem.MinMaxCurve(0, blastRadius / lifeTime);
+		// main.maxParticles = 1;
+		particles.Play();
+	}
 }

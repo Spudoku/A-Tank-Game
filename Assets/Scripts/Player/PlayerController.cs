@@ -1,14 +1,20 @@
 using System.Collections;
 
 using UnityEngine;
+[RequireComponent(typeof(DamageableObject))]
 
+[RequireComponent(typeof(TrajectoryAimer))]
+[RequireComponent(typeof(Inventory))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
 	[SerializeField] private PlayerStats stats;
 
 	[SerializeField] private Collider2D tracksColl;
 
-	private Rigidbody2D rb;
+	[SerializeField] private DamageableObject damageableObject;
+
+	[SerializeField] private Rigidbody2D rb;
 	private Vector2 moveVel;
 
 	[SerializeField] private bool isGrounded;
@@ -18,6 +24,7 @@ public class PlayerController : MonoBehaviour
 
 	[Header("Turret")]
 	[SerializeField] private TurretGeneric turret;
+	[SerializeField] private TrajectoryAimer trajectoryAimer;
 
 	[Header("")]
 	[SerializeField] private WeaponAimIndicator weaponAimIndicator;
@@ -42,13 +49,19 @@ public class PlayerController : MonoBehaviour
 
 	private RaycastHit2D groundHit;
 
+	private bool inputEnabled = true;
+
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Awake()
 	{
 		rb = GetComponent<Rigidbody2D>();
 		rb.gravityScale = stats.gravityScale;
 		inventory = GetComponent<Inventory>();
+		trajectoryAimer = GetComponent<TrajectoryAimer>();
 
+		damageableObject = GetComponent<DamageableObject>();
+
+		damageableObject.InitBaseStats(stats);
 	}
 
 	void Update()
@@ -59,15 +72,20 @@ public class PlayerController : MonoBehaviour
 		rectifyTimer -= Time.deltaTime;
 		// Debug input
 		// TODO: replace debug input
-		if (Input.GetKeyDown(KeyCode.Space) && rectifyTimer < 0)
+
+		if (inputEnabled)
 		{
-			StartCoroutine(Rectify());
+			if (Input.GetKeyDown(KeyCode.Space) && rectifyTimer < 0)
+			{
+				StartCoroutine(Rectify());
+			}
+
+			if (InputManager.useWasPressed || InputManager.useWasHeld)
+			{
+				inventory.UseActiveItem();
+			}
 		}
 
-		if (InputManager.useWasPressed || InputManager.useWasHeld)
-		{
-			inventory.UseActiveItem();
-		}
 
 		UpdateWeaponAimer();
 	}
@@ -205,16 +223,47 @@ public class PlayerController : MonoBehaviour
 
 		if (current is Weapon weapon)
 		{
-			weaponAimIndicator.gameObject.SetActive(true);
 			float powerMult = inventory.CalcForceMult();
-			weaponAimIndicator.CalcLen(powerMult);
-			weaponAimIndicator.CalcHeight(weapon.angleVariance);
+
+			if (weaponAimIndicator)
+			{
+				weaponAimIndicator.gameObject.SetActive(true);
+
+				weaponAimIndicator.CalcLen(powerMult);
+				weaponAimIndicator.CalcHeight(weapon.angleVariance);
+			}
+
+
+			if (trajectoryAimer)
+			{
+				trajectoryAimer.isVisible = true;
+				// Debug.Log("[Enemy.Attack] attacking! using calc trajectory");
+				Transform launchPoint = inventory.launchPoint;
+				float force = weapon.defaultForce * powerMult;
+				float mass = weapon.projectile.GetComponent<Rigidbody2D>().mass;
+				Vector2 dir = inventory.launchPoint.right;
+				trajectoryAimer.CalcTrajectory(launchPoint.position, mass, force, dir);
+			}
 		}
 		else
 		{
-			weaponAimIndicator.gameObject.SetActive(false);
+			if (weaponAimIndicator)
+			{
+				weaponAimIndicator.gameObject.SetActive(false);
+			}
+			if (trajectoryAimer)
+			{
+				trajectoryAimer.isVisible = false;
+
+			}
 		}
+
 
 	}
 	#endregion
+
+	public void SetInputEnabled(bool value)
+	{
+		inputEnabled = value;
+	}
 }

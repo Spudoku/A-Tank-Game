@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class PlayerHealth : DamageableObject
 {
-
+	public static event Action PlayerDied;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	protected override IEnumerator Die()
 	{
@@ -22,8 +23,9 @@ public class PlayerHealth : DamageableObject
 		yield return null;
 
 		// now can play death effects safely
-
-		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+		PlayerDied?.Invoke();
+		gameObject.SetActive(false);
+		// SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 	}
 
 

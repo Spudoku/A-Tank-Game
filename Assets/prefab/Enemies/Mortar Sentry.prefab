@@ -62,7 +62,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 30.65, y: -0.4, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5382139235323801816}
@@ -149,7 +149,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
 --- !u!61 &4920385360353576469
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -208,11 +208,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e03f2325ddb15d5448654fff3816dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseStats: {fileID: 11400000, guid: b3bcfe51152566b47931cb275b8c818c, type: 2}
-  team: 2
+  BaseStats: {fileID: 11400000, guid: 2403d11320338e8429d8c3eae778ffed, type: 2}
+  Team: 0
   MaxHealth: 1
   CurHealth: 0
   HPRegen: 0
+  isInvincible: 0
 --- !u!114 &3180734313881083518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,7 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c169113c1a17cf341bc232c0c69a938f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stats: {fileID: 11400000, guid: e4d5a01558cf346409faab0d0adeba68, type: 2}
+  stats: {fileID: 11400000, guid: 2403d11320338e8429d8c3eae778ffed, type: 2}
   los: {fileID: 7004317251366367183}
   targetFinder: {fileID: 7692481859692715794}
   damageableObject: {fileID: 6366657575281122086}
@@ -233,14 +234,24 @@ MonoBehaviour:
   target: {fileID: 0}
   currentPrimaryAmmo: 0
   primaryUseTimer: 0
+  isGrounded: 0
+  currentState: 
   trajectoryAimer: {fileID: 443321165935862422}
+  rectifyTimer: 0
+  velocity: {x: 0, y: 0}
+  rotationVelocity: 0
+  speed: 0
+  targetVelocity: {x: 0, y: 0}
+  targetSpeed: 0
+  forward: {x: 0, y: 0}
+  forwardMag: 0
   turret: {fileID: 1468614803371566439}
-  rotateRelative: 0
   relative: {x: 0, y: 0, z: 0}
   maxRelativeRotation: 90
   targetAngle: 0
   actualAngle: 0
   aimHigh: 1
+  aimTolerance: 5
 --- !u!1 &1754254937714377428
 GameObject:
   m_ObjectHideFlags: 0
