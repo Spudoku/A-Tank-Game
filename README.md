@@ -14,6 +14,7 @@ I plan on creating a web build and deploying it to my [my website](spudugames.co
 
 ## Controls
 | Action | Key/mouse button |
+| :--- | :---: |
 | Horizontal movement | `A` and `D` |
 | Aim and adjust launch power | `Move mouse` (relative to your tank's position) |
 | Select weapon | `Scroll wheel` |
