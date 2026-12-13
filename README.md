@@ -1,7 +1,7 @@
 ## "A Tank Game"
 A side-scroller tank combat game, currently in ""alpha"" development.
 
-I plan on creating a web build and deploying it to my [my website](spudugames.com) soon.
+I plan on creating a web build and deploying it to my [my website](https://spudugames.com) soon.
 
 ## Key mechanics
 
