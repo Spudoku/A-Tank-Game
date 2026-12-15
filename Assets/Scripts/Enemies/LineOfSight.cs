@@ -1,8 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(LineRenderer))]
 public class LineOfSight : MonoBehaviour
 {
+
+	[SerializeField] List<GameObject> parentsAndCompanions = new();
+	public static LayerMask LOSColliderBubbles;
 	public float fovCone;
 	public float sightRange;
 
@@ -20,9 +24,11 @@ public class LineOfSight : MonoBehaviour
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
-		layerMask = LayerMask.GetMask(new string[] { "Ground", "Default" });
+		layerMask = LayerMask.GetMask(new string[] { "Ground", "LineOfSightBubbles" });
 		lineRenderer = GetComponent<LineRenderer>();
 		lineRenderer.positionCount = 2;
+
+		LOSColliderBubbles = LayerMask.GetMask("LineOfSightBubbles");
 
 		Physics2D.queriesStartInColliders = false;
 	}
@@ -73,13 +79,30 @@ public class LineOfSight : MonoBehaviour
 			}
 
 			GameObject hitGo = hit.collider.gameObject;
-			// "Ignore" cases
-			if (hitGo == null || (hitGo != parentGO))
+
+			if (parentsAndCompanions.Contains(hitGo))
 			{
-				Debug.Log($"[LineOfSight.CanSeeGO] ignoring gameobject; either null or belongs to caster");
 				continue;
 			}
-			else if (hitGo != go)
+
+
+
+			// check for LOSCollider object
+			if (hitGo.TryGetComponent<LineOfSightCollider>(out var LOSCollider))
+			{
+				if (LOSCollider.parentObj == go)
+				{
+					return true;
+				}
+				else if (parentsAndCompanions.Contains(LOSCollider.parentObj))
+				{
+					continue;
+				}
+			}
+
+			// "Ignore" cases
+
+			if (hitGo != go)
 			{
 				Debug.Log($"[LineOfSight.CanSeeGO] rejecting LOS check; gameobject {hitGo.name} is not the target");
 				return false;
@@ -95,15 +118,22 @@ public class LineOfSight : MonoBehaviour
 		return false;
 	}
 
-	public bool CanSeeGO(GameObject go, float range, LayerMask lm)
-	{
-		RaycastHit2D hit = Physics2D.Raycast(transform.position + 1.1f * transform.localScale.x * (go.transform.position - transform.position).normalized, (go.transform.position - transform.position) + (go.transform.position - transform.position) * transform.localScale.x, range, lm);
-		if (hit.collider != null && (hit.collider.gameObject.Equals(go) || hit.collider.gameObject.GetComponentInParent<DamageableObject>()))
-		{
-			return true;
-		}
-		return false;
-	}
+	// public bool CanSeeGO(GameObject go, float range, LayerMask lm)
+	// {
+	// 	// try finding LOSBubble first
+	// 	RaycastHit2D LOSBubbleHit = Physics2D.Raycast(transform.position + 1.1f * transform.localScale.x * (go.transform.position - transform.position).normalized, (go.transform.position - transform.position) + (go.transform.position - transform.position) * transform.localScale.x, range, LOSColliderBubbles);
+	// 	if (LOSBubbleHit.collider != null && LOSBubbleHit.collider.gameObject == go)
+	// 	{
+	// 		return true;
+	// 	}
+
+	// 	RaycastHit2D hit = Physics2D.Raycast(transform.position + 1.1f * transform.localScale.x * (go.transform.position - transform.position).normalized, (go.transform.position - transform.position) + (go.transform.position - transform.position) * transform.localScale.x, range, lm);
+	// 	if (hit.collider != null && (hit.collider.gameObject.Equals(go) || hit.collider.gameObject.GetComponentInParent<DamageableObject>()))
+	// 	{
+	// 		return true;
+	// 	}
+	// 	return false;
+	// }
 
 	public float DistanceUntilObject(Vector2 start, Vector2 dir, float range = Mathf.Infinity)
 	{

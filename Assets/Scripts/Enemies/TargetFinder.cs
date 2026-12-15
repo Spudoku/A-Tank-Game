@@ -7,7 +7,7 @@ using UnityEngine;
 // look for possible targets that are not on the same team;
 public class TargetFinder : MonoBehaviour
 {
-
+	public static LayerMask LOSColliderBubbles;
 
 	public GameObject target;
 	[SerializeField] private Team team;
@@ -25,7 +25,7 @@ public class TargetFinder : MonoBehaviour
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
-
+		LOSColliderBubbles = LayerMask.GetMask("LineOfSightBubbles");
 
 	}
 
@@ -105,18 +105,31 @@ public class TargetFinder : MonoBehaviour
 		}
 
 		// add new possible targets within sight range
-		Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, sightRange);
+		Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, sightRange, LOSColliderBubbles);
 		//  Debug.Log($"[TargetFinder.UpdateTargets] collider count: {colliders.Length}");
 		foreach (Collider2D collider in colliders)
 		{
 			GameObject go = collider.gameObject;
-			if (possibleTargets.Contains(go))
+			if (!go.TryGetComponent<LineOfSightCollider>(out var LOSCollider))
 			{
-				Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it is already in possibleTargets");
 				continue;
 			}
 
-			if (go.TryGetComponent<DamageableObject>(out var DO))
+			GameObject LOSColliderParent = LOSCollider.parentObj;
+			DamageableObject LOSColliderDO = LOSCollider.parentDO;
+
+			if (LOSColliderParent == null)
+			{
+				continue;
+			}
+
+			if (possibleTargets.Contains(LOSColliderParent))
+			{
+				Debug.Log($"[TargetFinder.UpdateTargets] did not add {LOSColliderParent.name} because it is already in possibleTargets");
+				continue;
+			}
+
+			if (LOSColliderDO != null)
 			{
 				/*
 					1. has a DO component
@@ -125,14 +138,14 @@ public class TargetFinder : MonoBehaviour
 				*/
 				bool isGoodTarget = true;
 
-				if (DO == null)
+				if (LOSColliderDO == null)
 				{
 					Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it ");
 					isGoodTarget = false;
 				}
-				else if (DO.Team == team || (targetTeams != null && targetTeams.Length > 0 && !targetTeams.Contains(DO.Team)))
+				else if (LOSColliderDO.Team == team || (targetTeams != null && targetTeams.Length > 0 && !targetTeams.Contains(LOSColliderDO.Team)))
 				{
-					Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it is on an invalid team:  DO.team: {DO.Team}");
+					Debug.Log($"[TargetFinder.UpdateTargets] did not add {go.name} because it is on an invalid team:  DO.team: {LOSColliderDO.Team}");
 					isGoodTarget = false;
 				}
 				else if (requireLOS && !los.CanSeeGO(go, sightRange))
@@ -146,7 +159,7 @@ public class TargetFinder : MonoBehaviour
 
 				if (isGoodTarget)
 				{
-					possibleTargets.Add(go);
+					possibleTargets.Add(LOSColliderParent);
 				}
 			}
 

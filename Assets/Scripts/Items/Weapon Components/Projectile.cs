@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class Projectile : MonoBehaviour
 {
+	public static LayerMask LOSColliderBubbles;
 	public static float DEFAULT_LIFETIME = 10.5f;
 	private WaitForSeconds default_timer = new WaitForSeconds(DEFAULT_LIFETIME);
 	[Header("Weapon Statistics")]
@@ -40,6 +41,7 @@ public class Projectile : MonoBehaviour
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Awake()
 	{
+		LOSColliderBubbles = LayerMask.GetMask("LineOfSightBubbles");
 		rb = GetComponent<Rigidbody2D>();
 		if (explosionPrefab != null && blastRadius <= 0f)
 		{
@@ -59,8 +61,15 @@ public class Projectile : MonoBehaviour
 
 	void OnTriggerEnter2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<Projectile>(out var proj))
+		GameObject collisionGO = collision.gameObject;
+		if (collisionGO.TryGetComponent<Projectile>(out var proj))
 		{
+			return;
+		}
+
+		if ((LOSColliderBubbles.value & (1 << collisionGO.layer)) != 0)
+		{
+			Debug.Log("[Projectile] hit something in the LOSColliderBubble layer");
 			return;
 		}
 

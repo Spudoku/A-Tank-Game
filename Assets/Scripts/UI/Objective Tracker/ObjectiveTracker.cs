@@ -53,7 +53,7 @@ public class ObjectiveTracker : MonoBehaviour
 		}
 		Vector3 screenpos = Camera.main.WorldToScreenPoint(target.transform.position);
 		targetIsOnScreen = IsInScreen(screenpos);
-		Debug.Log($"[ObjectiveTracker.SetPositionAndScale] screenPos: {screenpos}");
+		// Debug.Log($"[ObjectiveTracker.SetPositionAndScale] screenPos: {screenpos}");
 
 		if (targetIsOnScreen)
 		{

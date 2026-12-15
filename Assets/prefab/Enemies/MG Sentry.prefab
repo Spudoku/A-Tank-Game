@@ -179,6 +179,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1622891343806136266}
+  - {fileID: 1025082263056583235}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6185847628100795502
@@ -347,6 +348,7 @@ MonoBehaviour:
   target: {fileID: 0}
   currentPrimaryAmmo: 0
   primaryUseTimer: 0
+  moveVel: {x: 0, y: 0}
   isGrounded: 0
   currentState: 
   trajectoryAimer: {fileID: 6205718808830703418}
@@ -550,6 +552,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af0f20fdb7f6a8e45af47fbd51fbac35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  parentsAndCompanions:
+  - {fileID: 5040273504128647289}
+  - {fileID: 3445653538946791317}
+  - {fileID: 1558725440755360561}
   fovCone: 0
   sightRange: 0
   layerMask:
@@ -570,6 +576,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   team: 1
+  targetTeams: 
   requireLOS: 0
   possibleTargets: []
   los: {fileID: 3804525214277550289}
@@ -590,3 +597,70 @@ MonoBehaviour:
   steps: 15
   interval: 0.3
   isVisible: 1
+--- !u!1001 &7553475652861458183
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 127196369240367047}
+    m_Modifications:
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9039536517483598902, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+      propertyPath: m_Name
+      value: Generic LOSBubble For Sentries Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+--- !u!4 &1025082263056583235 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7415885924478025028, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+  m_PrefabInstance: {fileID: 7553475652861458183}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1558725440755360561 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9039536517483598902, guid: d1996ff0428efda489faee1a8ec1b655, type: 3}
+  m_PrefabInstance: {fileID: 7553475652861458183}
+  m_PrefabAsset: {fileID: 0}
