@@ -97,6 +97,7 @@ public class TurretGeneric : MonoBehaviour
 		actualAngle = Vector2.SignedAngle(baseDir, transform.right);
 
 		// return difference between angleToTarget and the amount rotated (?)
+		Debug.Log($"[TurretGeneric.RotateTowardsDir] angleToTarget: {angleToTarget}; step: {step}; Mathf.Abs(angleToTarget - step): {Mathf.Abs(angleToTarget - step)}");
 		return Mathf.Abs(angleToTarget - step);
 
 	}

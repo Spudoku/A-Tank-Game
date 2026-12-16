@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using Codice.Client.BaseCommands;
 using Codice.Client.Common.GameUI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -30,6 +32,9 @@ public class CampaignManager : MonoBehaviour
 
 	[SerializeField] private int objectivesToComplete = 1;
 	[SerializeField] private int objectivesCompleted = 0;
+
+	[Header("Level Events")]
+	[SerializeField] List<LETrigger> levelEvents;
 
 
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -152,6 +157,8 @@ public class CampaignManager : MonoBehaviour
 				objectivesToComplete++;
 			}
 		}
+
+		levelEvents = new(currentLevel.levelEventTriggers);
 	}
 
 
@@ -194,6 +201,8 @@ public class CampaignManager : MonoBehaviour
 
 
 		}
+
+		CheckLENPCDeathEvent(npc.gameObject);
 
 	}
 
@@ -389,4 +398,34 @@ public class CampaignManager : MonoBehaviour
 			OnLevelEnd(true);
 		}
 	}
+
+	#region LevelEvents
+
+	private void CheckLENPCDeathEvent(GameObject target)
+	{
+		// foreach ()
+		// {
+
+		// }
+		LETrigger triggeredEvent = null;
+
+		foreach (LETrigger trigger in levelEvents)
+		{
+			if (trigger is not LEKillNPC killNPC)
+			{
+				continue;
+			}
+			else if (killNPC.CheckNPCDeath(target))
+			{
+				triggeredEvent = trigger;
+			}
+		}
+
+		if (triggeredEvent != null)
+		{
+			levelEvents.Remove(triggeredEvent);
+		}
+	}
+
+	#endregion
 }

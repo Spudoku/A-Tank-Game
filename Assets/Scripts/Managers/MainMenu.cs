@@ -4,6 +4,7 @@ public class MainMenu : MonoBehaviour
 {
 	[SerializeField] Campaign sampleCampaign;
 	[SerializeField] Campaign DemoDroneDemoCampaign;
+	[SerializeField] Campaign bunkertest;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	void Start()
 	{
@@ -24,5 +25,10 @@ public class MainMenu : MonoBehaviour
 	public void OnDemoDroneDemoPRessed()
 	{
 		CampaignManager.Instance.LoadCampaignFromBeginning(DemoDroneDemoCampaign);
+	}
+
+	public void OnBunkerPressed()
+	{
+		CampaignManager.Instance.LoadCampaignFromBeginning(bunkertest);
 	}
 }

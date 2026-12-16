@@ -39,7 +39,15 @@ public class LevelData : MonoBehaviour
 
 	#endregion
 
+	[Header("Level Events")]
+	[SerializeReference, SubclassSelector]
+	public LETrigger[] levelEventTriggers;
 
+
+	void Awake()
+	{
+
+	}
 	// just in case this component needs to be in charge of something;
 	// called by CampaignManager when level is loaded
 	public void InitLevelData()
