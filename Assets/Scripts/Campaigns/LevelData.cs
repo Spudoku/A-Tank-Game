@@ -19,8 +19,8 @@ public class LevelData : MonoBehaviour
 	public bool keepItemsFromPrevious = false;      // if true, save items from inventory in previous level, otherwise clear inventory before
 													// giving items
 	#region Level Objectives
-
-	public LevelObjective[] objectives = new LevelObjective[0];
+	[SerializeReference, SubclassSelector]
+	public LETrigger[] objectives = new LETrigger[0];
 	public float timeLimit = 300f;          // time given to complete objective
 											// [Header("Type 0: Defeat Object")]
 											// public DamageableObject objToDefeat;
@@ -44,9 +44,20 @@ public class LevelData : MonoBehaviour
 	public LETrigger[] levelEventTriggers;
 
 
-	void Awake()
+	void OnEnable()
 	{
+		foreach (LETrigger objective in objectives)
+		{
+			objective.Subscribe();
+		}
+	}
 
+	void OnDisable()
+	{
+		foreach (LETrigger objective in objectives)
+		{
+			objective.Unsubscribe();
+		}
 	}
 	// just in case this component needs to be in charge of something;
 	// called by CampaignManager when level is loaded

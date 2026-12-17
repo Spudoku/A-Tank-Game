@@ -697,17 +697,37 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'managedReferences[-2]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: objectives.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'objectives.Array.data[0]'
+      value: 4409924921071239240
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'objectives.Array.data[1]'
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: levelEventTriggers.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: objectives.Array.data[0].target
       value: 
       objectReference: {fileID: 1507204601}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'levelEventTriggers.Array.data[0]'
+      value: 4409924921071239239
+      objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.data[0].Item
       value: 
@@ -715,6 +735,38 @@ PrefabInstance:
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.data[0].Count
       value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'managedReferences[4409924921071239239]'
+      value: Campaigns LEKillNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'managedReferences[4409924921071239240]'
+      value: Campaigns LEKillNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239239].target
+      value: 
+      objectReference: {fileID: 1507204601}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239240].target
+      value: 
+      objectReference: {fileID: 1507204601}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239239].protectThisNPC
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239240].protectThisNPC
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239239].resultEvents.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239240].resultEvents.Array.size
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -84,6 +84,7 @@
   <Project Path="Unity.AppUI.Redux.Editor.csproj" />
   <Project Path="Unity.AppUI.Undo.csproj" />
   <Project Path="Enemies.csproj" />
+  <Project Path="SpuduHelpers.csproj" />
   <Project Path="Unity.RenderPipeline.Universal.ShaderLibrary.csproj" />
   <Project Path="Unity.Behavior.Editor.csproj" />
   <Project Path="Player.csproj" />

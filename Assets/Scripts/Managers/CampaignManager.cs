@@ -61,6 +61,9 @@ public class CampaignManager : MonoBehaviour
 		LevelFailUI.RestartLevel += RestartLevel;
 
 		PlayerHealth.PlayerDied += OnPlayerDeath;
+
+		LocationTrigger.enterLocation += OnLocationTriggerEntered;
+		LocationTrigger.exitLocation += OnLocationTriggerExited;
 	}
 
 	void OnDisable()
@@ -69,6 +72,9 @@ public class CampaignManager : MonoBehaviour
 		LevelFailUI.NextLevel -= NextLevel;
 		LevelFailUI.RestartLevel -= RestartLevel;
 		PlayerHealth.PlayerDied -= OnPlayerDeath;
+
+		LocationTrigger.enterLocation -= OnLocationTriggerEntered;
+		LocationTrigger.exitLocation -= OnLocationTriggerExited;
 	}
 
 
@@ -127,10 +133,6 @@ public class CampaignManager : MonoBehaviour
 
 	}
 
-
-
-
-
 	private void SetCurrentLevelData()
 	{
 
@@ -149,10 +151,10 @@ public class CampaignManager : MonoBehaviour
 		objectivesToComplete = 0;
 		objectivesCompleted = 0;
 
-		foreach (LevelObjective objective in currentLevel.objectives)
+		foreach (LETrigger objective in currentLevel.objectives)
 		{
 			StartCoroutine(TryTrackObjectiveGO(20, objective));
-			if (objective.type == LevelObjectiveType.defeatObj)
+			if (objective is LEKillNPC killNPC && !killNPC.protectThisNPC)
 			{
 				objectivesToComplete++;
 			}
@@ -173,27 +175,34 @@ public class CampaignManager : MonoBehaviour
 
 		for (int i = 0; i < currentLevel.objectives.Length; i++)
 		{
-			LevelObjective objective = currentLevel.objectives[i];
+			LETrigger objective = currentLevel.objectives[i];
 
-			if (objective.type == LevelObjectiveType.defeatObj)
+			// if the event trigger is KIllNPC event...
+			if (objective is LEKillNPC killNPC)
 			{
-				if (npc.gameObject == objective.target)
+				// if the NPC is meant to die...
+				if (!killNPC.protectThisNPC)
 				{
-					Debug.Log($"Level has been won (defeated {objective.target.gameObject.name})");
-					objectivesCompleted++;
-					CheckIfLevelEnds();
+					if (npc.gameObject == killNPC.target)
+					{
+						Debug.Log($"Level has been won (defeated {killNPC.target.name})");
+						objectivesCompleted++;
+						CheckIfLevelEnds();
+					}
+				}
+				else
+				{
+					// if the NPC is supposed to be protected...
+					if (npc.gameObject == killNPC.target)
+					{
+						// Debug.Log($"Level has been failed (failed to protect {currentLevel.protectObj.gameObject.name})");
+						OnCurrentLevelFailed();
+					}
 				}
 
+
 			}
-			else if (objective.type == LevelObjectiveType.protectObj)
-			{
-				// indicate that a fail condition has ocurred
-				if (npc.gameObject == objective.target)
-				{
-					// Debug.Log($"Level has been failed (failed to protect {currentLevel.protectObj.gameObject.name})");
-					OnCurrentLevelFailed();
-				}
-			}
+
 			else
 			{
 
@@ -323,13 +332,13 @@ public class CampaignManager : MonoBehaviour
 	#endregion
 
 	#region Objective Tracking
-	private IEnumerator TryTrackObjectiveGO(int maxFrames, LevelObjective objective)
+	private IEnumerator TryTrackObjectiveGO(int maxFrames, LETrigger objective)
 	{
 		GameObject target;
 
-		if (objective.type == LevelObjectiveType.defeatObj || objective.type == LevelObjectiveType.protectObj)
+		if (objective is LEKillNPC lEKillNPC)
 		{
-			target = objective.target;
+			target = lEKillNPC.target;
 
 		}
 		else
@@ -353,7 +362,7 @@ public class CampaignManager : MonoBehaviour
 
 	}
 
-	private void CreateObjectiveTracker(GameObject target, LevelObjective objective)
+	private void CreateObjectiveTracker(GameObject target, LETrigger objective)
 	{
 		// TODO: create and initialze a component
 		GameObject objectiveTracker = Instantiate(UIObjectiveTrackerPrefab);
@@ -365,21 +374,19 @@ public class CampaignManager : MonoBehaviour
 		{
 			ObjectiveTracker.ObjectiveTrackerType type = ObjectiveTracker.ObjectiveTrackerType.objToKill;
 
-			if (objective.type == LevelObjectiveType.defeatObj)
+			if (objective is LEKillNPC killNPC)
 			{
-				if (target == objective.target)
+				if (!killNPC.protectThisNPC)
 				{
 					type = ObjectiveTracker.ObjectiveTrackerType.objToKill;
 				}
-
-			}
-			else if (objective.type == LevelObjectiveType.protectObj)
-			{
-				if (target == objective.target)
+				else
 				{
 					type = ObjectiveTracker.ObjectiveTrackerType.objToProtect;
 				}
+
 			}
+
 
 
 			objectiveTrackerComponent.InitializeObjectiveTracker(type, target);
@@ -425,6 +432,16 @@ public class CampaignManager : MonoBehaviour
 		{
 			levelEvents.Remove(triggeredEvent);
 		}
+	}
+
+	private void OnLocationTriggerEntered(LocationTrigger trigger)
+	{
+
+	}
+
+	private void OnLocationTriggerExited(LocationTrigger trigger)
+	{
+
 	}
 
 	#endregion
