@@ -844,8 +844,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'managedReferences[-2]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: objectives.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'objectives.Array.data[0]'
+      value: 4409924921071239242
       objectReference: {fileID: 0}
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.size
@@ -870,6 +878,22 @@ PrefabInstance:
     - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
       propertyPath: startingItems.Array.data[1].Count
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: 'managedReferences[4409924921071239242]'
+      value: Campaigns LEKillNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239242].target
+      value: 
+      objectReference: {fileID: 279117855}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239242].protectThisNPC
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081420240959008787, guid: b2ceb6d9f74d4634f8735cc6805ea7b4, type: 3}
+      propertyPath: managedReferences[4409924921071239242].resultEvents.Array.size
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1990,7 +2014,7 @@ PrefabInstance:
     - target: {fileID: 5224163569210526659, guid: 8cf0a8756cce1554eb2564cf74744ba2, type: 3}
       propertyPath: m_ColliderPaths.Array.data[2].m_Collider
       value: 
-      objectReference: {fileID: 1953744879}
+      objectReference: {fileID: 0}
     - target: {fileID: 5224163569210526659, guid: 8cf0a8756cce1554eb2564cf74744ba2, type: 3}
       propertyPath: m_ColliderPaths.Array.data[3].m_Collider
       value: 
@@ -128446,11 +128470,6 @@ Transform:
 --- !u!70 &1953744877 stripped
 CapsuleCollider2D:
   m_CorrespondingSourceObject: {fileID: 850950300029034570, guid: 8cf0a8756cce1554eb2564cf74744ba2, type: 3}
-  m_PrefabInstance: {fileID: 1608903617}
-  m_PrefabAsset: {fileID: 0}
---- !u!58 &1953744879 stripped
-CircleCollider2D:
-  m_CorrespondingSourceObject: {fileID: 566109458708389610, guid: 8cf0a8756cce1554eb2564cf74744ba2, type: 3}
   m_PrefabInstance: {fileID: 1608903617}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3096792269296367049

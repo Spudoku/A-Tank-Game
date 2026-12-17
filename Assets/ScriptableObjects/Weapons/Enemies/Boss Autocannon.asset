@@ -25,13 +25,13 @@ MonoBehaviour:
   owner: {fileID: 0}
   Damage: 15
   knockbackMultiplier: 6
-  blastRadius: 0.5
+  blastRadius: 2
   explosionPrefab: {fileID: 4134813421171024020, guid: 94559225a6c12dc408d2839da18736a5, type: 3}
   explosionDamage: 5
   explosionForce: 0
   heals: 0
-  canDamageOwner: 0
-  selfDamageMult: 0.8
+  canDamageOwner: 1
+  selfDamageMult: 10
   launchSFX: {fileID: 8300000, guid: d51ae9977275ca5499520a83c33358bb, type: 3}
   hitSFX: {fileID: 0}
   explodeSFX: {fileID: 0}

@@ -16,7 +16,7 @@ MonoBehaviour:
   BaseHPRegen: 0.1
   team: 1
   fovCone: 360
-  sightRange: 10
+  sightRange: 15
   requireLOS: 0
   targetTeams: 00000000
   primaryWeapon: {fileID: 11400000, guid: 00cabca7cbe743445b87b675267b025e, type: 2}
